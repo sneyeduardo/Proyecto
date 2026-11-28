@@ -81,6 +81,26 @@ a:hover {
     flex-shrink: 0;
 }
 
+.cg-logo__img {
+    display: block;
+    height: 44px;
+    width: auto;
+    max-width: 240px;
+    object-fit: contain;
+}
+
+.cg-logo__img--footer {
+    height: 52px;
+    max-width: 260px;
+}
+
+@media (max-width: 767px) {
+    .cg-logo__img {
+        height: 36px;
+        max-width: 185px;
+    }
+}
+
 .cg-logo__text {
     display: flex;
     flex-direction: column;

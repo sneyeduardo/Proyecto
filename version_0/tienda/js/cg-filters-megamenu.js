@@ -345,7 +345,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // ==================== ESTADO INTERNO Y ELEMENTOS ====================
     let activeCatIndex = 1; // Por defecto resalta la Categoría 2 (igual al mockup)
     let selectedCategoryObj = null;
-    let selectedSubItem = CATEGORIES[1].groups[0].items[1]; // Cabillas Estriadas premarcada visualmente
+    let selectedSubItem = CATEGORIES[1].groups[0].items[1];
     let selectedCiudad = '';
     let selectedMunicipio = '';
     let selectedPrecio = '';
@@ -356,6 +356,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const mmGroups = document.getElementById('cg-megamenu-groups');
     const mmBtnAll = document.getElementById('cg-mm-btn-all');
     const mmBtnApply = document.getElementById('cg-mm-btn-apply');
+    const deptMenu = document.getElementById('cg-dept-menu');
 
     const inputCat = document.getElementById('filter-categoria');
     const inputSub = document.getElementById('filter-subcategoria');
@@ -439,25 +440,84 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    // ==================== RENDER POPOVER SUBCATEGORÍA ====================
+    // ==================== RENDER "BUSCAR POR CATEGORÍA" (10 CATEGORÍAS) ====================
+    const renderDeptMenu = () => {
+        if (!deptMenu) return;
+        deptMenu.innerHTML = `
+            ${CATEGORIES.map((cat, idx) => {
+                const isAct = selectedCategoryObj && selectedCategoryObj.id === cat.id;
+                return `
+                    <li>
+                        <a href="/" class="${isAct ? 'is-active' : ''}" data-dept-idx="${idx}">
+                            <span class="cg-dept-icon">${cat.icon}</span>
+                            <span>${cat.label}</span>
+                        </a>
+                    </li>
+                `;
+            }).join('')}
+            <li class="cg-dept-divider">
+                <a href="/" data-dept-idx="all">
+                    <span class="cg-dept-icon"><i class="fa fa-th-large"></i></span>
+                    <span>Ver todo el catálogo</span>
+                </a>
+            </li>
+        `;
+    };
+
+    // ==================== RENDER POPOVER SUBCATEGORÍA (DEPENDIENTE DE CATEGORÍA) ====================
     const renderSubcatPopover = () => {
         const list = document.getElementById('cg-subcat-list');
         const title = document.getElementById('cg-subcat-title');
         if (!list) return;
 
-        const cat = selectedCategoryObj || CATEGORIES[activeCatIndex];
-        if (title) title.textContent = `Subcategorías • ${cat.shortName}`;
-
-        const allItems = cat.groups.flatMap((g) => g.items);
-        list.innerHTML = allItems.map((item) => {
-            const isSel = selectedSubItem && selectedSubItem.label === item.label;
-            return `
-                <button type="button" class="cg-dd-option ${isSel ? 'is-selected' : ''}" data-sub-label="${item.label}" data-sub-key="${item.filterSub || ''}">
-                    <span>${item.label}</span>
-                    <span class="cg-opt-check"><i class="fa fa-check"></i></span>
-                </button>
+        if (!selectedCategoryObj) {
+            if (title) title.textContent = 'Subcategorías';
+            list.innerHTML = `
+                <div class="cg-dd-empty-hint">
+                    Primero selecciona una <strong>Categoría</strong> (arriba o en el filtro) para cargar sus subcategorías automáticamente.
+                </div>
             `;
-        }).join('');
+            return;
+        }
+
+        if (title) title.textContent = `Subcategorías • ${selectedCategoryObj.shortName}`;
+
+        list.innerHTML = selectedCategoryObj.groups.map((grp) => `
+            <div class="cg-dd-group-title">${grp.title}</div>
+            ${grp.items.map((item) => {
+                const isSel = selectedSubItem && selectedSubItem.label === item.label;
+                return `
+                    <button type="button" class="cg-dd-option ${isSel ? 'is-selected' : ''}" data-sub-label="${item.label}" data-sub-key="${item.filterSub || ''}">
+                        <span>${item.label}</span>
+                        <span class="cg-opt-check"><i class="fa fa-check"></i></span>
+                    </button>
+                `;
+            }).join('')}
+        `).join('');
+    };
+
+    // ==================== SELECCIÓN UNIFICADA DE CATEGORÍA ====================
+    const selectCategoryByIndex = (idx) => {
+        const cat = CATEGORIES[idx];
+        if (!cat) return;
+
+        activeCatIndex = idx;
+        selectedCategoryObj = cat;
+        selectedSubItem = null;
+
+        if (inputCat) inputCat.value = cat.filterKey;
+        if (inputSub) inputSub.value = '';
+
+        const totalSubs = cat.groups.reduce((acc, g) => acc + g.items.length, 0);
+        setTriggerText('categoria', cat.shortName, true);
+        setTriggerText('subcategoria', `Subcategoría (${totalSubs})`, false);
+
+        renderMegaSidebar();
+        renderMegaGroups();
+        renderDeptMenu();
+        renderSubcatPopover();
+        closeAllPanels();
+        triggerLiveFilter();
     };
 
     // ==================== RENDER POPOVER CIUDAD Y MUNICIPIO ====================
@@ -538,6 +598,20 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // Clic en "Buscar por Categoría" (menú superior)
+    deptMenu?.addEventListener('click', (e) => {
+        const link = e.target.closest('[data-dept-idx]');
+        if (!link) return;
+        e.preventDefault();
+
+        const val = link.dataset.deptIdx;
+        if (val === 'all') {
+            document.getElementById('btn-clear-filters')?.click();
+            return;
+        }
+        selectCategoryByIndex(Number(val));
+    });
+
     // Cambiar categoría activa en el Mega-Menú (hover o clic)
     const selectSidebarCategory = (idx) => {
         if (idx === activeCatIndex) return;
@@ -573,15 +647,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Botón "Ver todos en [Categoría]"
     mmBtnAll?.addEventListener('click', () => {
-        const cat = CATEGORIES[activeCatIndex];
-        selectedCategoryObj = cat;
-        selectedSubItem = null;
-        if (inputCat) inputCat.value = cat.filterKey;
-        if (inputSub) inputSub.value = '';
-        setTriggerText('categoria', cat.shortName, true);
-        setTriggerText('subcategoria', '', false);
-        closeAllPanels();
-        triggerLiveFilter();
+        selectCategoryByIndex(activeCatIndex);
     });
 
     // Botón rojo "Filtrar subcategoría seleccionada"
@@ -595,6 +661,8 @@ document.addEventListener('DOMContentLoaded', () => {
             if (inputSub) inputSub.value = selectedSubItem.filterSub || '';
             setTriggerText('subcategoria', selectedSubItem.label, true);
         }
+        renderDeptMenu();
+        renderSubcatPopover();
         closeAllPanels();
         triggerLiveFilter();
     });
@@ -608,6 +676,7 @@ document.addEventListener('DOMContentLoaded', () => {
         selectedSubItem = { label, filterSub: key };
         if (inputSub) inputSub.value = key;
         setTriggerText('subcategoria', label, true);
+        renderSubcatPopover();
         closeAllPanels();
         triggerLiveFilter();
     });
@@ -679,6 +748,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (pMin) pMin.value = '';
         if (pMax) pMax.value = '';
         renderMegaGroups();
+        renderDeptMenu();
+        renderSubcatPopover();
         renderCiudadPopover();
         renderMunicipioPopover();
         renderPrecioPopover();
@@ -697,6 +768,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // Inicializar contenido
     renderMegaSidebar();
     renderMegaGroups();
+    renderDeptMenu();
+    renderSubcatPopover();
     renderCiudadPopover();
     renderMunicipioPopover();
     renderPrecioPopover();

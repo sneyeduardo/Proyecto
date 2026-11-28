@@ -1,0 +1,298 @@
+/* ==========================================================================
+   SISTEMA FLUIDO DE PUNTA A PUNTA + RESPONSIVE GLOBAL (360px a 1920px+)
+   ========================================================================== */
+
+html,
+body {
+    max-width: 100%;
+    overflow-x: clip; /* Evita scroll horizontal sin romper position: sticky */
+}
+
+/* Contenedor fluido de punta a punta con márgenes proporcionales */
+.cg-container {
+    max-width: 100%;
+    width: 100%;
+    padding-left: clamp(14px, 2vw, 36px);
+    padding-right: clamp(14px, 2vw, 36px);
+}
+
+/* Header y buscador se expanden proporcionalmente en 1080p */
+.cg-header__top-inner {
+    gap: clamp(12px, 1.6vw, 28px);
+}
+
+.cg-search {
+    max-width: 820px;
+}
+
+/* Mega-menú alineado al nuevo ancho fluido */
+.cg-megamenu {
+    left: clamp(14px, 2vw, 36px);
+    width: calc(100% - clamp(28px, 4vw, 72px));
+    max-width: 1480px;
+    grid-template-columns: minmax(300px, 380px) 1fr;
+}
+
+/* Banner Hero fluido */
+.cg-hero--macro {
+    min-height: clamp(270px, 24vw, 390px);
+    padding: clamp(26px, 2.8vw, 48px) 0 clamp(70px, 6.5vw, 115px);
+}
+
+.cg-hero--macro .cg-hero__content {
+    max-width: min(760px, 100%);
+}
+
+.cg-hero--macro .cg-hero__content h1 {
+    font-size: clamp(26px, 2.6vw, 50px);
+    line-height: 1.05;
+}
+
+.cg-hero--macro .cg-hero__company {
+    font-size: clamp(14px, 1.25vw, 22px);
+}
+
+/* Botonera Macro (4 tarjetas flotantes) */
+.cg-macro-grid {
+    margin-top: clamp(-82px, -4.6vw, -48px);
+    gap: clamp(12px, 1.3vw, 22px);
+}
+
+.cg-macro-card {
+    padding: clamp(16px, 1.4vw, 24px) clamp(16px, 1.4vw, 24px) clamp(16px, 1.3vw, 20px) clamp(22px, 1.7vw, 30px);
+    min-height: clamp(190px, 13vw, 235px);
+}
+
+.cg-macro-card__title {
+    font-size: clamp(18px, 1.25vw, 23px);
+}
+
+/* Grilla de Productos Tendencia */
+.cg-product-grid {
+    gap: clamp(12px, 1.1vw, 20px);
+}
+
+/* Newsletter y Footer en pantallas anchas */
+.cg-newsletter__form {
+    max-width: 760px;
+}
+
+.cg-footer__grid {
+    gap: clamp(20px, 2.2vw, 44px);
+}
+
+/* ==========================================================================
+   PANTALLAS GRANDES / 1080p Y SUPERIORES (>= 1600px)
+   ========================================================================== */
+@media (min-width: 1600px) {
+    .cg-product-card {
+        padding: 16px;
+        gap: 15px;
+    }
+
+    .cg-product-card__img {
+        flex: 0 0 116px;
+        width: 116px;
+        min-height: 132px;
+    }
+
+    .cg-product-card__title {
+        font-size: 14.5px;
+    }
+
+    .cg-product-card__price {
+        font-size: 15px;
+    }
+
+    .cg-btn-cta {
+        padding: 9px 12px;
+        font-size: 12.5px;
+    }
+
+    /* Formulario /Registro_Natural aprovechando todo el 1080p */
+    .cg-reg-grid {
+        gap: 22px;
+    }
+
+    .cg-reg-card {
+        padding: 22px 24px;
+    }
+}
+
+/* ==========================================================================
+   LAPTOPS COMPACTAS (1025px - 1366px)
+   ========================================================================== */
+@media (max-width: 1366px) and (min-width: 1025px) {
+    .cg-product-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .cg-nav__left {
+        gap: 18px;
+    }
+
+    .cg-nav__links {
+        gap: 14px;
+    }
+
+    .cg-header__actions {
+        gap: 12px;
+    }
+}
+
+/* ==========================================================================
+   TABLET HORIZONTAL Y VERTICAL (768px - 1024px)
+   ========================================================================== */
+@media (max-width: 1024px) {
+    .cg-header__top-inner {
+        flex-wrap: wrap;
+    }
+
+    .cg-search {
+        order: 3;
+        max-width: 100%;
+        flex: 1 0 100%;
+    }
+
+    .cg-nav__inner {
+        flex-wrap: wrap;
+        padding: 6px 0;
+    }
+
+    .cg-filter-form {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .cg-macro-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin-top: -46px;
+    }
+
+    .cg-product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cg-footer__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cg-megamenu {
+        grid-template-columns: 260px 1fr;
+    }
+}
+
+/* ==========================================================================
+   MÓVIL (<= 767px)
+   ========================================================================== */
+@media (max-width: 767px) {
+    .cg-logo__title {
+        font-size: 22px;
+    }
+
+    .cg-logo__subtitle {
+        font-size: 6.5px;
+    }
+
+    .cg-action-label,
+    .cg-action-auth span {
+        display: none;
+    }
+
+    .cg-header__actions {
+        gap: 12px;
+    }
+
+    .cg-filter-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .cg-filter-actions {
+        grid-column: span 2;
+    }
+
+    .cg-hero--macro {
+        min-height: 240px;
+        padding: 24px 0 34px;
+    }
+
+    .cg-macro-grid {
+        grid-template-columns: 1fr;
+        margin-top: 14px;
+    }
+
+    .cg-macro-card {
+        min-height: auto;
+    }
+
+    .cg-product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cg-product-card__img {
+        flex: 0 0 92px;
+        width: 92px;
+        min-height: 108px;
+    }
+
+    .cg-megamenu {
+        grid-template-columns: 1fr;
+        max-height: 75vh;
+        overflow-y: auto;
+    }
+
+    .cg-megamenu__sidebar {
+        border-right: none;
+        border-bottom: 1px solid var(--cg-border);
+        max-height: 200px;
+    }
+
+    .cg-megamenu__content {
+        max-height: none;
+    }
+
+    .cg-newsletter__inner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+    }
+
+    .cg-newsletter__form {
+        max-width: 100%;
+    }
+
+    .cg-footer__grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================================
+   MÓVILES PEQUEÑOS (<= 420px)
+   ========================================================================== */
+@media (max-width: 420px) {
+    .cg-filter-form {
+        grid-template-columns: 1fr;
+    }
+
+    .cg-filter-actions {
+        grid-column: span 1;
+    }
+
+    .cg-search__select {
+        display: none;
+    }
+
+    .cg-newsletter__form {
+        flex-direction: column;
+        height: auto;
+        gap: 8px;
+        overflow: visible;
+    }
+
+    .cg-newsletter__form input,
+    .cg-newsletter__form button {
+        height: 44px;
+        border-radius: 4px;
+        width: 100%;
+    }
+}
