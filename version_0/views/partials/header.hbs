@@ -4,16 +4,11 @@
 
             <!-- Logo ConstruGuía -->
             <a href="/" class="cg-logo" aria-label="ConstruGuía Inicio">
-                <span class="cg-logo__mark">
-                    <svg viewBox="0 0 46 38" width="44" height="36" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M21 5C11.6 5 4 11.3 4 19C4 26.7 11.6 33 21 33C29.1 33 35.9 28.1 37.5 21.5H20V15.5H43.5C43.8 16.6 44 17.8 44 19C44 29.5 33.7 38 21 38C8.3 38 0 29.5 0 19C0 8.5 8.3 0 21 0C29.4 0 36.7 3.7 40.7 9.4L34.3 12.6C31.5 8.1 26.6 5 21 5Z" fill="#070B57"/>
-                        <path d="M22 15.5H43.5L41.5 21.5H22V15.5Z" fill="#E61919"/>
-                    </svg>
-                </span>
-                <span class="cg-logo__text">
-                    <span class="cg-logo__title"><strong>constru</strong><em>guía</em></span>
-                    <small class="cg-logo__subtitle">LA GUÍA DE LA CONSTRUCCIÓN EN VENEZUELA</small>
-                </span>
+                
+                <!-- Logo ConstruGuía (PNG) -->
+<a href="/" class="cg-logo" aria-label="ConstruGuía Inicio">
+    <img src="/img/logo-construguia.png" alt="ConstruGuía - La Guía de la Construcción en Venezuela" class="cg-logo__img">
+</a>
             </a>
 
             <!-- Buscador principal -->
@@ -77,18 +72,14 @@
         <div class="cg-container cg-nav__inner">
             <div class="cg-nav__left">
                 <div class="cg-dept-dropdown">
-                    <button type="button" class="cg-dept-btn">
-                        <i class="fa fa-bars"></i>
-                        <span>Buscar por Categoría</span>
-                    </button>
-                    <ul class="cg-dept-menu">
-                        <li><a href="/" data-quick-cat="materiales"><i class="fa fa-cubes"></i> Productos y Materiales</a></li>
-                        <li><a href="/" data-quick-cat="ferreteria"><i class="fa fa-wrench"></i> Ferretería y EPP</a></li>
-                        <li><a href="/" data-quick-cat="maquinaria"><i class="fa fa-cogs"></i> Alquiler de Maquinaria</a></li>
-                        <li><a href="/" data-quick-cat="acabados"><i class="fa fa-paint-brush"></i> Acabados y Sanitarios</a></li>
-                        <li><a href="/" data-quick-cat=""><i class="fa fa-th-large"></i> Ver todo el catálogo</a></li>
-                    </ul>
-                </div>
+    <button type="button" class="cg-dept-btn">
+        <i class="fa fa-bars"></i>
+        <span>Buscar por Categoría</span>
+    </button>
+    <ul class="cg-dept-menu" id="cg-dept-menu">
+        <!-- Se llena dinámicamente desde cg-filters-megamenu.js -->
+    </ul>
+</div>
 
                 <ul class="cg-nav__links">
                     <li><a href="/" class="{{#if isHome}}active{{/if}}">Inicio</a></li>
