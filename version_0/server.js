@@ -1,6 +1,15 @@
-const express = require('express');
 const path = require('path');
+require('dotenv').config({ path: path.join(__dirname, '.env') });
+
+const express = require('express');
+const cookieParser = require('cookie-parser');
 const { engine } = require('express-handlebars');
+const { testConnection } = require('./config/db');
+const { cargarUsuarioSesion } = require('./middlewares/auth.middleware');
+
+const viewsRoutes = require('./routes/views.routes');
+const authRoutes = require('./routes/auth.routes');
+const onboardingRoutes = require('./routes/onboarding.routes');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -8,7 +17,9 @@ const PORT = process.env.PORT || 3000;
 const rutaAdmin = path.join(__dirname, 'admin');
 const rutaTienda = path.join(__dirname, 'tienda');
 
-// 1. Configurar Handlebars
+app.set('trust proxy', 1);
+
+// 1. Motor de vistas Handlebars
 app.engine('hbs', engine({
   extname: '.hbs',
   defaultLayout: 'main',
@@ -18,33 +29,28 @@ app.engine('hbs', engine({
 app.set('view engine', 'hbs');
 app.set('views', path.join(__dirname, 'views'));
 
-// 2. Archivos estáticos (CSS, JS, imágenes, plugins y el panel admin)
+// 2. Middlewares globales (SIEMPRE antes de las rutas)
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+app.use(cookieParser());
+app.use(cargarUsuarioSesion);
+
+// 3. Archivos estáticos
 app.use('/admin', express.static(rutaAdmin));
 app.use('/', express.static(rutaTienda, { index: false }));
 
-// 3. Rutas con Handlebars (vistas modulares)
-app.get('/', (req, res) => {
-  res.render('home', {
-    title: 'ConstruGuía - La Guía de la Construcción en Venezuela',
-    isHome: true,
-    pageJs: '/js/construguia-home.js',
-  });
-});
+// 4. Rutas modulares
+app.use('/api/auth', authRoutes);
+app.use('/api/onboarding', onboardingRoutes);
+app.use('/', viewsRoutes);
 
-app.get('/Registro_Natural', (req, res) => {
-  res.render('registro-natural', {
-    title: 'ConstruGuía - Registro de Profesional o Técnico',
-    isDirectorio: true,
-    pageCss: '/css/registro-natural.css',
-    pageJs: '/js/registro-natural.js',
-  });
-});
-
-// Ruta temporal para login (usa tu login.html actual sin header ni footer)
-app.get('/login', (req, res) => {
-  res.sendFile(path.join(rutaTienda, 'login.html'));
-});
-
-app.listen(PORT, () => {
+// 5. Arranque
+app.listen(PORT, async () => {
   console.log(`Servidor ConstruGuía corriendo en http://localhost:${PORT}`);
+  try {
+    await testConnection();
+    console.log('✅ Conectado correctamente a MySQL en Aiven');
+  } catch (err) {
+    console.error('❌ Error conectando a MySQL en Aiven:', err.message);
+  }
 });
