@@ -54,10 +54,17 @@
                     </span>
                     <span class="cg-action-label">Carrito</span>
                 </a>
-                <a href="/login" class="cg-action-auth">
-                    <i class="fa fa-user-o"></i>
-                    <span>Ingresar /<br>Registrarse</span>
-                </a>
+                {{#if user}}
+<div class="cg-action-auth" style="gap: 10px;">
+    <i class="fa fa-user-circle"></i>
+    <span>{{user.nombre_mostrar}}<br><a href="#" id="cg-btn-logout" style="color: var(--cg-red); font-size: 11px;">Cerrar sesión</a></span>
+</div>
+{{else}}
+<a href="/login" class="cg-action-auth">
+    <i class="fa fa-user-o"></i>
+    <span>Ingresar /<br>Registrarse</span>
+</a>
+{{/if}}
 
                 <button type="button" class="cg-mobile-toggle" id="cg-mobile-toggle" aria-label="Abrir menú">
                     <i class="fa fa-bars"></i>
