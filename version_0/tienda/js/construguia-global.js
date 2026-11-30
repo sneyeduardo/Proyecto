@@ -124,3 +124,10 @@ document.addEventListener('DOMContentLoaded', () => {
         speakPinoIA(label, intent);
     });
 });
+
+// 5. Cerrar sesión global
+    document.getElementById('cg-btn-logout')?.addEventListener('click', async (e) => {
+        e.preventDefault();
+        await fetch('/api/auth/logout', { method: 'POST' });
+        window.location.href = '/login';
+    });
