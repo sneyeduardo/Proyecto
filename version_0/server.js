@@ -16,7 +16,8 @@ const PORT = process.env.PORT || 3000;
 
 const rutaAdmin = path.join(__dirname, 'admin');
 const rutaTienda = path.join(__dirname, 'tienda');
-
+const crudsRoutes = require('./routes/cruds.routes');
+app.use('/', crudsRoutes);
 app.set('trust proxy', 1);
 
 // 1. Motor de vistas Handlebars
