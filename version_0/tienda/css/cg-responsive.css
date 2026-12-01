@@ -35,38 +35,61 @@ body {
 
 /* Banner Hero fluido */
 .cg-hero--macro {
-    min-height: clamp(270px, 24vw, 390px);
-    padding: clamp(26px, 2.8vw, 48px) 0 clamp(70px, 6.5vw, 115px);
+    min-height: clamp(420px, 35vw, 550px);
+    padding: clamp(32px, 3vw, 50px) 0 clamp(48px, 4vw, 68px);
+    align-items: center;
 }
 
 .cg-hero--macro .cg-hero__content {
-    max-width: min(760px, 100%);
+    max-width: min(1150px, 100%);
 }
 
 .cg-hero--macro .cg-hero__content h1 {
-    font-size: clamp(26px, 2.6vw, 50px);
-    line-height: 1.05;
+    font-size: clamp(38px, 4.2vw, 76px);
+    line-height: 1.03;
+    margin-bottom: 14px;
 }
 
 .cg-hero--macro .cg-hero__company {
-    font-size: clamp(14px, 1.25vw, 22px);
+    font-size: clamp(18px, 1.9vw, 32px);
+    margin-bottom: 0;
 }
 
-/* Botonera Macro (4 tarjetas flotantes) */
+.cg-hero--macro .cg-hero__cta {
+    margin-top: clamp(46px, 4.2vw, 76px);
+    padding: clamp(15px, 1.25vw, 20px) clamp(38px, 3.2vw, 54px);
+    font-size: clamp(16px, 1.25vw, 21px);
+    gap: 12px;
+}
+
+.cg-hero--macro .cg-hero__cta i {
+    font-size: 1.2em;
+}
+
+/* Botonera Macro (4 tarjetas flotantes más anchas y cerca de los bordes) */
 .cg-macro-grid {
-    margin-top: clamp(-82px, -4.6vw, -48px);
-    gap: clamp(12px, 1.3vw, 22px);
+    margin-top: clamp(-41px, -2.3vw, -24px);
+    margin-left: clamp(-22px, -1.2vw, -4px);
+    margin-right: clamp(-22px, -1.2vw, -4px);
+    gap: clamp(12px, 1.1vw, 18px);
 }
 
 .cg-macro-card {
-    padding: clamp(16px, 1.4vw, 24px) clamp(16px, 1.4vw, 24px) clamp(16px, 1.3vw, 20px) clamp(22px, 1.7vw, 30px);
-    min-height: clamp(190px, 13vw, 235px);
+    padding: clamp(20px, 1.7vw, 28px) clamp(20px, 1.7vw, 28px) clamp(20px, 1.6vw, 24px) clamp(26px, 2vw, 34px);
+    min-height: clamp(215px, 15vw, 265px);
 }
 
 .cg-macro-card__title {
-    font-size: clamp(18px, 1.25vw, 23px);
+    font-size: clamp(20px, 1.45vw, 26px);
 }
 
+.cg-macro-card__desc {
+    font-size: clamp(13.5px, 0.95vw, 15.5px);
+}
+
+.cg-macro-card__link {
+    font-size: clamp(13.5px, 0.95vw, 15px);
+}
 /* Grilla de Productos Tendencia */
 .cg-product-grid {
     gap: clamp(12px, 1.1vw, 20px);
@@ -165,7 +188,7 @@ body {
 
     .cg-macro-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        margin-top: -46px;
+        margin-top: -23px;
     }
 
     .cg-product-grid {
