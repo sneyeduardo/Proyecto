@@ -1,0 +1,187 @@
+<link rel="stylesheet" href="/css/cruds.css">
+
+<main class="cg-crud-wrapper" data-entidad="{{cfg.slug}}" data-max-len="{{cfg.maxLen}}">
+  <!-- Navegación temporal entre módulos CRUD -->
+  <nav class="cg-crud-subnav" aria-label="Catálogos temporales">
+    {{#each navItems}}
+      <a href="{{href}}" class="cg-subnav-pill {{#if activo}}is-current{{/if}}">{{label}}</a>
+    {{/each}}
+  </nav>
+
+  <div class="cg-crud-container">
+    <!-- BARRA SUPERIOR AZUL OSCURO + BOTONERA CRUD -->
+    <div class="cg-crud-topbar">
+      <h1 class="cg-crud-topbar-title">{{cfg.tituloModulo}}</h1>
+      <div class="cg-crud-topbar-actions">
+        <button type="button" class="cg-top-btn cg-btn-green" id="btnCrudNew">Nuevo Registro</button>
+        <button type="button" class="cg-top-btn cg-btn-gray" id="btnCrudSave">Guardar Cambios</button>
+        <button type="button" class="cg-top-btn cg-btn-slate" id="btnCrudDelete" disabled>Eliminar</button>
+      </div>
+    </div>
+
+    <!-- Alerta de feedback -->
+    <div id="crudFeedback" class="cg-crud-feedback" role="alert" hidden></div>
+
+    <!-- CUERPO EN 2 COLUMNAS -->
+    <div class="cg-crud-body-grid">
+      <!-- COLUMNA IZQUIERDA: FORMULARIO -->
+      <section class="cg-crud-form-panel">
+        <h2 class="cg-panel-heading">{{cfg.formHeading}}</h2>
+
+        <form class="cg-crud-form" id="catalogCrudForm" novalidate>
+          <input type="hidden" id="recordIdHidden" value="">
+
+          <div class="cg-field-group">
+            <label for="recordIdDisplay">{{cfg.pkLabel}}</label>
+            <input type="text" id="recordIdDisplay" class="cg-readonly-input" value="Nuevo (Automático)" readonly>
+          </div>
+
+          {{#if hasParent}}
+            <div class="cg-field-group">
+              <div class="cg-label-row">
+                <label for="parentSelect">{{cfg.parent.formLabel}} <span class="cg-req">*</span></label>
+                <span class="cg-fk-tag">{{cfg.parent.fkConstraint}}</span>
+              </div>
+              <select id="parentSelect" class="cg-select" required>
+                <option value="">Selecciona una opción...</option>
+                {{#each padres}}
+                  <option value="{{id}}">{{id}} - {{label}}</option>
+                {{/each}}
+              </select>
+            </div>
+          {{/if}}
+
+          {{#if hasExtra}}
+            <div class="cg-field-group">
+              <label for="extraInput">
+                {{cfg.extraCol.label}} {{#if cfg.extraCol.required}}<span class="cg-req">*</span>{{/if}}
+              </label>
+              <input
+                type="text"
+                id="extraInput"
+                class="cg-text-input"
+                maxlength="{{cfg.extraCol.maxLen}}"
+                placeholder="{{cfg.extraCol.placeholder}}"
+                {{#if cfg.extraCol.required}}required{{/if}}
+              >
+            </div>
+          {{/if}}
+
+          <div class="cg-field-group">
+            <label for="descInput">{{cfg.descLabel}} (VARCHAR({{cfg.maxLen}}) • Único) <span class="cg-req">*</span></label>
+            <textarea
+              id="descInput"
+              class="cg-desc-textarea"
+              rows="3"
+              maxlength="{{cfg.maxLen}}"
+              placeholder="Escribe aquí..."
+              required
+            ></textarea>
+            <div class="cg-meta-row">
+              <span class="cg-unique-hint">Restricción única <code>{{cfg.uniqueConstraint}}</code></span>
+              <span class="cg-char-counter"><span id="charCount">0</span> / {{cfg.maxLen}}</span>
+            </div>
+          </div>
+
+          <div class="cg-field-group">
+            <label>Estado (status) <span class="cg-req">*</span></label>
+            <div class="cg-status-row">
+              <label class="cg-switch-wrap">
+                <input type="checkbox" id="statusSwitch" checked>
+                <span class="cg-switch-slider"></span>
+                <span class="cg-switch-text" id="statusSwitchText">ACTIVO</span>
+              </label>
+              <span class="cg-status-chip is-active" id="statusChip">Activo</span>
+            </div>
+          </div>
+
+          <button type="submit" class="cg-btn-save" id="btnSubmitForm">{{cfg.saveLabel}}</button>
+        </form>
+      </section>
+
+      <!-- COLUMNA DERECHA: LISTADO Y FILTROS -->
+      <section class="cg-crud-list-panel">
+        <h2 class="cg-panel-heading">{{cfg.listHeading}}</h2>
+
+        <div class="cg-filter-bar {{#if hasParent}}has-parent{{/if}}">
+          {{#if hasParent}}
+            <div class="cg-filter-col">
+              <label for="filterByParent">{{cfg.parent.filterLabel}}</label>
+              <select id="filterByParent" class="cg-filter-select">
+                <option value="">Todos</option>
+                {{#each padres}}
+                  <option value="{{id}}">{{id}} - {{label}}</option>
+                {{/each}}
+              </select>
+            </div>
+          {{/if}}
+
+          <div class="cg-filter-col cg-filter-search">
+            <input type="text" id="searchInput" class="cg-search-input" placeholder="{{cfg.searchPlaceholder}}">
+          </div>
+
+          <div class="cg-segmented-filter" role="group" aria-label="Filtrar por estado">
+            <button type="button" class="cg-seg-btn is-active" data-status-filter="ALL">Todos</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="ACTIVO">Activos</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="INACTIVO">Inactivos</button>
+          </div>
+        </div>
+
+        <div class="cg-table-wrap">
+          <table class="cg-crud-table" id="catalogTable">
+            <thead>
+              <tr>
+                <th>ID</th>
+                {{#if hasParent}}<th>{{cfg.parent.colHeader}}</th>{{/if}}
+                {{#if hasExtra}}<th>{{cfg.extraCol.colHeader}}</th>{{/if}}
+                <th>{{cfg.descLabel}}</th>
+                <th class="th-center">Estado</th>
+                <th class="th-center">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="catalogTableBody">
+              {{#each registros}}
+                <tr
+                  data-id="{{id}}"
+                  data-desc="{{descripcion}}"
+                  data-status="{{status}}"
+                  data-parent-id="{{parent_id}}"
+                  data-extra="{{extra_val}}"
+                >
+                  <td class="cg-col-id">#{{id}}</td>
+                  {{#if ../hasParent}}<td class="cg-col-fk">{{parent_label}} ({{parent_id}})</td>{{/if}}
+                  {{#if ../hasExtra}}<td class="cg-col-extra">{{extra_val}}</td>{{/if}}
+                  <td class="cg-col-desc">{{descripcion}}</td>
+                  <td class="th-center">
+                    <span class="cg-badge {{#if activo}}badge-activa{{else}}badge-inactiva{{/if}}">{{status}}</span>
+                  </td>
+                  <td class="th-center">
+                    <div class="cg-row-actions">
+                      <button type="button" class="cg-action-btn" data-action="edit" data-id="{{id}}">
+                        <i class="fa fa-pencil-square-o"></i><span>Editar</span>
+                      </button>
+                      {{#if activo}}
+                        <button type="button" class="cg-action-btn" data-action="deactivate" data-id="{{id}}">
+                          <i class="fa fa-times-circle-o"></i><span>Inactivar</span>
+                        </button>
+                      {{else}}
+                        <button type="button" class="cg-action-btn" data-action="activate" data-id="{{id}}">
+                          <i class="fa fa-check-circle-o"></i><span>Activar</span>
+                        </button>
+                      {{/if}}
+                      <button type="button" class="cg-action-btn" data-action="delete" data-id="{{id}}">
+                        <i class="fa fa-trash-o"></i><span>Eliminar</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              {{/each}}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="/js/crud-catalogo.js"></script>
