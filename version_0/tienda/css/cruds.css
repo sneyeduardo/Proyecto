@@ -476,3 +476,183 @@
     flex: 1;
   }
 }
+/* ==========================================================================
+   OPTIMIZACIÓN RESPONSIVE Y MÓVIL PARA TODOS LOS CRUDS (TABLET Y TELÉFONO)
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .cg-crud-body-grid,
+  .cg-grid-wide-form {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .cg-crud-wrapper {
+    padding: 12px 14px 32px;
+  }
+}
+
+@media (max-width: 767px) {
+  .cg-crud-wrapper {
+    padding: 10px 10px 28px;
+  }
+
+  /* Submenú superior deslizable con el dedo (evita muro de botones) */
+  .cg-crud-subnav {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    gap: 8px;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    scrollbar-width: none;
+  }
+
+  .cg-crud-subnav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cg-subnav-pill {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 8px 13px;
+    font-size: 12.5px;
+  }
+
+  /* Banner superior y botonera de acciones */
+  .cg-crud-topbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 12px 14px;
+  }
+
+  .cg-crud-topbar-title {
+    font-size: 14.5px;
+    line-height: 1.3;
+  }
+
+  .cg-crud-topbar-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .cg-top-btn {
+    padding: 9px 6px;
+    font-size: 11.5px;
+    text-align: center;
+  }
+
+  /* Paneles de formulario y listado */
+  .cg-crud-body-grid {
+    padding: 14px 12px;
+  }
+
+  .cg-panel-heading {
+    font-size: 15px;
+  }
+
+  /* Evita zoom automático en iOS/Safari y mejora área táctil */
+  .cg-crud-form input[type="text"],
+  .cg-crud-form input[type="email"],
+  .cg-crud-form input[type="password"],
+  .cg-crud-form input[type="number"],
+  .cg-crud-form input[type="date"],
+  .cg-crud-form input[type="datetime-local"],
+  .cg-crud-form select,
+  .cg-crud-form textarea,
+  .cg-search-input,
+  .cg-filter-select {
+    font-size: 16px;
+    min-height: 42px;
+  }
+
+  .cg-btn-save {
+    min-height: 44px;
+    font-size: 14px;
+  }
+
+  /* Barra de búsqueda + filtros segmentados deslizables */
+  .cg-filter-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .cg-filter-search,
+  .cg-filter-select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .cg-segmented-filter {
+    display: flex;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .cg-segmented-filter::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cg-seg-btn {
+    flex: 1 0 auto;
+    white-space: nowrap;
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+
+  /* Tablas con scroll horizontal fluido sin aplastar columnas */
+  .cg-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid #edf2f7;
+    border-radius: 6px;
+  }
+
+  .cg-crud-table {
+    min-width: 580px;
+  }
+
+  .cg-crud-table th,
+  .cg-crud-table td {
+    padding: 10px 8px;
+  }
+
+  .cg-row-actions {
+    gap: 10px;
+  }
+
+  .cg-action-btn {
+    min-width: 44px;
+    min-height: 40px;
+    justify-content: center;
+  }
+
+  /* Hub de módulos */
+  .cg-hub-grid {
+    grid-template-columns: 1fr;
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .cg-hub-link {
+    padding: 8px 12px;
+    font-size: 12.5px;
+  }
+}
+
+@media (max-width: 420px) {
+  .cg-crud-topbar-actions {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .cg-checks-grid {
+    grid-template-columns: 1fr;
+  }
+}
