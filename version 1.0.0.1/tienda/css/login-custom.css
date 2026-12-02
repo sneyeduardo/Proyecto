@@ -1,0 +1,564 @@
+:root {
+    --cg-navy: #070B57;
+    --cg-blue: #1A4F8B;
+    --cg-red: #E61919;
+    --cg-red-hover: #C41414;
+    --cg-gold: #C59B27;
+    --cg-carbon: #1E242B;
+    --cg-steel: #5C6672;
+    --cg-border: #EAEEF2;
+    --cg-bg: #F7F8FA;
+    --cg-white: #FFFFFF;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    font-family: "Work Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(135deg, #070B57 0%, #101A70 55%, #1A4F8B 100%);
+    color: var(--cg-carbon);
+    min-height: 100vh;
+}
+
+.cg-auth-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 16px;
+}
+
+/* Tarjeta principal */
+.cg-auth-card {
+    position: relative;
+    width: 100%;
+    max-width: 470px;
+    background-color: var(--cg-white);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 22px 50px rgba(4, 7, 45, 0.42);
+    padding: 34px 34px 26px;
+}
+
+.cg-auth-card__bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--cg-navy) 0%, var(--cg-red) 60%, var(--cg-gold) 100%);
+}
+
+/* Logo superior */
+.cg-auth-logo {
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.cg-auth-logo img {
+    display: inline-block;
+    height: 48px;
+    width: auto;
+    max-width: 240px;
+    object-fit: contain;
+}
+
+.cg-auth-logo__fallback {
+    display: none;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.6px;
+}
+
+.cg-auth-logo__fallback strong {
+    color: var(--cg-navy);
+}
+
+.cg-auth-logo__fallback em {
+    font-style: normal;
+    color: var(--cg-red);
+}
+
+.cg-auth-subtitle {
+    margin: 8px 0 0;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--cg-steel);
+}
+
+/* Selector de 3 tipos de autenticación */
+.cg-role-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    padding: 5px;
+    background-color: #EEF2F6;
+    border-radius: 10px;
+    margin-bottom: 22px;
+}
+
+.cg-role-tab {
+    border: 1px solid transparent;
+    background: transparent;
+    border-radius: 7px;
+    padding: 9px 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    color: var(--cg-steel);
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1.2;
+    transition: all 0.2s ease;
+}
+
+.cg-role-tab i {
+    font-size: 15px;
+}
+
+.cg-role-tab:hover {
+    color: var(--cg-navy);
+}
+
+.cg-role-tab.active {
+    background-color: var(--cg-navy);
+    color: var(--cg-white);
+    box-shadow: 0 4px 10px rgba(7, 11, 87, 0.22);
+}
+
+.cg-role-tab.active i {
+    color: var(--cg-gold);
+}
+
+/* Campos uniformes y centrados */
+.cg-field {
+    width: 100%;
+    margin-bottom: 18px;
+    text-align: center;
+}
+
+.cg-field > label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--cg-carbon);
+    text-align: center;
+}
+
+.cg-input {
+    display: block;
+    width: 100%;
+    height: 46px;
+    padding: 0 42px;
+    border: 1px solid #D5DCE4;
+    border-radius: 7px;
+    background-color: var(--cg-white);
+    color: var(--cg-carbon);
+    font-family: inherit;
+    font-size: 14px;
+    text-align: center;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cg-input::placeholder {
+    color: #8E99A8;
+    text-align: center;
+}
+
+.cg-input:focus {
+    border-color: var(--cg-blue);
+    box-shadow: 0 0 0 3px rgba(26, 79, 139, 0.14);
+}
+
+/* Grupo unificado: Tipo de documento + Número (mismo ancho total que Contraseña) */
+.cg-doc-group {
+    position: relative;
+    display: flex;
+    width: 100%;
+    height: 46px;
+    border: 1px solid #D5DCE4;
+    border-radius: 7px;
+    overflow: visible;
+    background-color: var(--cg-white);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cg-doc-group:focus-within {
+    border-color: var(--cg-blue);
+    box-shadow: 0 0 0 3px rgba(26, 79, 139, 0.14);
+}
+
+.cg-doc-dropdown {
+    position: relative;
+    flex: 0 0 68px;
+    width: 68px;
+    height: 100%;
+}
+
+.cg-doc-trigger {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border: none;
+    border-right: 1px solid var(--cg-border);
+    border-radius: 6px 0 0 6px;
+    background-color: var(--cg-bg);
+    color: var(--cg-navy);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    outline: none;
+    transition: background-color 0.15s ease;
+}
+
+.cg-doc-trigger:hover {
+    background-color: #EEF2F6;
+}
+
+.cg-doc-trigger i {
+    position: absolute;
+    right: 9px;
+    font-size: 14px;
+    color: var(--cg-navy);
+    transition: transform 0.2s ease;
+}
+
+.cg-doc-dropdown.is-open .cg-doc-trigger i {
+    transform: rotate(180deg);
+}
+
+.cg-doc-menu {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: -1px;
+    width: calc(100% + 2px);
+    margin: 0;
+    padding: 4px 0;
+    list-style: none;
+    background-color: var(--cg-white);
+    border: 1px solid #D5DCE4;
+    border-radius: 7px;
+    box-shadow: 0 10px 24px rgba(7, 11, 87, 0.16);
+    z-index: 30;
+}
+
+.cg-doc-menu li {
+    height: 34px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--cg-navy);
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.cg-doc-menu li:hover {
+    background-color: #EEF2F6;
+}
+
+.cg-doc-menu li.is-selected {
+    background-color: var(--cg-blue);
+    color: var(--cg-white);
+}
+
+
+
+
+
+.cg-doc-input {
+    flex: 1;
+    height: 100%;
+    border: none;
+    border-radius: 0 6px 6px 0;
+    padding: 0 76px 0 8px;
+    text-align: center;
+}
+
+.cg-doc-input:focus {
+    box-shadow: none;
+}
+
+.cg-doc-group.is-single .cg-doc-dropdown {
+    display: none;
+}
+
+.cg-doc-group.is-single .cg-doc-input {
+    border-radius: 6px;
+    padding: 0 42px;
+}
+
+.cg-doc-group.is-single .cg-doc-input {
+    padding: 0 42px;
+}
+
+/* Contraseña con ojito integrado */
+.cg-password-wrap {
+    position: relative;
+    width: 100%;
+}
+
+.cg-toggle-password {
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    border: none;
+    background: transparent;
+    color: var(--cg-steel);
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s ease;
+}
+
+.cg-toggle-password:hover,
+.cg-toggle-password.is-visible {
+    color: var(--cg-navy);
+}
+
+/* Fila Recuérdame + Olvidó clave */
+.cg-auth-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 4px 0 20px;
+    flex-wrap: wrap;
+}
+
+.cg-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    color: var(--cg-carbon);
+    cursor: pointer;
+    margin: 0;
+}
+
+.cg-check input {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--cg-navy);
+    cursor: pointer;
+}
+
+.cg-link,
+.cg-link-btn {
+    border: none;
+    background: transparent;
+    padding: 0;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--cg-blue);
+    cursor: pointer;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.cg-link:hover,
+.cg-link-btn:hover {
+    color: var(--cg-red);
+    text-decoration: underline;
+}
+
+.cg-link-muted {
+    color: var(--cg-steel);
+}
+
+/* Botón principal CTA Rojo ConstruGuía */
+.cg-btn-primary {
+    width: 100%;
+    height: 46px;
+    border: none;
+    border-radius: 7px;
+    background-color: var(--cg-red);
+    color: var(--cg-white);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(230, 25, 25, 0.28);
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.cg-btn-primary:hover {
+    background-color: var(--cg-red-hover);
+    transform: translateY(-1px);
+}
+
+/* Vista OTP y Recuperar */
+.cg-otp-head {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.cg-otp-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    background-color: #EEF2F6;
+    color: var(--cg-navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    border: 1px solid #D5DCE4;
+}
+
+.cg-otp-head h2 {
+    margin: 0 0 6px;
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--cg-navy);
+}
+
+.cg-otp-head p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--cg-steel);
+    line-height: 1.45;
+}
+
+.cg-otp-inputs {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+    margin-bottom: 22px;
+}
+
+.cg-otp-box {
+    width: 100%;
+    height: 50px;
+    border: 1.5px solid #D5DCE4;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--cg-navy);
+    text-align: center;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cg-otp-box:focus {
+    border-color: var(--cg-red);
+    box-shadow: 0 0 0 3px rgba(230, 25, 25, 0.14);
+}
+
+/* Footer interno de tarjeta */
+.cg-auth-footer {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--cg-border);
+    text-align: center;
+}
+
+.cg-auth-footer p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--cg-steel);
+}
+
+.cg-auth-footer--internal p {
+    color: var(--cg-navy);
+    font-weight: 500;
+    font-size: 12.5px;
+}
+
+.cg-auth-footer--internal i {
+    color: var(--cg-gold);
+    margin-right: 4px;
+}
+
+.cg-mt-8 {
+    margin-top: 8px !important;
+}
+
+/* Feedback visual */
+.cg-auth-feedback {
+    margin-top: 16px;
+    padding: 11px 14px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.cg-auth-feedback.is-success {
+    background-color: #ECFDF5;
+    color: #065F46;
+    border: 1px solid #A7F3D0;
+}
+
+.cg-auth-feedback.is-error {
+    background-color: #FEF2F2;
+    color: #991B1B;
+    border: 1px solid #FECACA;
+}
+
+.cg-auth-feedback.is-info {
+    background-color: #EFF6FF;
+    color: #1E40AF;
+    border: 1px solid #BFDBFE;
+}
+
+/* Enlace inferior volver al portal */
+.cg-back-home {
+    margin-top: 18px;
+    text-align: center;
+}
+
+.cg-back-home a {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--cg-steel);
+    text-decoration: none;
+}
+
+.cg-back-home a:hover {
+    color: var(--cg-navy);
+}
+
+@media (max-width: 479px) {
+    .cg-auth-card {
+        padding: 28px 20px 22px;
+    }
+
+    .cg-role-tab span {
+        font-size: 10.5px;
+    }
+
+    .cg-otp-box {
+        height: 44px;
+        font-size: 18px;
+    }
+}

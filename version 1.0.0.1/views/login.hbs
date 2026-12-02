@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{title}}</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/plugins/font-awesome/css/font-awesome.min.css">
+    <link rel="stylesheet" href="/css/login-custom.css">
+</head>
+
+<body>
+    <main class="cg-auth-page">
+        <div class="cg-auth-card">
+
+            <!-- Franja superior corporativa -->
+            <div class="cg-auth-card__bar"></div>
+
+            <!-- Logo oficial -->
+            <div class="cg-auth-logo">
+                <a href="/" aria-label="Volver al inicio de ConstruGuía">
+                    <img src="/img/logo-construguia.png" alt="ConstruGuía" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+                    <span class="cg-auth-logo__fallback"><strong>constru</strong><em>guía</em></span>
+                </a>
+                <p class="cg-auth-subtitle">Acceso seguro a tu cuenta</p>
+            </div>
+
+            <!-- ==================== VISTA 1: INICIO DE SESIÓN ==================== -->
+            <section id="view-login" class="cg-auth-view">
+
+                <!-- Selector de los 3 tipos de autenticación -->
+                <div class="cg-role-tabs" id="cg-role-tabs" role="tablist" aria-label="Tipo de autenticación">
+                    <button type="button" class="cg-role-tab active" data-auth-type="NATURAL" role="tab" aria-selected="true">
+                        <i class="fa fa-user"></i>
+                        <span>Persona Natural</span>
+                    </button>
+                    <button type="button" class="cg-role-tab" data-auth-type="JURIDICO" role="tab" aria-selected="false">
+                        <i class="fa fa-building"></i>
+                        <span>Persona Jurídica</span>
+                    </button>
+                    <button type="button" class="cg-role-tab" data-auth-type="USUARIO_APP" role="tab" aria-selected="false">
+                        <i class="fa fa-shield"></i>
+                        <span>Usuario App</span>
+                    </button>
+                </div>
+
+                <form id="form-login" novalidate>
+                    <input type="hidden" id="auth-type" name="tipo_actor" value="NATURAL">
+
+                    <!-- Identificador único (Cédula o RIF según el perfil) -->
+                    <!-- Identificador único (Cédula o RIF según el perfil) -->
+                    <div class="cg-field">
+                        <label for="doc-number" id="doc-field-label">Documento de Identidad (Cédula)</label>
+                        <div class="cg-doc-group" id="cg-doc-group">
+                            <div class="cg-doc-dropdown" id="cg-doc-dropdown">
+                                <input type="hidden" id="doc-type" name="tipo_documento" value="V">
+                                <button type="button" class="cg-doc-trigger" id="doc-type-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Tipo de documento">
+                                    <span id="doc-type-label">V</span>
+                                    <i class="fa fa-angle-down" aria-hidden="true"></i>
+                                </button>
+                                <ul class="cg-doc-menu" id="doc-type-menu" role="listbox" hidden>
+                                    <li role="option" data-value="V" class="is-selected">V</li>
+                                    <li role="option" data-value="E">E</li>
+                                    <li role="option" data-value="P">P</li>
+                                    <li role="option" data-value="J">J</li>
+                                    <li role="option" data-value="C">C</li>
+                                    <li role="option" data-value="G">G</li>
+                                    <li role="option" data-value="R">R</li>
+                                </ul>
+                            </div>
+                            <input type="text" id="doc-number" name="numero_documento" class="cg-input cg-doc-input" placeholder="Ej. 28456789" autocomplete="username" required>
+                        </div>
+                    </div>
+
+                    <!-- Contraseña con ojito -->
+                    <div class="cg-field">
+                        <label for="login-password">Contraseña</label>
+                        <div class="cg-password-wrap">
+                            <input type="password" id="login-password" name="password" class="cg-input" placeholder="Ingresa tu contraseña" autocomplete="current-password" required>
+                            <button type="button" class="cg-toggle-password" data-target="login-password" aria-label="Mostrar u ocultar contraseña">
+                                <i class="fa fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Recuérdame + Olvidó contraseña -->
+                    <div class="cg-auth-options">
+                        <label class="cg-check" for="remember-me">
+                            <input type="checkbox" id="remember-me" name="remember">
+                            <span>Mantener sesión</span>
+                        </label>
+                        <button type="button" class="cg-link-btn" data-go-view="view-forgot">
+                            ¿Se te olvidó la contraseña?
+                        </button>
+                    </div>
+
+                    <!-- Botón principal -->
+                    <button type="submit" class="cg-btn-primary" id="btn-login-submit">
+                        Iniciar Sesión
+                    </button>
+                </form>
+
+                <!-- Pie dinámico según tipo de perfil -->
+                <div class="cg-auth-footer" id="cg-register-footer">
+                    <p id="cg-register-text">
+                        ¿No tienes cuenta todavía?
+                        <a href="/Registro_Natural" id="cg-register-link" class="cg-link">Regístrate como Persona Natural</a>
+                    </p>
+                </div>
+
+                <div class="cg-auth-footer cg-auth-footer--internal" id="cg-internal-footer" hidden>
+                    <p><i class="fa fa-lock"></i> Acceso exclusivo para personal interno de ConstruGuía.</p>
+                </div>
+            </section>
+
+            <!-- ==================== VISTA 2: VERIFICACIÓN OTP (2FA) ==================== -->
+            <section id="view-otp" class="cg-auth-view" hidden>
+                <div class="cg-otp-head">
+                    <span class="cg-otp-icon"><i class="fa fa-key"></i></span>
+                    <h2>Verificación en 2 pasos</h2>
+                    <p id="cg-otp-desc">Ingresa el código de 6 dígitos enviado a tu correo registrado.</p>
+                </div>
+
+                <form id="form-otp" novalidate>
+                    <div class="cg-otp-inputs" id="cg-otp-inputs">
+                        <input type="text" inputmode="numeric" maxlength="1" class="cg-otp-box" aria-label="Dígito 1" required>
+                        <input type="text" inputmode="numeric" maxlength="1" class="cg-otp-box" aria-label="Dígito 2" required>
+                        <input type="text" inputmode="numeric" maxlength="1" class="cg-otp-box" aria-label="Dígito 3" required>
+                        <input type="text" inputmode="numeric" maxlength="1" class="cg-otp-box" aria-label="Dígito 4" required>
+                        <input type="text" inputmode="numeric" maxlength="1" class="cg-otp-box" aria-label="Dígito 5" required>
+                        <input type="text" inputmode="numeric" maxlength="1" class="cg-otp-box" aria-label="Dígito 6" required>
+                    </div>
+
+                    <button type="submit" class="cg-btn-primary">Confirmar e Ingresar</button>
+                </form>
+
+                <div class="cg-auth-footer">
+                    <p>
+                        ¿No recibiste el código?
+                        <button type="button" class="cg-link-btn" id="btn-resend-otp">Reenviar código</button>
+                    </p>
+                    <p class="cg-mt-8">
+                        <button type="button" class="cg-link-btn cg-link-muted" data-go-view="view-login">
+                            <i class="fa fa-angle-left"></i> Cambiar cuenta o volver
+                        </button>
+                    </p>
+                </div>
+            </section>
+
+            <!-- ==================== VISTA 3: RECUPERAR CONTRASEÑA ==================== -->
+            <section id="view-forgot" class="cg-auth-view" hidden>
+                <div class="cg-otp-head">
+                    <span class="cg-otp-icon"><i class="fa fa-envelope-o"></i></span>
+                    <h2>Recuperar acceso</h2>
+                    <p>Ingresa tu Cédula o RIF y te enviaremos un código OTP para restablecer tu contraseña.</p>
+                </div>
+
+                <form id="form-forgot" novalidate>
+                    <div class="cg-field">
+                        <label for="forgot-actor">Tipo de cuenta</label>
+                        <select id="forgot-actor" class="cg-input">
+                            <option value="NATURAL">Persona Natural (Cédula / Doc.)</option>
+                            <option value="JURIDICO">Persona Jurídica (RIF / NIT)</option>
+                            <option value="USUARIO_APP">Usuario de Aplicación (Cédula)</option>
+                        </select>
+                    </div>
+
+                    <div class="cg-field">
+                        <label for="forgot-doc">Número de Cédula o RIF</label>
+                        <input type="text" id="forgot-doc" class="cg-input" placeholder="Ej. 28456789 o J-12345678-9" required>
+                    </div>
+
+                    <button type="submit" class="cg-btn-primary">Enviar código de recuperación</button>
+                </form>
+
+                <div class="cg-auth-footer">
+                    <p>
+                        <button type="button" class="cg-link-btn" data-go-view="view-login">
+                            <i class="fa fa-angle-left"></i> Volver a iniciar sesión
+                        </button>
+                    </p>
+                </div>
+            </section>
+
+            <!-- Mensaje de estado -->
+            <div id="cg-auth-feedback" class="cg-auth-feedback" role="alert" aria-live="polite" hidden></div>
+
+            <!-- Volver a la tienda -->
+            <div class="cg-back-home">
+                <a href="/"><i class="fa fa-arrow-left"></i> Volver al portal ConstruGuía</a>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="/js/login.js"></script>
+</body>
+
+</html>

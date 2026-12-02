@@ -1,0 +1,27 @@
+<link rel="stylesheet" href="/css/cruds.css">
+
+<main class="cg-crud-wrapper">
+  <div class="cg-crud-container">
+    <div class="cg-crud-topbar">
+      <h1 class="cg-crud-topbar-title">Módulos CRUD de ConstruGuía • Acceso Temporal en Tienda</h1>
+    </div>
+
+    <div class="cg-hub-grid">
+      {{#each grupos}}
+        <section class="cg-hub-card">
+          <h2 class="cg-hub-title">{{titulo}}</h2>
+          <p class="cg-hub-desc">{{descripcion}}</p>
+          <div class="cg-hub-links">
+            {{#each items}}
+              {{#if activo}}
+                <a href="{{href}}" class="cg-hub-link is-ready">{{label}}</a>
+              {{else}}
+                <span class="cg-hub-link is-pending" title="Próxima fase">{{label}}</span>
+              {{/if}}
+            {{/each}}
+          </div>
+        </section>
+      {{/each}}
+    </div>
+  </div>
+</main>

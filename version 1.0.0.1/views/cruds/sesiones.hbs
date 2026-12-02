@@ -1,0 +1,145 @@
+<link rel="stylesheet" href="/css/cruds.css">
+
+<main class="cg-crud-wrapper" data-modulo="sesiones">
+  <nav class="cg-crud-subnav">
+    {{#each navItems}}
+      <a href="{{href}}" class="cg-subnav-pill {{#if activo}}is-current{{/if}}">{{label}}</a>
+    {{/each}}
+  </nav>
+
+  <div class="cg-crud-container">
+    <div class="cg-crud-topbar">
+      <h1 class="cg-crud-topbar-title">Gestión de Sesiones de Usuarios • Control de Accesos Activos</h1>
+      <div class="cg-crud-topbar-actions">
+        <button type="button" class="cg-top-btn cg-btn-green" id="btnCrudNew">Nuevo Registro</button>
+        <button type="button" class="cg-top-btn cg-btn-gray" id="btnCrudSave">Guardar Cambios</button>
+        <button type="button" class="cg-top-btn cg-btn-slate" id="btnCrudDelete" disabled>Eliminar</button>
+      </div>
+    </div>
+
+    <div id="crudFeedback" class="cg-crud-feedback" role="alert" hidden></div>
+
+    <div class="cg-crud-body-grid cg-grid-wide-form">
+      <section class="cg-crud-form-panel">
+        <h2 class="cg-panel-heading">Registro / Edición de Sesión</h2>
+
+        <form class="cg-crud-form" id="sesionForm" novalidate>
+          <input type="hidden" id="sesEditId" value="">
+
+          <div class="cg-field-group">
+            <label for="sesIdInput">Identificador de Sesión</label>
+            <div class="cg-uuid-row">
+              <input type="text" id="sesIdInput" class="cg-text-input cg-mono" maxlength="36" placeholder="Se genera automáticamente si queda vacío">
+              <button type="button" class="cg-icon-btn" id="btnGenSesUuid" title="Generar identificador"><i class="fa fa-refresh"></i></button>
+            </div>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="sesUsuario">Usuario <span class="cg-req">*</span></label>
+            <select id="sesUsuario" class="cg-select" required>
+              <option value="">Selecciona un usuario...</option>
+              {{#each usuarios}}
+                <option value="{{usuario_id}}">#{{usuario_id}} - {{nombre_mostrar}} ({{email}})</option>
+              {{/each}}
+            </select>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="sesTokenHash">Huella de Token de Sesión (Opcional — se genera automáticamente)</label>
+            <input type="text" id="sesTokenHash" class="cg-text-input cg-mono" maxlength="64" placeholder="Se calculará automáticamente al guardar">
+          </div>
+
+          <div class="cg-field-group">
+            <label for="sesUa">Navegador / Dispositivo</label>
+            <input type="text" id="sesUa" class="cg-text-input" maxlength="255" placeholder="Mozilla/5.0...">
+          </div>
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="sesIp">IP de Conexión <span class="cg-req">*</span></label>
+              <input type="text" id="sesIp" class="cg-text-input" maxlength="45" placeholder="190.202.44.118" required>
+            </div>
+            <div class="cg-field-group">
+              <label for="sesExpira">Fecha de Expiración <span class="cg-req">*</span></label>
+              <input type="datetime-local" id="sesExpira" class="cg-text-input" required>
+            </div>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="sesRevocada">Estado de Sesión <span class="cg-req">*</span></label>
+            <select id="sesRevocada" class="cg-select">
+              <option value="0">Activa (No Revocada)</option>
+              <option value="1">Revocada (Cerrada)</option>
+            </select>
+          </div>
+
+          <button type="submit" class="cg-btn-save">Guardar Sesión</button>
+        </form>
+      </section>
+
+      <section class="cg-crud-list-panel">
+        <h2 class="cg-panel-heading">Listado de Sesiones</h2>
+
+        <div class="cg-filter-bar">
+          <div class="cg-filter-col cg-filter-search">
+            <input type="text" id="searchInput" class="cg-search-input" placeholder="Buscar por usuario, IP o dispositivo...">
+          </div>
+          <div class="cg-segmented-filter">
+            <button type="button" class="cg-seg-btn is-active" data-status-filter="ALL">Todas</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="ACTIVA">Activas</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="REVOCADA">Revocadas</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="EXPIRADA">Expiradas</button>
+          </div>
+        </div>
+
+        <div class="cg-table-wrap">
+          <table class="cg-crud-table">
+            <thead>
+              <tr>
+                <th>Sesión</th>
+                <th>Usuario / IP</th>
+                <th>Dispositivo / Expira</th>
+                <th class="th-center">Estado</th>
+                <th class="th-center">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="auditoriaTableBody">
+              {{#each sesiones}}
+                <tr data-status="{{estado}}">
+                  <td class="cg-col-id cg-mono" title="{{sesion_id}}">{{short_id}}</td>
+                  <td>
+                    <strong>{{usuario_nombre}}</strong><br>
+                    <small class="cg-muted">{{ip_conexion}}</small>
+                  </td>
+                  <td>
+                    <strong>{{dispositivo}}</strong><br>
+                    <small class="cg-muted">Exp: {{expira_fmt}}</small>
+                  </td>
+                  <td class="th-center">
+                    <span class="cg-badge badge-{{estado_slug}}">{{estado}}</span>
+                  </td>
+                  <td class="th-center">
+                    <div class="cg-row-actions">
+                      <button type="button" class="cg-action-btn" data-action="edit" data-id="{{sesion_id}}">
+                        <i class="fa fa-pencil-square-o"></i><span>Editar</span>
+                      </button>
+                      <button type="button" class="cg-action-btn" data-action="{{#if es_activa}}revoke{{else}}activate{{/if}}" data-id="{{sesion_id}}">
+                        <i class="fa {{#if es_activa}}fa-times-circle-o{{else}}fa-check-circle-o{{/if}}"></i>
+                        <span>{{#if es_activa}}Revocar{{else}}Activar{{/if}}</span>
+                      </button>
+                      <button type="button" class="cg-action-btn" data-action="delete" data-id="{{sesion_id}}">
+                        <i class="fa fa-trash-o"></i><span>Eliminar</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              {{/each}}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="/js/cruds/auditoria.js"></script>

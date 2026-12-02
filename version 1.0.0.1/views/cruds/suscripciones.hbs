@@ -1,0 +1,171 @@
+<link rel="stylesheet" href="/css/cruds.css">
+
+<main class="cg-crud-wrapper" data-modulo="suscripciones">
+  <nav class="cg-crud-subnav">
+    {{#each navItems}}
+      <a href="{{href}}" class="cg-subnav-pill {{#if activo}}is-current{{/if}}">{{label}}</a>
+    {{/each}}
+  </nav>
+
+  <div class="cg-crud-container">
+    <div class="cg-crud-topbar">
+      <h1 class="cg-crud-topbar-title">Gestión de Suscripciones de Clientes • Planes Asociados</h1>
+      <div class="cg-crud-topbar-actions">
+        <button type="button" class="cg-top-btn cg-btn-green" id="btnCrudNew">Nuevo Registro</button>
+        <button type="button" class="cg-top-btn cg-btn-gray" id="btnCrudSave">Guardar Cambios</button>
+        <button type="button" class="cg-top-btn cg-btn-slate" id="btnCrudDelete" disabled>Eliminar</button>
+      </div>
+    </div>
+
+    <div id="crudFeedback" class="cg-crud-feedback" role="alert" hidden></div>
+
+    <div class="cg-crud-body-grid">
+      <section class="cg-crud-form-panel">
+        <h2 class="cg-panel-heading">Registro / Edición de Suscripción</h2>
+
+        <form class="cg-crud-form" id="suscripcionForm" novalidate>
+          <input type="hidden" id="subIdHidden" value="">
+
+          <div class="cg-field-group">
+            <label for="subIdDisplay">ID Suscripción </label>
+            <input type="text" id="subIdDisplay" class="cg-readonly-input" value="Nuevo (Automático)" readonly>
+          </div>
+
+          <div class="cg-field-group">
+            <div class="cg-label-row">
+              <label for="subActor">Cliente / Actor <span class="cg-req">*</span></label>
+              
+            </div>
+            <select id="subActor" class="cg-select" required>
+              <option value="">Selecciona actor...</option>
+              {{#each actores}}
+                <option value="{{actor_id}}">#{{actor_id}} - {{nombre_actor}} ({{tipo_actor}})</option>
+              {{/each}}
+            </select>
+          </div>
+
+          <div class="cg-field-group">
+            <div class="cg-label-row">
+              <label for="subPlan">Plan de Afiliación <span class="cg-req">*</span></label>
+              
+            </div>
+            <select id="subPlan" class="cg-select" required>
+              <option value="">Selecciona plan...</option>
+              {{#each planes}}
+                <option value="{{plan_id}}">#{{plan_id}} - {{codigo_plan}} ({{nombre}})</option>
+              {{/each}}
+            </select>
+          </div>
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="subCiclo">Ciclo Facturación <span class="cg-req">*</span></label>
+              <select id="subCiclo" class="cg-select">
+                <option value="GRATUITO">GRATUITO</option>
+                <option value="MENSUAL">MENSUAL</option>
+                <option value="ANUAL">ANUAL</option>
+              </select>
+            </div>
+            <div class="cg-field-group">
+              <label for="subEstado">Estado Suscripción <span class="cg-req">*</span></label>
+              <select id="subEstado" class="cg-select">
+                <option value="ACTIVA">ACTIVA</option>
+                <option value="PENDIENTE_PAGO">PENDIENTE_PAGO</option>
+                <option value="VENCIDA">VENCIDA</option>
+                <option value="CANCELADA">CANCELADA</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="subInicio">Fecha Inicio <span class="cg-req">*</span></label>
+              <input type="datetime-local" id="subInicio" class="cg-text-input" required>
+            </div>
+            <div class="cg-field-group">
+              <label for="subFin">Fecha Fin (Opcional)</label>
+              <input type="datetime-local" id="subFin" class="cg-text-input">
+            </div>
+          </div>
+
+          <div class="cg-field-group">
+            <label>Renovación Automática</label>
+            <div class="cg-status-row">
+              <label class="cg-switch-wrap">
+                <input type="checkbox" id="subRenovacion" checked>
+                <span class="cg-switch-slider"></span>
+                <span class="cg-switch-text" id="subRenovacionText">SÍ / Activa</span>
+              </label>
+            </div>
+          </div>
+
+          <button type="submit" class="cg-btn-save">Guardar Suscripción</button>
+        </form>
+      </section>
+
+      <section class="cg-crud-list-panel">
+        <h2 class="cg-panel-heading">Listado de Suscripciones</h2>
+
+        <div class="cg-filter-bar">
+          <div class="cg-filter-col cg-filter-search">
+            <input type="text" id="searchInput" class="cg-search-input" placeholder="Buscar cliente, plan o ciclo...">
+          </div>
+          <div class="cg-segmented-filter">
+            <button type="button" class="cg-seg-btn is-active" data-status-filter="ALL">Todas</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="ACTIVA">Activas</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="PENDIENTE_PAGO">Pendientes</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="VENCIDA">Vencidas</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="CANCELADA">Canceladas</button>
+          </div>
+        </div>
+
+        <div class="cg-table-wrap">
+          <table class="cg-crud-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Cliente / Plan</th>
+                <th>Ciclo / Vigencia</th>
+                <th class="th-center">Estado</th>
+                <th class="th-center">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="planesTableBody">
+              {{#each suscripciones}}
+                <tr data-status="{{estado_suscripcion}}">
+                  <td class="cg-col-id">#{{suscripcion_id}}</td>
+                  <td>
+                    <strong>{{cliente_nombre}}</strong><br>
+                    <small class="cg-muted">{{plan_nombre}}</small>
+                  </td>
+                  <td>
+                    <strong>{{ciclo_facturacion}}</strong><br>
+                    <small class="cg-muted">{{ini_corta}} → {{fin_corta}}</small>
+                  </td>
+                  <td class="th-center">
+                    <span class="cg-badge badge-{{estado_slug}}">{{estado_suscripcion}}</span>
+                  </td>
+                  <td class="th-center">
+                    <div class="cg-row-actions">
+                      <button type="button" class="cg-action-btn" data-action="edit" data-id="{{suscripcion_id}}">
+                        <i class="fa fa-pencil-square-o"></i><span>Editar</span>
+                      </button>
+                      <button type="button" class="cg-action-btn" data-action="cycle" data-id="{{suscripcion_id}}">
+                        <i class="fa fa-refresh"></i><span>Estado</span>
+                      </button>
+                      <button type="button" class="cg-action-btn" data-action="delete" data-id="{{suscripcion_id}}">
+                        <i class="fa fa-trash-o"></i><span>Eliminar</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              {{/each}}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="/js/cruds/planes.js"></script>

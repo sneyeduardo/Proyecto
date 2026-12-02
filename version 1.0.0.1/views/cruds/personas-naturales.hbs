@@ -1,0 +1,284 @@
+<link rel="stylesheet" href="/css/cruds.css">
+
+<main class="cg-crud-wrapper" data-modulo="personas-naturales">
+  <nav class="cg-crud-subnav">
+    {{#each navItems}}
+      <a href="{{href}}" class="cg-subnav-pill {{#if activo}}is-current{{/if}}">{{label}}</a>
+    {{/each}}
+  </nav>
+
+  <div class="cg-crud-container">
+    <div class="cg-crud-topbar">
+      <h1 class="cg-crud-topbar-title">Gestión de Personas Naturales • Profesionales y Técnicos</h1>
+      <div class="cg-crud-topbar-actions">
+        <button type="button" class="cg-top-btn cg-btn-green" id="btnCrudNew">Nuevo Registro</button>
+        <button type="button" class="cg-top-btn cg-btn-gray" id="btnCrudSave">Guardar Cambios</button>
+        <button type="button" class="cg-top-btn cg-btn-slate" id="btnCrudDelete" disabled>Eliminar</button>
+      </div>
+    </div>
+
+    <div id="crudFeedback" class="cg-crud-feedback" role="alert" hidden></div>
+
+    <div class="cg-crud-body-grid cg-grid-wide-form">
+      <section class="cg-crud-form-panel">
+        <h2 class="cg-panel-heading">Registro / Edición de Persona Natural</h2>
+
+        <form class="cg-crud-form" id="naturalForm" novalidate>
+          <input type="hidden" id="natEditMode" value="">
+
+          <div class="cg-row-3">
+            <div class="cg-field-group">
+              <label for="natTipoDoc">Tipo Doc <span class="cg-req">*</span></label>
+              <select id="natTipoDoc" class="cg-select" required>
+                {{#each catalogos.tiposDoc}}
+                  <option value="{{codigo}}">{{codigo}} - {{nombre}}</option>
+                {{/each}}
+              </select>
+            </div>
+            <div class="cg-field-group">
+              <label for="natNumDoc">Número Doc <span class="cg-req">*</span></label>
+              <input type="text" id="natNumDoc" class="cg-text-input" maxlength="30" required>
+            </div>
+            <div class="cg-field-group">
+              <label for="natTipoPerfil">Tipo Perfil <span class="cg-req">*</span></label>
+              <select id="natTipoPerfil" class="cg-select">
+                <option value="PROFESIONAL">PROFESIONAL</option>
+                <option value="TECNICO">TECNICO</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="natNombres">Nombres <span class="cg-req">*</span></label>
+              <input type="text" id="natNombres" class="cg-text-input" maxlength="100" required>
+            </div>
+            <div class="cg-field-group">
+              <label for="natApellidos">Apellidos <span class="cg-req">*</span></label>
+              <input type="text" id="natApellidos" class="cg-text-input" maxlength="100" required>
+            </div>
+          </div>
+
+          <div class="cg-row-3">
+            <div class="cg-field-group">
+              <label for="natCorreo">Correo Electrónico <span class="cg-req">*</span></label>
+              <input type="email" id="natCorreo" class="cg-text-input" maxlength="254" required>
+            </div>
+            <div class="cg-field-group">
+              <label for="natMovil">Teléfono Móvil <span class="cg-req">*</span></label>
+              <input type="text" id="natMovil" class="cg-text-input" maxlength="25" required>
+            </div>
+            <div class="cg-field-group">
+              <label for="natFechaNac">Fecha Nacimiento</label>
+              <input type="date" id="natFechaNac" class="cg-text-input">
+            </div>
+          </div>
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="natCategoria">Categoría <span class="cg-req">*</span></label>
+              <select id="natCategoria" class="cg-select" required>
+                <option value="">Selecciona categoría...</option>
+                {{#each catalogos.categorias}}
+                  <option value="{{id}}">{{descripcion}}</option>
+                {{/each}}
+              </select>
+            </div>
+            <div class="cg-field-group">
+              <label for="natSub1">Subespecialidad 1 <span class="cg-req">*</span></label>
+              <select id="natSub1" class="cg-select" required></select>
+            </div>
+          </div>
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="natSub2">Subespecialidad 2 (Opcional)</label>
+              <select id="natSub2" class="cg-select"></select>
+            </div>
+            <div class="cg-field-group">
+              <label for="natModalidad">Modalidad Servicio <span class="cg-req">*</span></label>
+              <select id="natModalidad" class="cg-select" required>
+                <option value="">Selecciona modalidad...</option>
+                {{#each catalogos.modalidades}}
+                  <option value="{{id}}">{{descripcion}}</option>
+                {{/each}}
+              </select>
+            </div>
+          </div>
+
+          <div class="cg-row-3">
+            <div class="cg-field-group">
+              <label for="natPais">País <span class="cg-req">*</span></label>
+              <select id="natPais" class="cg-select" required>
+                <option value="">País...</option>
+                {{#each catalogos.paises}}
+                  <option value="{{id}}">{{descripcion}}</option>
+                {{/each}}
+              </select>
+            </div>
+            <div class="cg-field-group">
+              <label for="natEstado">Estado <span class="cg-req">*</span></label>
+              <select id="natEstado" class="cg-select" required></select>
+            </div>
+            <div class="cg-field-group">
+              <label for="natMunicipio">Municipio <span class="cg-req">*</span></label>
+              <select id="natMunicipio" class="cg-select" required></select>
+            </div>
+          </div>
+
+          <div class="cg-row-3">
+            <div class="cg-field-group">
+              <label for="natZona">Zona de Cobertura</label>
+              <select id="natZona" class="cg-select">
+                <option value="">Opcional...</option>
+                {{#each catalogos.zonas}}
+                  <option value="{{id}}">{{descripcion}}</option>
+                {{/each}}
+              </select>
+            </div>
+            <div class="cg-field-group">
+              <label for="natColegio">ID Colegio / CIV</label>
+              <input type="text" id="natColegio" class="cg-text-input" maxlength="30" placeholder="Ej. CIV-12345">
+            </div>
+            <div class="cg-field-group">
+              <label for="natExp">Años Experiencia</label>
+              <input type="number" id="natExp" class="cg-text-input" min="0" max="99" value="0">
+            </div>
+          </div>
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="natProfesion">Profesión / Oficio</label>
+              <input type="text" id="natProfesion" class="cg-text-input" maxlength="120">
+            </div>
+            <div class="cg-field-group">
+              <label for="natVinculacion">Vinculación</label>
+              <select id="natVinculacion" class="cg-select">
+                <option value="INDEPENDIENTE">INDEPENDIENTE</option>
+                <option value="EMPRESA">EMPRESA</option>
+                <option value="AMBOS">AMBOS</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="natBiografia">Biografía <span class="cg-req">*</span></label>
+            <textarea id="natBiografia" class="cg-desc-textarea" rows="2" maxlength="500" required></textarea>
+          </div>
+
+          <div class="cg-row-3">
+            <div class="cg-field-group">
+              <label for="natTag1">Tag SEO 1 (#) <span class="cg-req">*</span></label>
+              <input type="text" id="natTag1" class="cg-text-input" maxlength="100" placeholder="#IngenieriaCivil" required>
+            </div>
+            <div class="cg-field-group">
+              <label for="natTag2">Tag SEO 2 (#)</label>
+              <input type="text" id="natTag2" class="cg-text-input" maxlength="100" placeholder="#Estructuras">
+            </div>
+            <div class="cg-field-group">
+              <label for="natTag3">Tag SEO 3 (#)</label>
+              <input type="text" id="natTag3" class="cg-text-input" maxlength="100" placeholder="#ObraGris">
+            </div>
+          </div>
+
+          <div class="cg-row-3">
+            <div class="cg-field-group">
+              <label for="natContacto">Contacto Preferido</label>
+              <select id="natContacto" class="cg-select">
+                <option value="WHATSAPP">WHATSAPP</option>
+                <option value="LLAMADA">LLAMADA</option>
+                <option value="CORREO">CORREO</option>
+                <option value="FORMULARIO">FORMULARIO</option>
+              </select>
+            </div>
+            <div class="cg-field-group">
+              <label for="natStatus">Estado <span class="cg-req">*</span></label>
+              <select id="natStatus" class="cg-select">
+                <option value="ACTIVO">ACTIVO</option>
+                <option value="INACTIVO">INACTIVO</option>
+                <option value="SUSPENDIDO">SUSPENDIDO</option>
+              </select>
+            </div>
+            <div class="cg-field-group">
+              <label>Disponible</label>
+              <label class="cg-switch-wrap" style="margin-top:6px;">
+                <input type="checkbox" id="natDisponible" checked>
+                <span class="cg-switch-slider"></span>
+                <span class="cg-switch-text">Sí</span>
+              </label>
+            </div>
+          </div>
+
+          <button type="submit" class="cg-btn-save">Guardar Persona Natural</button>
+        </form>
+      </section>
+
+      <section class="cg-crud-list-panel">
+        <h2 class="cg-panel-heading">Listado de Personas Naturales</h2>
+
+        <div class="cg-filter-bar">
+          <div class="cg-filter-col cg-filter-search">
+            <input type="text" id="searchInput" class="cg-search-input" placeholder="Buscar por nombre, documento o correo...">
+          </div>
+          <div class="cg-segmented-filter">
+            <button type="button" class="cg-seg-btn is-active" data-status-filter="ALL">Todos</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="ACTIVO">Activos</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="INACTIVO">Inactivos</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="SUSPENDIDO">Suspendidos</button>
+          </div>
+        </div>
+
+        <div class="cg-table-wrap">
+          <table class="cg-crud-table">
+            <thead>
+              <tr>
+                <th>Documento</th>
+                <th>Nombre / Correo</th>
+                <th>Perfil / Especialidad</th>
+                <th>Ubicación</th>
+                <th class="th-center">Estado</th>
+                <th class="th-center">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="negocioTableBody">
+              {{#each registros}}
+                <tr data-status="{{status}}" data-key="{{tipo_documento}}|{{numero_documento}}">
+                  <td class="cg-col-id">{{tipo_documento}}-{{numero_documento}}</td>
+                  <td>
+                    <strong>{{nombres}} {{apellidos}}</strong><br>
+                    <small class="cg-muted">{{correo_e}}</small>
+                  </td>
+                  <td>
+                    <strong>{{tipo_perfil}}</strong><br>
+                    <small class="cg-muted">{{subesp1_nombre}}</small>
+                  </td>
+                  <td>{{municipio_nombre}}, {{estado_nombre}}</td>
+                  <td class="th-center">
+                    <span class="cg-badge badge-{{status_slug}}">{{status}}</span>
+                  </td>
+                  <td class="th-center">
+                    <div class="cg-row-actions">
+                      <button type="button" class="cg-action-btn" data-action="edit" data-key="{{tipo_documento}}|{{numero_documento}}">
+                        <i class="fa fa-pencil-square-o"></i><span>Editar</span>
+                      </button>
+                      <button type="button" class="cg-action-btn" data-action="{{#if es_activo}}deactivate{{else}}activate{{/if}}" data-key="{{tipo_documento}}|{{numero_documento}}">
+                        <i class="fa {{#if es_activo}}fa-times-circle-o{{else}}fa-check-circle-o{{/if}}"></i>
+                        <span>{{#if es_activo}}Inactivar{{else}}Activar{{/if}}</span>
+                      </button>
+                      <button type="button" class="cg-action-btn" data-action="delete" data-key="{{tipo_documento}}|{{numero_documento}}">
+                        <i class="fa fa-trash-o"></i><span>Eliminar</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              {{/each}}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script>window.__CG_NAT_CATALOGOS__ = {{{catalogosJson}}};</script>
+<script src="/js/cruds/negocio.js"></script>

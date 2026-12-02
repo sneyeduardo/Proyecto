@@ -1,0 +1,135 @@
+<link rel="stylesheet" href="/css/cruds.css">
+
+<main class="cg-crud-wrapper" data-modulo="roles-usuario">
+  <nav class="cg-crud-subnav">
+    {{#each navItems}}
+      <a href="{{href}}" class="cg-subnav-pill {{#if activo}}is-current{{/if}}">{{label}}</a>
+    {{/each}}
+  </nav>
+
+  <div class="cg-crud-container">
+    <div class="cg-crud-topbar">
+      <h1 class="cg-crud-topbar-title">Roles de Usuarios de Aplicación • Asignaciones Administrativas</h1>
+      <div class="cg-crud-topbar-actions">
+        <button type="button" class="cg-top-btn cg-btn-green" id="btnCrudNew">Nuevo Registro</button>
+        <button type="button" class="cg-top-btn cg-btn-gray" id="btnCrudSave">Guardar Cambios</button>
+      </div>
+    </div>
+
+    <div id="crudFeedback" class="cg-crud-feedback" role="alert" hidden></div>
+
+    <div class="cg-crud-body-grid">
+      <section class="cg-crud-form-panel">
+        <h2 class="cg-panel-heading">Asignación de Rol a Usuario</h2>
+
+        <form class="cg-crud-form" id="rolUsuarioForm" novalidate>
+          <div class="cg-field-group">
+            <label for="ruUsuario">Usuario de Aplicación <span class="cg-req">*</span></label>
+            <select id="ruUsuario" class="cg-select" required>
+              <option value="">Selecciona un usuario...</option>
+              {{#each usuarios}}
+                <option value="{{usuario_id}}">#{{usuario_id}} - {{nombre_mostrar}} ({{email}})</option>
+              {{/each}}
+            </select>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="ruRol">Rol / Perfil <span class="cg-req">*</span></label>
+            <select id="ruRol" class="cg-select" required>
+              <option value="">Selecciona un rol...</option>
+              {{#each roles}}
+                <option value="{{rol_id}}">#{{rol_id}} - {{codigo_rol}} ({{nombre}})</option>
+              {{/each}}
+            </select>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="ruAsignador">Asignado Por (Opcional)</label>
+            <select id="ruAsignador" class="cg-select">
+              <option value="">Sistema (Automático)</option>
+              {{#each usuarios}}
+                <option value="{{usuario_id}}">#{{usuario_id}} - {{nombre_mostrar}}</option>
+              {{/each}}
+            </select>
+          </div>
+
+          <div class="cg-field-group">
+            <label>Estado de Asignación</label>
+            <label class="cg-switch-wrap">
+              <input type="checkbox" id="ruActivo" checked>
+              <span class="cg-switch-slider"></span>
+              <span class="cg-switch-text" id="ruActivoText">ACTIVO</span>
+            </label>
+          </div>
+
+          <button type="submit" class="cg-btn-save">Guardar Asignación</button>
+        </form>
+      </section>
+
+      <section class="cg-crud-list-panel">
+        <h2 class="cg-panel-heading">Listado de Roles Asignados</h2>
+
+        <div class="cg-filter-bar">
+          <div class="cg-filter-col cg-filter-search">
+            <input type="text" id="searchInput" class="cg-search-input" placeholder="Buscar por usuario, rol o asignador...">
+          </div>
+          <div class="cg-segmented-filter">
+            <button type="button" class="cg-seg-btn is-active" data-status-filter="ALL">Todos</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="ACTIVO">Activos</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="INACTIVO">Inactivos</button>
+          </div>
+        </div>
+
+        <div class="cg-table-wrap">
+          <table class="cg-crud-table">
+            <thead>
+              <tr>
+                <th>Usuario</th>
+                <th>Rol / Perfil</th>
+                <th>Asignado Por</th>
+                <th class="th-center">Estado</th>
+                <th class="th-center">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="seguridadTableBody">
+              {{#each asignaciones}}
+                <tr data-status="{{#if es_activo}}ACTIVO{{else}}INACTIVO{{/if}}">
+                  <td>
+                    <strong>{{usuario_nombre}}</strong><br>
+                    <small class="cg-muted">{{usuario_email}}</small>
+                  </td>
+                  <td>
+                    <strong>{{codigo_rol}}</strong><br>
+                    <small class="cg-muted">{{rol_nombre}}</small>
+                  </td>
+                  <td>{{asignador_texto}}</td>
+                  <td class="th-center">
+                    <span class="cg-badge {{#if es_activo}}badge-activa{{else}}badge-inactiva{{/if}}">
+                      {{#if es_activo}}ACTIVO{{else}}INACTIVO{{/if}}
+                    </span>
+                  </td>
+                  <td class="th-center">
+                    <div class="cg-row-actions">
+                      <button type="button" class="cg-action-btn" data-action="edit" data-key="{{usuario_id}}|{{rol_id}}">
+                        <i class="fa fa-pencil-square-o"></i><span>Editar</span>
+                      </button>
+                      <button type="button" class="cg-action-btn" data-action="{{#if es_activo}}deactivate{{else}}activate{{/if}}" data-key="{{usuario_id}}|{{rol_id}}">
+                        <i class="fa {{#if es_activo}}fa-times-circle-o{{else}}fa-check-circle-o{{/if}}"></i>
+                        <span>{{#if es_activo}}Inactivar{{else}}Activar{{/if}}</span>
+                      </button>
+                      <button type="button" class="cg-action-btn" data-action="delete" data-key="{{usuario_id}}|{{rol_id}}">
+                        <i class="fa fa-trash-o"></i><span>Eliminar</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              {{/each}}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="/js/cruds/seguridad.js"></script>
