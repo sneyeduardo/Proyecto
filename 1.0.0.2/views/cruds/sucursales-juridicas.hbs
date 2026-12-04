@@ -1,0 +1,162 @@
+<link rel="stylesheet" href="/css/cruds.css">
+
+<main class="cg-crud-wrapper" data-modulo="sucursales-juridicas">
+  <nav class="cg-crud-subnav">
+    {{#each navItems}}
+      <a href="{{href}}" class="cg-subnav-pill {{#if activo}}is-current{{/if}}">{{label}}</a>
+    {{/each}}
+  </nav>
+
+  <div class="cg-crud-container">
+    <div class="cg-crud-topbar">
+      <h1 class="cg-crud-topbar-title">Gestión de Sucursales Jurídicas • Sedes de Empresas</h1>
+      <div class="cg-crud-topbar-actions">
+        <button type="button" class="cg-top-btn cg-btn-green" id="btnCrudNew">Nuevo Registro</button>
+        <button type="button" class="cg-top-btn cg-btn-gray" id="btnCrudSave">Guardar Cambios</button>
+        <button type="button" class="cg-top-btn cg-btn-slate" id="btnCrudDelete" disabled>Eliminar</button>
+      </div>
+    </div>
+
+    <div id="crudFeedback" class="cg-crud-feedback" role="alert" hidden></div>
+
+    <div class="cg-crud-body-grid">
+      <section class="cg-crud-form-panel">
+        <h2 class="cg-panel-heading">Registro / Edición de Sucursal Jurídica</h2>
+
+        <form class="cg-crud-form" id="sucursalForm" novalidate>
+          <input type="hidden" id="sucEditKey" value="">
+
+          <div class="cg-field-group">
+            <div class="cg-label-row">
+              <label for="sucClienteSelect">Cliente Jurídico <span class="cg-req">*</span></label>
+              
+            </div>
+            <select id="sucClienteSelect" class="cg-select" required>
+              <option value="">Selecciona una empresa registrada...</option>
+              {{#each juridicos}}
+                <option value="{{cliente_key}}">{{tipo_identificacion}}-{{numero_identificacion}} • {{razon_social}}</option>
+              {{/each}}
+            </select>
+          </div>
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="sucIdDisplay">ID Sucursal </label>
+              <input type="text" id="sucIdDisplay" class="cg-readonly-input" value="Automático por empresa" readonly>
+            </div>
+            <div class="cg-field-group">
+              <label for="sucTelefono">Teléfono Sucursal <span class="cg-req">*</span></label>
+              <input type="text" id="sucTelefono" class="cg-text-input" maxlength="25" placeholder="+58 212-5551234" required>
+            </div>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="sucDescripcion">Descripción / Nombre de Sede <span class="cg-req">*</span></label>
+            <input type="text" id="sucDescripcion" class="cg-text-input" maxlength="80" placeholder="Ej. Sede Principal / Galpón Este" required>
+          </div>
+
+          <div class="cg-row-3">
+            <div class="cg-field-group">
+              <label for="sucPais">País <span class="cg-req">*</span></label>
+              <select id="sucPais" class="cg-select" required>
+                <option value="">País...</option>
+                {{#each paises}}
+                  <option value="{{id}}">{{descripcion}}</option>
+                {{/each}}
+              </select>
+            </div>
+            <div class="cg-field-group">
+              <label for="sucEstado">Estado <span class="cg-req">*</span></label>
+              <select id="sucEstado" class="cg-select" required></select>
+            </div>
+            <div class="cg-field-group">
+              <label for="sucMunicipio">Municipio <span class="cg-req">*</span></label>
+              <select id="sucMunicipio" class="cg-select" required></select>
+            </div>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="sucDireccion">Dirección de la Sucursal<span class="cg-req">*</span></label>
+            <textarea id="sucDireccion" class="cg-desc-textarea" rows="2" maxlength="180" required></textarea>
+          </div>
+
+          <div class="cg-field-group">
+            <label>Estado (status)</label>
+            <div class="cg-status-row">
+              <label class="cg-switch-wrap">
+                <input type="checkbox" id="sucStatusSwitch" checked>
+                <span class="cg-switch-slider"></span>
+                <span class="cg-switch-text" id="sucStatusText">ACTIVO</span>
+              </label>
+            </div>
+          </div>
+
+          <button type="submit" class="cg-btn-save">Guardar Sucursal</button>
+        </form>
+      </section>
+
+      <section class="cg-crud-list-panel">
+        <h2 class="cg-panel-heading">Listado de Sucursales Jurídicas</h2>
+
+        <div class="cg-filter-bar">
+          <div class="cg-filter-col cg-filter-search">
+            <input type="text" id="searchInput" class="cg-search-input" placeholder="Buscar sucursal, empresa o RIF...">
+          </div>
+          <div class="cg-segmented-filter">
+            <button type="button" class="cg-seg-btn is-active" data-status-filter="ALL">Todas</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="ACTIVO">Activas</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="INACTIVO">Inactivas</button>
+          </div>
+        </div>
+
+        <div class="cg-table-wrap">
+          <table class="cg-crud-table">
+            <thead>
+              <tr>
+                <th>Suc.</th>
+                <th>Cliente Jurídico</th>
+                <th>Descripción</th>
+                <th>Ubicación</th>
+                <th class="th-center">Estado</th>
+                <th class="th-center">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="negocioTableBody">
+              {{#each sucursales}}
+                <tr data-status="{{status}}">
+                  <td class="cg-col-id">#{{sucursal_id}}</td>
+                  <td>
+                    <strong>{{razon_social}}</strong><br>
+                    <small class="cg-muted">{{tipo_identificacion}}-{{numero_identificacion}}</small>
+                  </td>
+                  <td>{{descripcion}}</td>
+                  <td>{{municipio_nombre}}, {{estado_nombre}}</td>
+                  <td class="th-center">
+                    <span class="cg-badge {{#if activo}}badge-activa{{else}}badge-inactiva{{/if}}">{{status}}</span>
+                  </td>
+                  <td class="th-center">
+                    <div class="cg-row-actions">
+                      <button type="button" class="cg-action-btn" data-action="edit" data-key="{{tipo_identificacion}}|{{numero_identificacion}}|{{sucursal_id}}">
+                        <i class="fa fa-pencil-square-o"></i><span>Editar</span>
+                      </button>
+                      <button type="button" class="cg-action-btn" data-action="{{#if activo}}deactivate{{else}}activate{{/if}}" data-key="{{tipo_identificacion}}|{{numero_identificacion}}|{{sucursal_id}}">
+                        <i class="fa {{#if activo}}fa-times-circle-o{{else}}fa-check-circle-o{{/if}}"></i>
+                        <span>{{#if activo}}Inactivar{{else}}Activar{{/if}}</span>
+                      </button>
+                      <button type="button" class="cg-action-btn" data-action="delete" data-key="{{tipo_identificacion}}|{{numero_identificacion}}|{{sucursal_id}}">
+                        <i class="fa fa-trash-o"></i><span>Eliminar</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              {{/each}}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script>window.__CG_GEO__ = {{{geoJson}}};</script>
+<script src="/js/cruds/negocio.js"></script>

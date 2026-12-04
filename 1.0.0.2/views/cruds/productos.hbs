@@ -1,0 +1,275 @@
+<link rel="stylesheet" href="/css/cruds.css">
+
+<main class="cg-crud-wrapper" data-modulo="productos">
+  <nav class="cg-crud-subnav">
+    {{#each navItems}}
+      <a href="{{href}}" class="cg-subnav-pill {{#if activo}}is-current{{/if}}">{{label}}</a>
+    {{/each}}
+  </nav>
+
+  <div class="cg-crud-container">
+    <div class="cg-crud-topbar">
+      <h1 class="cg-crud-topbar-title">Gestión de Productos e Inventario • Catálogo y Logística de Obra</h1>
+      <div class="cg-crud-topbar-actions">
+        <button type="button" class="cg-top-btn cg-btn-green" id="btnCrudNew">Nuevo Registro</button>
+        <button type="button" class="cg-top-btn cg-btn-gray" id="btnCrudSave">Guardar Cambios</button>
+        <button type="button" class="cg-top-btn cg-btn-slate" id="btnCrudDelete" disabled>Eliminar</button>
+      </div>
+    </div>
+
+    <div id="crudFeedback" class="cg-crud-feedback" role="alert" hidden></div>
+
+    <div class="cg-crud-body-grid cg-grid-wide-form">
+      <section class="cg-crud-form-panel">
+        <h2 class="cg-panel-heading">Registro / Edición de Producto o Servicio</h2>
+
+        <form class="cg-crud-form" id="productoForm" novalidate>
+          <input type="hidden" id="prodIdHidden" value="">
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="prodIdDisplay">ID Producto</label>
+              <input type="text" id="prodIdDisplay" class="cg-readonly-input" value="Automático" readonly>
+            </div>
+            <div class="cg-field-group">
+              <label for="prodActor">Empresa Propietaria <span class="cg-req">*</span></label>
+              <select id="prodActor" class="cg-select" required>
+                <option value="">Selecciona empresa...</option>
+                {{#each clientesJuridicos}}
+                  <option value="{{actor_id}}">#{{actor_id}} - {{razon_social}}</option>
+                {{/each}}
+              </select>
+            </div>
+          </div>
+
+          <div class="cg-row-3">
+            <div class="cg-field-group">
+              <label for="prodCategoria">Categoría <span class="cg-req">*</span></label>
+              <select id="prodCategoria" class="cg-select" required>
+                <option value="">Selecciona...</option>
+                {{#each categorias}}
+                  <option value="{{categoria_id}}">{{descripcion}}</option>
+                {{/each}}
+              </select>
+            </div>
+            <div class="cg-field-group">
+              <label for="prodSubesp">Subespecialidad <span class="cg-req">*</span></label>
+              <select id="prodSubesp" class="cg-select" required>
+                <option value="">Selecciona...</option>
+                {{#each subespecialidades}}
+                  <option value="{{subespecialidad_id}}" data-cat="{{categoria_id}}">{{descripcion}}</option>
+                {{/each}}
+              </select>
+            </div>
+            <div class="cg-field-group">
+              <label for="prodUnidad">Unidad <span class="cg-req">*</span></label>
+              <select id="prodUnidad" class="cg-select" required>
+                <option value="">Selecciona...</option>
+                {{#each unidades}}
+                  <option value="{{unidad_medida_id}}">{{codigo_unidad}} - {{descripcion}}</option>
+                {{/each}}
+              </select>
+            </div>
+          </div>
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="prodSku">SKU Interno <span class="cg-req">*</span></label>
+              <input type="text" id="prodSku" class="cg-text-input cg-mono" maxlength="60" placeholder="Ej. CB-12MM-6M" required>
+            </div>
+            <div class="cg-field-group">
+              <label for="prodEan">Código de Barras / Referencia</label>
+              <input type="text" id="prodEan" class="cg-text-input cg-mono" maxlength="30" placeholder="Opcional">
+            </div>
+          </div>
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="prodNombre">Nombre del Producto <span class="cg-req">*</span></label>
+              <input type="text" id="prodNombre" class="cg-text-input" maxlength="180" required>
+            </div>
+            <div class="cg-field-group">
+              <label for="prodSlug">Slug URL <span class="cg-req">*</span></label>
+              <input type="text" id="prodSlug" class="cg-text-input" maxlength="200" placeholder="cabilla-corrugada-12mm" required>
+            </div>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="prodDesc">Descripción <span class="cg-req">*</span></label>
+            <textarea id="prodDesc" class="cg-desc-textarea" rows="2" required></textarea>
+          </div>
+
+          <div class="cg-row-3">
+            <div class="cg-field-group">
+              <label for="prodTipo">Clasificación</label>
+              <select id="prodTipo" class="cg-select">
+                <option value="PRODUCTO">PRODUCTO</option>
+                <option value="SERVICIO">SERVICIO</option>
+              </select>
+            </div>
+            <div class="cg-field-group">
+              <label for="prodTipoOferta">Tipo de Oferta</label>
+              <select id="prodTipoOferta" class="cg-select">
+                <option value="PRODUCTO_FISICO">PRODUCTO_FISICO</option>
+                <option value="SERVICIO_TECNICO">SERVICIO_TECNICO</option>
+                <option value="ALQUILER_MAQUINARIA">ALQUILER_MAQUINARIA</option>
+              </select>
+            </div>
+            <div class="cg-field-group">
+              <label for="prodCondicion">Condición</label>
+              <select id="prodCondicion" class="cg-select">
+                <option value="NUEVO">NUEVO</option>
+                <option value="REACONDICIONADO">REACONDICIONADO</option>
+                <option value="USADO_CERTIFICADO">USADO_CERTIFICADO</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="prodMarca">Marca</label>
+              <input type="text" id="prodMarca" class="cg-text-input" maxlength="80">
+            </div>
+            <div class="cg-field-group">
+              <label for="prodModelo">Modelo / Referencia</label>
+              <input type="text" id="prodModelo" class="cg-text-input" maxlength="80">
+            </div>
+          </div>
+
+          <div class="cg-row-3">
+            <div class="cg-field-group">
+              <label for="prodPrecio">Precio USD <span class="cg-req">*</span></label>
+              <input type="number" step="0.01" min="0.01" id="prodPrecio" class="cg-text-input" required>
+            </div>
+            <div class="cg-field-group">
+              <label for="prodOferta">Precio Oferta USD</label>
+              <input type="number" step="0.01" min="0.01" id="prodOferta" class="cg-text-input" placeholder="Opcional">
+            </div>
+            <div class="cg-field-group">
+              <label>Aplica IVA</label>
+              <label class="cg-switch-wrap" style="margin-top:6px;">
+                <input type="checkbox" id="prodIva" checked>
+                <span class="cg-switch-slider"></span>
+                <span class="cg-switch-text" id="prodIvaText">Sí</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="cg-row-3">
+            <div class="cg-field-group">
+              <label for="prodStock">Cantidad Disp.</label>
+              <input type="number" min="0" id="prodStock" class="cg-text-input" value="0">
+            </div>
+            <div class="cg-field-group">
+              <label for="prodMinAlerta">Stock Mín. Alerta</label>
+              <input type="number" min="0" id="prodMinAlerta" class="cg-text-input" value="5">
+            </div>
+            <div class="cg-field-group">
+              <label for="prodPedidoMin">Pedido Mínimo</label>
+              <input type="number" min="1" id="prodPedidoMin" class="cg-text-input" value="1">
+            </div>
+          </div>
+
+          <div class="cg-row-3">
+            <div class="cg-field-group">
+              <label for="prodPeso">Peso (kg)</label>
+              <input type="number" step="0.001" min="0" id="prodPeso" class="cg-text-input" placeholder="Opcional">
+            </div>
+            <div class="cg-field-group">
+              <label for="prodDespacho">Despacho (horas)</label>
+              <input type="number" min="0" id="prodDespacho" class="cg-text-input" value="24">
+            </div>
+            <div class="cg-field-group">
+              <label>Flete Pesado</label>
+              <label class="cg-switch-wrap" style="margin-top:6px;">
+                <input type="checkbox" id="prodFlete">
+                <span class="cg-switch-slider"></span>
+                <span class="cg-switch-text" id="prodFleteText">No</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="prodEstatus">Estatus <span class="cg-req">*</span></label>
+            <select id="prodEstatus" class="cg-select">
+              <option value="DISPONIBLE">DISPONIBLE</option>
+              <option value="AGOTADO">AGOTADO</option>
+              <option value="INACTIVO">INACTIVO</option>
+              <option value="PAUSADO_MODERACION">PAUSADO_MODERACION</option>
+            </select>
+          </div>
+
+          <button type="submit" class="cg-btn-save">Guardar Producto</button>
+        </form>
+      </section>
+
+      <section class="cg-crud-list-panel">
+        <h2 class="cg-panel-heading">Listado de Productos e Inventario</h2>
+
+        <div class="cg-filter-bar">
+          <div class="cg-filter-col cg-filter-search">
+            <input type="text" id="searchInput" class="cg-search-input" placeholder="Buscar por SKU, nombre, marca o empresa...">
+          </div>
+          <div class="cg-segmented-filter">
+            <button type="button" class="cg-seg-btn is-active" data-status-filter="ALL">Todos</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="DISPONIBLE">Disponibles</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="OFERTA_FLETE">Ofertas / Flete</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="INACTIVO_AGOTADO">Inactivos / Agotados</button>
+          </div>
+        </div>
+
+        <div class="cg-table-wrap">
+          <table class="cg-crud-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Producto / SKU / Empresa</th>
+                <th>Precio USD / Stock</th>
+                <th class="th-center">Estatus</th>
+                <th class="th-center">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="mpTableBody">
+              {{#each productos}}
+                <tr data-status="{{estatus}}" data-oferta="{{#if tiene_oferta}}1{{else}}0{{/if}}" data-flete="{{#if es_flete}}1{{else}}0{{/if}}">
+                  <td class="cg-col-id">#{{producto_id}}</td>
+                  <td>
+                    <strong>{{nombre_producto}}</strong><br>
+                    <small class="cg-muted">SKU: {{sku_interno}} • {{actor_nombre}}</small>
+                  </td>
+                  <td>
+                    {{#if tiene_oferta}}
+                      <strong>${{oferta_fmt}}</strong> <small class="cg-muted">(Antes ${{precio_fmt}})</small><br>
+                    {{else}}
+                      <strong>${{precio_fmt}}</strong><br>
+                    {{/if}}
+                    <small class="cg-muted">Stock: {{cantidad_disp}} {{codigo_unidad}}{{#if es_flete}} • Flete Pesado{{/if}}</small>
+                  </td>
+                  <td class="th-center">
+                    <span class="cg-badge badge-{{estado_slug}}">{{estatus}}</span>
+                  </td>
+                  <td class="th-center">
+                    <div class="cg-row-actions">
+                      <button type="button" class="cg-action-btn" data-action="edit" data-id="{{producto_id}}">
+                        <i class="fa fa-pencil-square-o"></i><span>Editar</span>
+                      </button>
+                      <button type="button" class="cg-action-btn" data-action="{{#if es_disponible}}deactivate{{else}}activate{{/if}}" data-id="{{producto_id}}">
+                        <i class="fa {{#if es_disponible}}fa-times-circle-o{{else}}fa-check-circle-o{{/if}}"></i>
+                        <span>{{#if es_disponible}}Inactivar{{else}}Activar{{/if}}</span>
+                      </button>
+                      <button type="button" class="cg-action-btn" data-action="delete" data-id="{{producto_id}}">
+                        <i class="fa fa-trash-o"></i><span>Eliminar</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              {{/each}}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="/js/cruds/marketplace.js"></script>

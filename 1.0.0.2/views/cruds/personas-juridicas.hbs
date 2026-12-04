@@ -1,0 +1,336 @@
+<link rel="stylesheet" href="/css/cruds.css">
+
+<main class="cg-crud-wrapper" data-modulo="personas-juridicas">
+  <nav class="cg-crud-subnav">
+    {{#each navItems}}
+      <a href="{{href}}" class="cg-subnav-pill {{#if activo}}is-current{{/if}}">{{label}}</a>
+    {{/each}}
+  </nav>
+
+  <div class="cg-crud-container">
+    <div class="cg-crud-topbar">
+      <h1 class="cg-crud-topbar-title">Personas Jurídicas • Empresas, Proveedores e Industrias</h1>
+      <div class="cg-crud-topbar-actions">
+        <button type="button" class="cg-top-btn cg-btn-green" id="btnCrudNew">Nuevo Registro</button>
+        <button type="button" class="cg-top-btn cg-btn-gray" id="btnCrudSave">Guardar Cambios</button>
+        <button type="button" class="cg-top-btn cg-btn-slate" id="btnCrudDelete" disabled>Eliminar</button>
+      </div>
+    </div>
+
+    <div id="crudFeedback" class="cg-crud-feedback" role="alert" hidden></div>
+
+    <div class="cg-crud-body-grid cg-grid-wide-form">
+      <section class="cg-crud-form-panel">
+        <h2 class="cg-panel-heading">Registro / Edición de Empresa</h2>
+
+        <form class="cg-crud-form" id="juridicoForm" novalidate>
+          <input type="hidden" id="jurActorId" value="">
+
+          <div class="cg-row-3">
+            <div class="cg-field-group">
+              <label for="jurActorDisplay">ID Actor</label>
+              <input type="text" id="jurActorDisplay" class="cg-readonly-input" value="Automático" readonly>
+            </div>
+            <div class="cg-field-group">
+              <label for="jurTipoId">Tipo Doc. <span class="cg-req">*</span></label>
+              <select id="jurTipoId" class="cg-select">
+                <option value="RIF">RIF</option>
+                <option value="RUC">RUC</option>
+                <option value="NIT">NIT</option>
+                <option value="RFC">RFC</option>
+                <option value="CIF">CIF</option>
+              </select>
+            </div>
+            <div class="cg-field-group">
+              <label for="jurNumId">Número Fiscal <span class="cg-req">*</span></label>
+              <input type="text" id="jurNumId" class="cg-text-input cg-mono" maxlength="30" placeholder="J-30491827-4" required>
+            </div>
+          </div>
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="jurRazon">Razón Social <span class="cg-req">*</span></label>
+              <input type="text" id="jurRazon" class="cg-text-input" maxlength="180" required>
+            </div>
+            <div class="cg-field-group">
+              <label for="jurComercial">Nombre Comercial <span class="cg-req">*</span></label>
+              <input type="text" id="jurComercial" class="cg-text-input" maxlength="180" required>
+            </div>
+          </div>
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="jurTelefono">Teléfono Corporativo <span class="cg-req">*</span></label>
+              <input type="text" id="jurTelefono" class="cg-text-input" maxlength="25" placeholder="+58 212-555-0100" required>
+            </div>
+            <div class="cg-field-group">
+              <label for="jurCorreo">Correo Corporativo <span class="cg-req">*</span></label>
+              <input type="email" id="jurCorreo" class="cg-text-input" maxlength="254" required>
+            </div>
+          </div>
+
+          <div class="cg-row-3">
+            <div class="cg-field-group">
+              <label for="jurTipoComercio">Tipo Comercio <span class="cg-req">*</span></label>
+              <select id="jurTipoComercio" class="cg-select" required>
+                <option value="">Selecciona...</option>
+                {{#each tiposComercio}}
+                  <option value="{{tipo_comercio_id}}">{{descripcion}}</option>
+                {{/each}}
+              </select>
+            </div>
+            <div class="cg-field-group">
+              <label for="jurCategoria">Categoría <span class="cg-req">*</span></label>
+              <select id="jurCategoria" class="cg-select" required>
+                <option value="">Selecciona...</option>
+                {{#each categorias}}
+                  <option value="{{categoria_id}}">{{descripcion}}</option>
+                {{/each}}
+              </select>
+            </div>
+            <div class="cg-field-group">
+              <label for="jurSub1">Subespecialidad <span class="cg-req">*</span></label>
+              <select id="jurSub1" class="cg-select" required>
+                <option value="">Selecciona...</option>
+                {{#each subespecialidades}}
+                  <option value="{{subespecialidad_id}}" data-cat="{{categoria_id}}">{{descripcion}}</option>
+                {{/each}}
+              </select>
+            </div>
+          </div>
+
+          <div class="cg-row-3">
+            <div class="cg-field-group">
+              <label for="jurPais">País <span class="cg-req">*</span></label>
+              <select id="jurPais" class="cg-select" required>
+                <option value="">Selecciona...</option>
+                {{#each paises}}
+                  <option value="{{pais_id}}">{{nombre_pais}}</option>
+                {{/each}}
+              </select>
+            </div>
+            <div class="cg-field-group">
+              <label for="jurEstado">Estado <span class="cg-req">*</span></label>
+              <select id="jurEstado" class="cg-select" required>
+                <option value="">Selecciona...</option>
+                {{#each estados}}
+                  <option value="{{estado_id}}" data-pais="{{pais_id}}">{{descripcion}}</option>
+                {{/each}}
+              </select>
+            </div>
+            <div class="cg-field-group">
+              <label for="jurMunicipio">Municipio <span class="cg-req">*</span></label>
+              <select id="jurMunicipio" class="cg-select" required>
+                <option value="">Selecciona...</option>
+                {{#each municipios}}
+                  <option value="{{municipio_id}}" data-estado="{{estado_id}}">{{descripcion}}</option>
+                {{/each}}
+              </select>
+            </div>
+          </div>
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="jurDireccion">Dirección de Oficina <span class="cg-req">*</span></label>
+              <input type="text" id="jurDireccion" class="cg-text-input" maxlength="150" required>
+            </div>
+            <div class="cg-field-group">
+              <label for="jurZona">Zona de Cobertura</label>
+              <select id="jurZona" class="cg-select">
+                <option value="">Opcional</option>
+                {{#each zonas}}
+                  <option value="{{zona_cobertura_id}}">{{descripcion}}</option>
+                {{/each}}
+              </select>
+            </div>
+          </div>
+
+          <div class="cg-row-3">
+            <div class="cg-field-group">
+              <label for="jurTag1">#Tag Principal <span class="cg-req">*</span></label>
+              <input type="text" id="jurTag1" class="cg-text-input" maxlength="150" placeholder="#AceroEstructural" required>
+            </div>
+            <div class="cg-field-group">
+              <label for="jurTag2">#Tag 2</label>
+              <input type="text" id="jurTag2" class="cg-text-input" maxlength="150" placeholder="Opcional">
+            </div>
+            <div class="cg-field-group">
+              <label for="jurSector">Sector Construcción</label>
+              <input type="text" id="jurSector" class="cg-text-input" maxlength="100" placeholder="Materiales, Maquinaria...">
+            </div>
+          </div>
+
+          <div class="cg-row-3">
+            <div class="cg-field-group">
+              <label for="jurWeb">Sitio Web</label>
+              <input type="text" id="jurWeb" class="cg-text-input" maxlength="255" placeholder="https://...">
+            </div>
+            <div class="cg-field-group">
+              <label for="jurIg">Instagram</label>
+              <input type="text" id="jurIg" class="cg-text-input" maxlength="40" placeholder="@empresa">
+            </div>
+            <div class="cg-field-group">
+              <label for="jurLinkedin">LinkedIn</label>
+              <input type="text" id="jurLinkedin" class="cg-text-input" maxlength="40" placeholder="empresa-ca">
+            </div>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="jurResena">Reseña Corporativa</label>
+            <textarea id="jurResena" class="cg-desc-textarea" rows="2" maxlength="255"></textarea>
+          </div>
+
+          <div class="cg-row-3">
+            <div class="cg-field-group">
+              <label for="jurEstadoCom">Estado Comercial</label>
+              <select id="jurEstadoCom" class="cg-select">
+                <option value="ACTIVO">ACTIVO</option>
+                <option value="EN_VERIFICACION">EN_VERIFICACION</option>
+                <option value="SUSPENDIDO">SUSPENDIDO</option>
+                <option value="INACTIVO">INACTIVO</option>
+              </select>
+            </div>
+            <div class="cg-field-group">
+              <label>Verificado KYB</label>
+              <label class="cg-switch-wrap" style="margin-top:6px;">
+                <input type="checkbox" id="jurKyb">
+                <span class="cg-switch-slider"></span>
+                <span class="cg-switch-text" id="jurKybText">Pendiente</span>
+              </label>
+            </div>
+            <div class="cg-field-group">
+              <label>Perfil Anunciante</label>
+              <label class="cg-switch-wrap" style="margin-top:6px;">
+                <input type="checkbox" id="jurAnunciante">
+                <span class="cg-switch-slider"></span>
+                <span class="cg-switch-text" id="jurAnuText">No</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Sección condicional Anunciante -->
+          <div id="jurAnuBox" class="cg-anu-box" hidden>
+            <strong style="font-size:12px;color:#152b54;">Datos de Perfil Anunciante</strong>
+            <div class="cg-row-3">
+              <div class="cg-field-group">
+                <label for="jurAnuTipo">Tipo Empresa</label>
+                <select id="jurAnuTipo" class="cg-select">
+                  <option value="">Selecciona...</option>
+                  {{#each tiposAnunciante}}
+                    <option value="{{anu_tipo_emp_id}}">{{descripcion}}</option>
+                  {{/each}}
+                </select>
+              </div>
+              <div class="cg-field-group">
+                <label for="jurAnuFund">Año Fundación</label>
+                <input type="number" id="jurAnuFund" class="cg-text-input" min="1900" max="2030">
+              </div>
+              <div class="cg-field-group">
+                <label for="jurAnuFunc">Años Operando</label>
+                <input type="number" id="jurAnuFunc" class="cg-text-input" min="0" max="200">
+              </div>
+            </div>
+            <div class="cg-row-2">
+              <div class="cg-field-group">
+                <label for="jurAnuCert">Certificaciones</label>
+                <input type="text" id="jurAnuCert" class="cg-text-input" maxlength="150" placeholder="Ej. ISO 9001, COVENIN">
+              </div>
+              <div class="cg-field-group">
+                <label for="jurAnuContacto">Persona de Contacto</label>
+                <input type="text" id="jurAnuContacto" class="cg-text-input" maxlength="60">
+              </div>
+            </div>
+            <div class="cg-field-group">
+              <label for="jurAnuModalidad">Modalidad de Atención</label>
+              <select id="jurAnuModalidad" class="cg-select">
+                <option value="">Selecciona...</option>
+                {{#each modalidadesAnunciante}}
+                  <option value="{{this}}">{{this}}</option>
+                {{/each}}
+              </select>
+            </div>
+            <div class="cg-row-2">
+              <div class="cg-field-group">
+                <label for="jurAnuDesde">Atención Desde</label>
+                <input type="time" id="jurAnuDesde" class="cg-text-input">
+              </div>
+              <div class="cg-field-group">
+                <label for="jurAnuHasta">Atención Hasta</label>
+                <input type="time" id="jurAnuHasta" class="cg-text-input">
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="cg-btn-save">Guardar Persona Jurídica</button>
+        </form>
+      </section>
+
+      <section class="cg-crud-list-panel">
+        <h2 class="cg-panel-heading">Listado de Personas Jurídicas</h2>
+
+        <div class="cg-filter-bar">
+          <div class="cg-filter-col cg-filter-search">
+            <input type="text" id="searchInput" class="cg-search-input" placeholder="Buscar por razón social, RIF, #tag o ubicación...">
+          </div>
+          <div class="cg-segmented-filter">
+            <button type="button" class="cg-seg-btn is-active" data-status-filter="ALL">Todas</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="KYB">Verificadas</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="ANUNCIANTE">Anunciantes</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="ACTIVO">Activas</button>
+          </div>
+        </div>
+
+        <div class="cg-table-wrap">
+          <table class="cg-crud-table">
+            <thead>
+              <tr>
+                <th>Actor / ID</th>
+                <th>Empresa / #Tag</th>
+                <th>Ubicación / Contacto</th>
+                <th class="th-center">Estado / KYB</th>
+                <th class="th-center">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="cierreTableBody">
+              {{#each empresas}}
+                <tr data-status="{{estado_comercial}}" data-kyb="{{#if verificado_bool}}1{{else}}0{{/if}}" data-anu="{{#if anunciante_bool}}1{{else}}0{{/if}}">
+                  <td class="cg-col-id">
+                    #{{actor_id}}<br>
+                    <small class="cg-muted">{{tipo_identificacion}}-{{numero_identificacion}}</small>
+                  </td>
+                  <td>
+                    <strong>{{razon_social}}</strong><br>
+                    <small class="cg-muted">{{tag_seo1}} • {{categoria_nombre}}</small>
+                  </td>
+                  <td>
+                    <small>{{estado_nombre}}, {{municipio_nombre}}</small><br>
+                    <small class="cg-muted">{{telefono_corporativo}}</small>
+                  </td>
+                  <td class="th-center">
+                    <span class="cg-badge badge-{{estado_slug}}">{{estado_comercial}}</span><br>
+                    <small class="cg-muted">{{#if verificado_bool}}✓ KYB{{else}}Sin KYB{{/if}}{{#if anunciante_bool}} • Anunciante{{/if}}</small>
+                  </td>
+                  <td class="th-center">
+                    <div class="cg-row-actions">
+                      <button type="button" class="cg-action-btn" data-action="edit" data-id="{{actor_id}}">
+                        <i class="fa fa-pencil-square-o"></i><span>Editar</span>
+                      </button>
+                      <button type="button" class="cg-action-btn" data-action="toggle-kyb" data-id="{{actor_id}}" data-kyb="{{#if verificado_bool}}1{{else}}0{{/if}}">
+                        <i class="fa fa-check-circle-o"></i><span>{{#if verificado_bool}}Quitar KYB{{else}}Verificar{{/if}}</span>
+                      </button>
+                      <button type="button" class="cg-action-btn" data-action="delete" data-id="{{actor_id}}">
+                        <i class="fa fa-trash-o"></i><span>Eliminar</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              {{/each}}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="/js/cruds/cierre.js"></script>

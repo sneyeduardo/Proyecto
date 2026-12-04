@@ -1,0 +1,122 @@
+<link rel="stylesheet" href="/css/cruds.css">
+
+<main class="cg-crud-wrapper" data-modulo="roles-permisos">
+  <nav class="cg-crud-subnav">
+    {{#each navItems}}
+      <a href="{{href}}" class="cg-subnav-pill {{#if activo}}is-current{{/if}}">{{label}}</a>
+    {{/each}}
+  </nav>
+
+  <div class="cg-crud-container">
+    <div class="cg-crud-topbar">
+      <h1 class="cg-crud-topbar-title">Matriz de Roles y Permisos • Reglas de Autorización</h1>
+      <div class="cg-crud-topbar-actions">
+        <button type="button" class="cg-top-btn cg-btn-green" id="btnCrudNew">Nuevo Registro</button>
+        <button type="button" class="cg-top-btn cg-btn-gray" id="btnCrudSave">Guardar Cambios</button>
+      </div>
+    </div>
+
+    <div id="crudFeedback" class="cg-crud-feedback" role="alert" hidden></div>
+
+    <div class="cg-crud-body-grid">
+      <section class="cg-crud-form-panel">
+        <h2 class="cg-panel-heading">Asignación de Permiso a Rol</h2>
+
+        <form class="cg-crud-form" id="rolPermisoForm" novalidate>
+          <div class="cg-field-group">
+            <label for="rpRol">Rol / Perfil <span class="cg-req">*</span></label>
+            <select id="rpRol" class="cg-select" required>
+              <option value="">Selecciona un rol...</option>
+              {{#each roles}}
+                <option value="{{rol_id}}">#{{rol_id}} - {{codigo_rol}} ({{nombre}})</option>
+              {{/each}}
+            </select>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="rpPermiso">Permiso del Sistema <span class="cg-req">*</span></label>
+            <select id="rpPermiso" class="cg-select" required>
+              <option value="">Selecciona un permiso...</option>
+              {{#each permisos}}
+                <option value="{{permiso_id}}">#{{permiso_id}} - {{codigo_permiso}} ({{nombre}})</option>
+              {{/each}}
+            </select>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="rpPermitido">Autorización <span class="cg-req">*</span></label>
+            <select id="rpPermitido" class="cg-select">
+              <option value="1">Permitir acción</option>
+              <option value="0">Denegar explícitamente</option>
+            </select>
+          </div>
+
+          <button type="submit" class="cg-btn-save">Guardar Asignación</button>
+        </form>
+      </section>
+
+      <section class="cg-crud-list-panel">
+        <h2 class="cg-panel-heading">Permisos Asignados por Rol</h2>
+
+        <div class="cg-filter-bar">
+          <div class="cg-filter-col cg-filter-search">
+            <input type="text" id="searchInput" class="cg-search-input" placeholder="Buscar por rol, módulo o permiso...">
+          </div>
+          <div class="cg-segmented-filter">
+            <button type="button" class="cg-seg-btn is-active" data-status-filter="ALL">Todos</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="PERMITIDO">Permitidos</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="DENEGADO">Denegados</button>
+          </div>
+        </div>
+
+        <div class="cg-table-wrap">
+          <table class="cg-crud-table">
+            <thead>
+              <tr>
+                <th>Rol</th>
+                <th>Módulo / Permiso</th>
+                <th class="th-center">Autorización</th>
+                <th class="th-center">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="seguridadTableBody">
+              {{#each matriz}}
+                <tr data-status="{{#if es_permitido}}PERMITIDO{{else}}DENEGADO{{/if}}">
+                  <td>
+                    <strong>{{codigo_rol}}</strong><br>
+                    <small class="cg-muted">{{rol_nombre}}</small>
+                  </td>
+                  <td>
+                    <strong>{{codigo_modulo}}</strong> • {{codigo_permiso}}<br>
+                    <small class="cg-muted">{{permiso_nombre}}</small>
+                  </td>
+                  <td class="th-center">
+                    <span class="cg-badge {{#if es_permitido}}badge-activa{{else}}badge-suspendido{{/if}}">
+                      {{#if es_permitido}}PERMITIDO{{else}}DENEGADO{{/if}}
+                    </span>
+                  </td>
+                  <td class="th-center">
+                    <div class="cg-row-actions">
+                      <button type="button" class="cg-action-btn" data-action="edit" data-key="{{rol_id}}|{{permiso_id}}">
+                        <i class="fa fa-pencil-square-o"></i><span>Editar</span>
+                      </button>
+                      <button type="button" class="cg-action-btn" data-action="{{#if es_permitido}}deny{{else}}allow{{/if}}" data-key="{{rol_id}}|{{permiso_id}}">
+                        <i class="fa {{#if es_permitido}}fa-times-circle-o{{else}}fa-check-circle-o{{/if}}"></i>
+                        <span>{{#if es_permitido}}Denegar{{else}}Permitir{{/if}}</span>
+                      </button>
+                      <button type="button" class="cg-action-btn" data-action="delete" data-key="{{rol_id}}|{{permiso_id}}">
+                        <i class="fa fa-trash-o"></i><span>Eliminar</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              {{/each}}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="/js/cruds/seguridad.js"></script>

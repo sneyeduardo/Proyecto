@@ -1,0 +1,161 @@
+<link rel="stylesheet" href="/css/cruds.css">
+
+<main class="cg-crud-wrapper" data-modulo="notif-interacciones">
+  <nav class="cg-crud-subnav">
+    {{#each navItems}}
+      <a href="{{href}}" class="cg-subnav-pill {{#if activo}}is-current{{/if}}">{{label}}</a>
+    {{/each}}
+  </nav>
+
+  <div class="cg-crud-container">
+    <div class="cg-crud-topbar">
+      <h1 class="cg-crud-topbar-title">Auditoría de Interacciones y Respuestas • Contacto Directo</h1>
+      <div class="cg-crud-topbar-actions">
+        <button type="button" class="cg-top-btn cg-btn-green" id="btnCrudNew">Nuevo Registro</button>
+        <button type="button" class="cg-top-btn cg-btn-gray" id="btnCrudSave">Guardar Cambios</button>
+        <button type="button" class="cg-top-btn cg-btn-slate" id="btnCrudDelete" disabled>Eliminar</button>
+      </div>
+    </div>
+
+    <div id="crudFeedback" class="cg-crud-feedback" role="alert" hidden></div>
+
+    <div class="cg-crud-body-grid">
+      <section class="cg-crud-form-panel">
+        <h2 class="cg-panel-heading">Registro / Edición de Interacción</h2>
+
+        <form class="cg-crud-form" id="interaccionForm" novalidate>
+          <input type="hidden" id="niIdHidden" value="">
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="niIdDisplay">ID Interacción</label>
+              <input type="text" id="niIdDisplay" class="cg-readonly-input" value="Automático" readonly>
+            </div>
+            <div class="cg-field-group">
+              <label for="niNotif">Notificación Asociada <span class="cg-req">*</span></label>
+              <select id="niNotif" class="cg-select" required>
+                <option value="">Selecciona notificación...</option>
+                {{#each notificaciones}}
+                  <option value="{{notificacion_id}}">#{{notificacion_id}} - {{titulo}}</option>
+                {{/each}}
+              </select>
+            </div>
+          </div>
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="niResponde">Quien Responde <span class="cg-req">*</span></label>
+              <select id="niResponde" class="cg-select" required>
+                <option value="">Selecciona usuario...</option>
+                {{#each actores}}
+                  <option value="{{actor_id}}">#{{actor_id}} - {{nombre_actor}}</option>
+                {{/each}}
+              </select>
+            </div>
+            <div class="cg-field-group">
+              <label for="niDestino">Actor Contactado <span class="cg-req">*</span></label>
+              <select id="niDestino" class="cg-select" required>
+                <option value="">Selecciona destino...</option>
+                {{#each actores}}
+                  <option value="{{actor_id}}">#{{actor_id}} - {{nombre_actor}}</option>
+                {{/each}}
+              </select>
+            </div>
+          </div>
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="niCanal">Canal Utilizado <span class="cg-req">*</span></label>
+              <select id="niCanal" class="cg-select">
+                <option value="WHATSAPP">WHATSAPP</option>
+                <option value="MENSAJE_INTERNO_APP">MENSAJE_INTERNO_APP</option>
+                <option value="CORREO_ELECTRONICO">CORREO_ELECTRONICO</option>
+                <option value="LLAMADA_TELEFONICA">LLAMADA_TELEFONICA</option>
+                <option value="INSTAGRAM">INSTAGRAM</option>
+                <option value="TIKTOK">TIKTOK</option>
+                <option value="YOUTUBE">YOUTUBE</option>
+                <option value="LINKEDIN">LINKEDIN</option>
+              </select>
+            </div>
+            <div class="cg-field-group">
+              <label for="niContacto">Contacto Utilizado</label>
+              <input type="text" id="niContacto" class="cg-text-input" maxlength="180" placeholder="Teléfono, correo o usuario de red">
+            </div>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="niMensaje">Mensaje de Respuesta</label>
+            <textarea id="niMensaje" class="cg-desc-textarea" rows="3" placeholder="Detalle del contacto o mensaje enviado..."></textarea>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="niIp">IP de Origen (Opcional — se completa automáticamente)</label>
+            <input type="text" id="niIp" class="cg-text-input cg-mono" maxlength="45" placeholder="Ej. 190.202.44.118">
+          </div>
+
+          <button type="submit" class="cg-btn-save">Guardar Interacción</button>
+        </form>
+      </section>
+
+      <section class="cg-crud-list-panel">
+        <h2 class="cg-panel-heading">Listado de Interacciones de Contacto</h2>
+
+        <div class="cg-filter-bar">
+          <div class="cg-filter-col cg-filter-search">
+            <input type="text" id="searchInput" class="cg-search-input" placeholder="Buscar notificación, actor, canal, contacto o IP...">
+          </div>
+          <div class="cg-segmented-filter">
+            <button type="button" class="cg-seg-btn is-active" data-status-filter="ALL">Todas</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="MENSAJERIA">Mensajería / Correo</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="SOCIAL">Redes Sociales</button>
+          </div>
+        </div>
+
+        <div class="cg-table-wrap">
+          <table class="cg-crud-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Responde → Destino</th>
+                <th>Canal / Mensaje</th>
+                <th>IP / Fecha</th>
+                <th class="th-center">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="notifTableBody">
+              {{#each interacciones}}
+                <tr data-grupo="{{grupo_canal}}">
+                  <td class="cg-col-id">#{{interaccion_id}}</td>
+                  <td>
+                    <strong>{{responde_nombre}}</strong><br>
+                    <small class="cg-muted">A: {{destino_nombre}} (Notif #{{notificacion_id}})</small>
+                  </td>
+                  <td>
+                    <strong>{{canal_utilizado}}</strong> {{#if destino_contacto_usado}}• {{destino_contacto_usado}}{{/if}}<br>
+                    <small class="cg-muted">{{extracto}}</small>
+                  </td>
+                  <td>
+                    <span class="cg-mono">{{ip_origen}}</span><br>
+                    <small class="cg-muted">{{creado_fmt}}</small>
+                  </td>
+                  <td class="th-center">
+                    <div class="cg-row-actions">
+                      <button type="button" class="cg-action-btn" data-action="edit" data-id="{{interaccion_id}}">
+                        <i class="fa fa-pencil-square-o"></i><span>Editar</span>
+                      </button>
+                      <button type="button" class="cg-action-btn" data-action="delete" data-id="{{interaccion_id}}">
+                        <i class="fa fa-trash-o"></i><span>Eliminar</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              {{/each}}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="/js/cruds/notificaciones.js"></script>

@@ -1,0 +1,174 @@
+<link rel="stylesheet" href="/css/cruds.css">
+
+<main class="cg-crud-wrapper" data-modulo="vinculos-juridicos">
+  <nav class="cg-crud-subnav">
+    {{#each navItems}}
+      <a href="{{href}}" class="cg-subnav-pill {{#if activo}}is-current{{/if}}">{{label}}</a>
+    {{/each}}
+  </nav>
+
+  <div class="cg-crud-container">
+    <div class="cg-crud-topbar">
+      <h1 class="cg-crud-topbar-title">Gestión de Vínculos Jurídicos • Representantes y Operadores</h1>
+      <div class="cg-crud-topbar-actions">
+        <button type="button" class="cg-top-btn cg-btn-green" id="btnCrudNew">Nuevo Registro</button>
+        <button type="button" class="cg-top-btn cg-btn-gray" id="btnCrudSave">Guardar Cambios</button>
+        <button type="button" class="cg-top-btn cg-btn-slate" id="btnCrudDelete" disabled>Eliminar</button>
+      </div>
+    </div>
+
+    <div id="crudFeedback" class="cg-crud-feedback" role="alert" hidden></div>
+
+    <div class="cg-crud-body-grid">
+      <section class="cg-crud-form-panel">
+        <h2 class="cg-panel-heading">Registro / Edición de Vínculo Jurídico - Natural</h2>
+
+        <form class="cg-crud-form" id="vinculoForm" novalidate>
+          <input type="hidden" id="vincIdHidden" value="">
+
+          <div class="cg-field-group">
+            <label for="vincIdDisplay">ID Relación (relacion_id)</label>
+            <input type="text" id="vincIdDisplay" class="cg-readonly-input" value="Nuevo (Automático)" readonly>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="vincJuridico">Cliente Jurídico (juridico_actor_id • FK) <span class="cg-req">*</span></label>
+            <select id="vincJuridico" class="cg-select" required>
+              <option value="">Selecciona cliente jurídico...</option>
+              {{#each juridicos}}
+                <option value="{{actor_id}}">#{{actor_id}} - {{razon_social}} ({{tipo_identificacion}}-{{numero_identificacion}})</option>
+              {{/each}}
+            </select>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="vincNatural">Persona Natural (natural_actor_id • FK) <span class="cg-req">*</span></label>
+            <select id="vincNatural" class="cg-select" required>
+              <option value="">Selecciona persona natural...</option>
+              {{#each naturales}}
+                <option value="{{actor_id}}">#{{actor_id}} - {{nombre_completo}} ({{tipo_documento}}-{{numero_documento}})</option>
+              {{/each}}
+            </select>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="vincCargo">Cargo en la Empresa (VARCHAR(100)) <span class="cg-req">*</span></label>
+            <input type="text" id="vincCargo" class="cg-text-input" maxlength="100" placeholder="Ej. Representante Legal / Gerente de Compras" required>
+          </div>
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label>¿Representante Legal?</label>
+              <label class="cg-switch-wrap">
+                <input type="checkbox" id="vincRepLegal">
+                <span class="cg-switch-slider"></span>
+                <span class="cg-switch-text" id="vincRepText">NO</span>
+              </label>
+            </div>
+            <div class="cg-field-group">
+              <label>¿Gestiona Marketplace?</label>
+              <label class="cg-switch-wrap">
+                <input type="checkbox" id="vincMkt" checked>
+                <span class="cg-switch-slider"></span>
+                <span class="cg-switch-text" id="vincMktText">SÍ</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="vincEstado">Estado del Vínculo <span class="cg-req">*</span></label>
+            <select id="vincEstado" class="cg-select">
+              <option value="ACTIVO">ACTIVO</option>
+              <option value="PENDIENTE">PENDIENTE</option>
+              <option value="REVOCADO">REVOCADO</option>
+            </select>
+          </div>
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="vincFechaIni">Fecha Inicio <span class="cg-req">*</span></label>
+              <input type="date" id="vincFechaIni" class="cg-text-input" required>
+            </div>
+            <div class="cg-field-group">
+              <label for="vincFechaFin">Fecha Fin (Opcional)</label>
+              <input type="date" id="vincFechaFin" class="cg-text-input">
+            </div>
+          </div>
+
+          <button type="submit" class="cg-btn-save">Guardar Vínculo</button>
+        </form>
+      </section>
+
+      <section class="cg-crud-list-panel">
+        <h2 class="cg-panel-heading">Listado de Vínculos Registrados</h2>
+
+        <div class="cg-filter-bar">
+          <div class="cg-filter-col cg-filter-search">
+            <input type="text" id="searchInput" class="cg-search-input" placeholder="Buscar empresa, persona o cargo...">
+          </div>
+          <div class="cg-segmented-filter">
+            <button type="button" class="cg-seg-btn is-active" data-status-filter="ALL">Todos</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="ACTIVO">Activos</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="PENDIENTE">Pendientes</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="REVOCADO">Revocados</button>
+          </div>
+        </div>
+
+        <div class="cg-table-wrap">
+          <table class="cg-crud-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Empresa / Persona</th>
+                <th>Cargo / Permisos</th>
+                <th>Vigencia</th>
+                <th class="th-center">Estado</th>
+                <th class="th-center">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="negocioTableBody">
+              {{#each vinculos}}
+                <tr data-status="{{estado_vinculo}}">
+                  <td class="cg-col-id">#{{relacion_id}}</td>
+                  <td>
+                    <strong>{{juridico_nombre}}</strong><br>
+                    <small class="cg-muted">{{natural_nombre}}</small>
+                  </td>
+                  <td>
+                    <strong>{{cargo_empresa}}</strong><br>
+                    <small class="cg-muted">
+                      {{#if es_representante_legal}}SÍ Rep.{{else}}NO Rep.{{/if}} /
+                      {{#if puede_gestionar_marketplace}}SÍ Mkt.{{else}}NO Mkt.{{/if}}
+                    </small>
+                  </td>
+                  <td>
+                    {{fecha_inicio_iso}}{{#if fecha_fin_iso}} a {{fecha_fin_iso}}{{/if}}
+                  </td>
+                  <td class="th-center">
+                    <span class="cg-badge badge-{{estado_slug}}">{{estado_vinculo}}</span>
+                  </td>
+                  <td class="th-center">
+                    <div class="cg-row-actions">
+                      <button type="button" class="cg-action-btn" data-action="edit" data-id="{{relacion_id}}">
+                        <i class="fa fa-pencil-square-o"></i><span>Editar</span>
+                      </button>
+                      <button type="button" class="cg-action-btn" data-action="{{#if es_revocado}}activate{{else}}revoke{{/if}}" data-id="{{relacion_id}}">
+                        <i class="fa {{#if es_revocado}}fa-check-circle-o{{else}}fa-times-circle-o{{/if}}"></i>
+                        <span>{{#if es_revocado}}Activar{{else}}Revocar{{/if}}</span>
+                      </button>
+                      <button type="button" class="cg-action-btn" data-action="delete" data-id="{{relacion_id}}">
+                        <i class="fa fa-trash-o"></i><span>Eliminar</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              {{/each}}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="/js/cruds/negocio.js"></script>

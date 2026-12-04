@@ -1,0 +1,147 @@
+<link rel="stylesheet" href="/css/cruds.css">
+
+<main class="cg-crud-wrapper" data-modulo="productos-imagenes">
+  <nav class="cg-crud-subnav">
+    {{#each navItems}}
+      <a href="{{href}}" class="cg-subnav-pill {{#if activo}}is-current{{/if}}">{{label}}</a>
+    {{/each}}
+  </nav>
+
+  <div class="cg-crud-container">
+    <div class="cg-crud-topbar">
+      <h1 class="cg-crud-topbar-title">Imágenes de Productos • Galería Multimedia y Orden</h1>
+      <div class="cg-crud-topbar-actions">
+        <button type="button" class="cg-top-btn cg-btn-green" id="btnCrudNew">Nuevo Registro</button>
+        <button type="button" class="cg-top-btn cg-btn-gray" id="btnCrudSave">Guardar Cambios</button>
+        <button type="button" class="cg-top-btn cg-btn-slate" id="btnCrudDelete" disabled>Eliminar</button>
+      </div>
+    </div>
+
+    <div id="crudFeedback" class="cg-crud-feedback" role="alert" hidden></div>
+
+    <div class="cg-crud-body-grid">
+      <section class="cg-crud-form-panel">
+        <h2 class="cg-panel-heading">Registro / Edición de Imagen</h2>
+
+        <form class="cg-crud-form" id="imagenForm" novalidate>
+          <input type="hidden" id="imgIdHidden" value="">
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="imgIdDisplay">ID Imagen</label>
+              <input type="text" id="imgIdDisplay" class="cg-readonly-input" value="Automático" readonly>
+            </div>
+            <div class="cg-field-group">
+              <label for="imgProducto">Producto <span class="cg-req">*</span></label>
+              <select id="imgProducto" class="cg-select" required>
+                <option value="">Selecciona producto...</option>
+                {{#each productos}}
+                  <option value="{{producto_id}}">#{{producto_id}} - {{nombre_producto}} ({{sku_interno}})</option>
+                {{/each}}
+              </select>
+            </div>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="imgUrl">URL o Ruta de Imagen <span class="cg-req">*</span></label>
+            <input type="text" id="imgUrl" class="cg-text-input" maxlength="500" placeholder="/img/productos/ejemplo.jpg o https://..." required>
+          </div>
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="imgOrden">Orden de Visualización <span class="cg-req">*</span></label>
+              <input type="number" id="imgOrden" class="cg-text-input" min="1" max="255" value="1" required>
+            </div>
+            <div class="cg-field-group">
+              <label>Imagen Principal</label>
+              <label class="cg-switch-wrap" style="margin-top:6px;">
+                <input type="checkbox" id="imgPrincipal">
+                <span class="cg-switch-slider"></span>
+                <span class="cg-switch-text" id="imgPrincipalText">Secundaria</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="imgAlt">Texto Alternativo (SEO)</label>
+            <input type="text" id="imgAlt" class="cg-text-input" maxlength="150" placeholder="Descripción breve de la fotografía">
+          </div>
+
+          <div class="cg-field-group">
+            <label for="imgEstatus">Estatus <span class="cg-req">*</span></label>
+            <select id="imgEstatus" class="cg-select">
+              <option value="ACTIVO">ACTIVO</option>
+              <option value="INACTIVO">INACTIVO</option>
+            </select>
+          </div>
+
+          <button type="submit" class="cg-btn-save">Guardar Imagen</button>
+        </form>
+      </section>
+
+      <section class="cg-crud-list-panel">
+        <h2 class="cg-panel-heading">Listado de Imágenes de Productos</h2>
+
+        <div class="cg-filter-bar">
+          <div class="cg-filter-col cg-filter-search">
+            <input type="text" id="searchInput" class="cg-search-input" placeholder="Buscar producto, ruta o texto alternativo...">
+          </div>
+          <div class="cg-segmented-filter">
+            <button type="button" class="cg-seg-btn is-active" data-status-filter="ALL">Todas</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="ACTIVO">Activas</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="PRINCIPAL">Principales</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="INACTIVO">Inactivas</button>
+          </div>
+        </div>
+
+        <div class="cg-table-wrap">
+          <table class="cg-crud-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Producto / Ruta</th>
+                <th>Tipo / Orden</th>
+                <th class="th-center">Estatus</th>
+                <th class="th-center">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="mpDetTableBody">
+              {{#each imagenes}}
+                <tr data-status="{{estatus}}" data-principal="{{#if es_principal_bool}}1{{else}}0{{/if}}">
+                  <td class="cg-col-id">#{{imagen_id}}</td>
+                  <td>
+                    <strong>{{nombre_producto}}</strong><br>
+                    <small class="cg-muted">{{url_imagen}}</small>
+                  </td>
+                  <td>
+                    <strong>{{#if es_principal_bool}}★ Principal{{else}}Secundaria{{/if}}</strong> • Orden {{orden_visualizacion}}<br>
+                    <small class="cg-muted">{{texto_alt_seo}}</small>
+                  </td>
+                  <td class="th-center">
+                    <span class="cg-badge badge-{{estado_slug}}">{{estatus}}</span>
+                  </td>
+                  <td class="th-center">
+                    <div class="cg-row-actions">
+                      <button type="button" class="cg-action-btn" data-action="edit" data-id="{{imagen_id}}">
+                        <i class="fa fa-pencil-square-o"></i><span>Editar</span>
+                      </button>
+                      <button type="button" class="cg-action-btn" data-action="{{#if es_activo}}deactivate{{else}}activate{{/if}}" data-id="{{imagen_id}}">
+                        <i class="fa {{#if es_activo}}fa-times-circle-o{{else}}fa-check-circle-o{{/if}}"></i>
+                        <span>{{#if es_activo}}Inactivar{{else}}Activar{{/if}}</span>
+                      </button>
+                      <button type="button" class="cg-action-btn" data-action="delete" data-id="{{imagen_id}}">
+                        <i class="fa fa-trash-o"></i><span>Eliminar</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              {{/each}}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="/js/cruds/marketplace-detalle.js"></script>

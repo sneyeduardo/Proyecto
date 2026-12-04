@@ -1,0 +1,168 @@
+<link rel="stylesheet" href="/css/cruds.css">
+
+<main class="cg-crud-wrapper" data-modulo="marketplace">
+  <nav class="cg-crud-subnav">
+    {{#each navItems}}
+      <a href="{{href}}" class="cg-subnav-pill {{#if activo}}is-current{{/if}}">{{label}}</a>
+    {{/each}}
+  </nav>
+
+  <div class="cg-crud-container">
+    <div class="cg-crud-topbar">
+      <h1 class="cg-crud-topbar-title">Gestión de Tiendas Marketplace • Cabecera por Empresa</h1>
+      <div class="cg-crud-topbar-actions">
+        <button type="button" class="cg-top-btn cg-btn-green" id="btnCrudNew">Nuevo Registro</button>
+        <button type="button" class="cg-top-btn cg-btn-gray" id="btnCrudSave">Guardar Cambios</button>
+        <button type="button" class="cg-top-btn cg-btn-slate" id="btnCrudDelete" disabled>Eliminar</button>
+      </div>
+    </div>
+
+    <div id="crudFeedback" class="cg-crud-feedback" role="alert" hidden></div>
+
+    <div class="cg-crud-body-grid cg-grid-wide-form">
+      <section class="cg-crud-form-panel">
+        <h2 class="cg-panel-heading">Registro / Edición de Tienda</h2>
+
+        <form class="cg-crud-form" id="marketplaceForm" novalidate>
+          <input type="hidden" id="mkIdHidden" value="">
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="mkIdDisplay">ID Tienda</label>
+              <input type="text" id="mkIdDisplay" class="cg-readonly-input" value="Automático" readonly>
+            </div>
+            <div class="cg-field-group">
+              <label for="mkActor">Empresa Propietaria <span class="cg-req">*</span></label>
+              <select id="mkActor" class="cg-select" required>
+                <option value="">Selecciona una empresa...</option>
+                {{#each clientesJuridicos}}
+                  <option value="{{actor_id}}">#{{actor_id}} - {{razon_social}} ({{tipo_identificacion}}-{{numero_identificacion}})</option>
+                {{/each}}
+              </select>
+            </div>
+          </div>
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="mkNombre">Nombre de Tienda <span class="cg-req">*</span></label>
+              <input type="text" id="mkNombre" class="cg-text-input" maxlength="150" placeholder="Ej. Ferretería y Aceros El Roble" required>
+            </div>
+            <div class="cg-field-group">
+              <label for="mkSlug">Slug URL <span class="cg-req">*</span></label>
+              <input type="text" id="mkSlug" class="cg-text-input" maxlength="160" placeholder="ferreteria-el-roble" required>
+            </div>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="mkEslogan">Eslogan</label>
+            <input type="text" id="mkEslogan" class="cg-text-input" maxlength="180" placeholder="Soluciones estructurales para obras en Venezuela">
+          </div>
+
+          <div class="cg-field-group">
+            <label for="mkDevolucion">Políticas de Devolución</label>
+            <textarea id="mkDevolucion" class="cg-desc-textarea" rows="2" placeholder="Condiciones de cambios y devoluciones..."></textarea>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="mkDespacho">Políticas de Despacho</label>
+            <textarea id="mkDespacho" class="cg-desc-textarea" rows="2" placeholder="Zonas, horarios y plazos de entrega..."></textarea>
+          </div>
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="mkNivel">Nivel de Reputación</label>
+              <select id="mkNivel" class="cg-select">
+                <option value="NUEVO">NUEVO</option>
+                <option value="BRONCE">BRONCE</option>
+                <option value="PLATA">PLATA</option>
+                <option value="ORO">ORO</option>
+                <option value="PLATINO_LIDER">PLATINO_LIDER</option>
+              </select>
+            </div>
+            <div class="cg-field-group">
+              <label for="mkEstatus">Estatus <span class="cg-req">*</span></label>
+              <select id="mkEstatus" class="cg-select">
+                <option value="ACTIVO">ACTIVO</option>
+                <option value="EN_REVISION">EN_REVISION</option>
+                <option value="INACTIVO">INACTIVO</option>
+                <option value="SUSPENDIDO">SUSPENDIDO</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="cg-metrics-strip" id="mkMetricsStrip" hidden>
+            <span>Calificación: <strong id="mkMetricCalif">0.00</strong> ★</span>
+            <span>Ventas: <strong id="mkMetricVentas">0</strong></span>
+            <span>Reseñas: <strong id="mkMetricTotalCalif">0</strong></span>
+          </div>
+
+          <button type="submit" class="cg-btn-save">Guardar Tienda Marketplace</button>
+        </form>
+      </section>
+
+      <section class="cg-crud-list-panel">
+        <h2 class="cg-panel-heading">Listado de Tiendas Marketplace</h2>
+
+        <div class="cg-filter-bar">
+          <div class="cg-filter-col cg-filter-search">
+            <input type="text" id="searchInput" class="cg-search-input" placeholder="Buscar tienda, slug o empresa...">
+          </div>
+          <div class="cg-segmented-filter">
+            <button type="button" class="cg-seg-btn is-active" data-status-filter="ALL">Todas</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="ACTIVO">Activas</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="EN_REVISION">En Revisión</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="INACTIVO">Inactivas</button>
+          </div>
+        </div>
+
+        <div class="cg-table-wrap">
+          <table class="cg-crud-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Tienda / Empresa</th>
+                <th>Reputación / Métricas</th>
+                <th class="th-center">Estatus</th>
+                <th class="th-center">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="mpTableBody">
+              {{#each tiendas}}
+                <tr data-status="{{estatus}}">
+                  <td class="cg-col-id">#{{marketplace_id}}</td>
+                  <td>
+                    <strong>{{nombre_tienda}}</strong><br>
+                    <small class="cg-muted">/tienda/{{slug_url}} • {{razon_social}}</small>
+                  </td>
+                  <td>
+                    <strong>{{nivel_reputacion}}</strong> • ★ {{calificacion_fmt}}<br>
+                    <small class="cg-muted">{{total_ventas_completadas}} ventas • {{total_calificaciones}} calif.</small>
+                  </td>
+                  <td class="th-center">
+                    <span class="cg-badge badge-{{estado_slug}}">{{estatus}}</span>
+                  </td>
+                  <td class="th-center">
+                    <div class="cg-row-actions">
+                      <button type="button" class="cg-action-btn" data-action="edit" data-id="{{marketplace_id}}">
+                        <i class="fa fa-pencil-square-o"></i><span>Editar</span>
+                      </button>
+                      <button type="button" class="cg-action-btn" data-action="{{#if es_activo}}deactivate{{else}}activate{{/if}}" data-id="{{marketplace_id}}">
+                        <i class="fa {{#if es_activo}}fa-times-circle-o{{else}}fa-check-circle-o{{/if}}"></i>
+                        <span>{{#if es_activo}}Inactivar{{else}}Activar{{/if}}</span>
+                      </button>
+                      <button type="button" class="cg-action-btn" data-action="delete" data-id="{{marketplace_id}}">
+                        <i class="fa fa-trash-o"></i><span>Eliminar</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              {{/each}}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="/js/cruds/marketplace.js"></script>

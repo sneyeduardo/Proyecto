@@ -1,0 +1,162 @@
+<link rel="stylesheet" href="/css/cruds.css">
+
+<main class="cg-crud-wrapper" data-modulo="tokens-otp">
+  <nav class="cg-crud-subnav">
+    {{#each navItems}}
+      <a href="{{href}}" class="cg-subnav-pill {{#if activo}}is-current{{/if}}">{{label}}</a>
+    {{/each}}
+  </nav>
+
+  <div class="cg-crud-container">
+    <div class="cg-crud-topbar">
+      <h1 class="cg-crud-topbar-title">Gestión de Tokens OTP • Códigos de Verificación y Recuperación</h1>
+      <div class="cg-crud-topbar-actions">
+        <button type="button" class="cg-top-btn cg-btn-green" id="btnCrudNew">Nuevo Registro</button>
+        <button type="button" class="cg-top-btn cg-btn-gray" id="btnCrudSave">Guardar Cambios</button>
+        <button type="button" class="cg-top-btn cg-btn-slate" id="btnCrudDelete" disabled>Eliminar</button>
+      </div>
+    </div>
+
+    <div id="crudFeedback" class="cg-crud-feedback" role="alert" hidden></div>
+
+    <div class="cg-crud-body-grid cg-grid-wide-form">
+      <section class="cg-crud-form-panel">
+        <h2 class="cg-panel-heading">Registro / Edición de Token OTP</h2>
+
+        <form class="cg-crud-form" id="otpForm" novalidate>
+          <input type="hidden" id="otpIdHidden" value="">
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="otpIdDisplay">ID Token</label>
+              <input type="text" id="otpIdDisplay" class="cg-readonly-input" value="Automático" readonly>
+            </div>
+            <div class="cg-field-group">
+              <label for="otpUsuario">Usuario <span class="cg-req">*</span></label>
+              <select id="otpUsuario" class="cg-select" required>
+                <option value="">Selecciona un usuario...</option>
+                {{#each usuarios}}
+                  <option value="{{usuario_id}}">#{{usuario_id}} - {{nombre_mostrar}} ({{email}})</option>
+                {{/each}}
+              </select>
+            </div>
+          </div>
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="otpProposito">Propósito <span class="cg-req">*</span></label>
+              <select id="otpProposito" class="cg-select">
+                <option value="LOGIN_OTP">Ingreso con OTP</option>
+                <option value="VERIFICACION_EMAIL">Verificación de Correo</option>
+                <option value="RECUPERACION_PASSWORD">Recuperación de Contraseña</option>
+                <option value="RECUPERACION_USUARIO">Recuperación de Usuario</option>
+              </select>
+            </div>
+            <div class="cg-field-group">
+              <label for="otpCanal">Canal de Envío <span class="cg-req">*</span></label>
+              <select id="otpCanal" class="cg-select">
+                <option value="EMAIL">Correo Electrónico (EMAIL)</option>
+                <option value="SMS">Mensaje de Texto (SMS)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="otpHash">Código o Huella OTP (Opcional — si escribes un código de 6 dígitos se cifra al guardar)</label>
+            <input type="text" id="otpHash" class="cg-text-input cg-mono" maxlength="64" placeholder="Ej. 482910 o vacío para generar automáticamente">
+          </div>
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="otpExpira">Fecha de Expiración <span class="cg-req">*</span></label>
+              <input type="datetime-local" id="otpExpira" class="cg-text-input" required>
+            </div>
+            <div class="cg-field-group">
+              <label for="otpConsumido">Consumido En (Opcional)</label>
+              <input type="datetime-local" id="otpConsumido" class="cg-text-input">
+            </div>
+          </div>
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="otpIntentos">Intentos de Validación</label>
+              <input type="number" id="otpIntentos" class="cg-text-input" min="0" max="10" value="0">
+            </div>
+            <div class="cg-field-group">
+              <label for="otpIp">IP de Solicitud <span class="cg-req">*</span></label>
+              <input type="text" id="otpIp" class="cg-text-input" maxlength="45" placeholder="190.200.10.45" required>
+            </div>
+          </div>
+
+          <button type="submit" class="cg-btn-save">Guardar Token OTP</button>
+        </form>
+      </section>
+
+      <section class="cg-crud-list-panel">
+        <h2 class="cg-panel-heading">Listado de Tokens OTP</h2>
+
+        <div class="cg-filter-bar">
+          <div class="cg-filter-col cg-filter-search">
+            <input type="text" id="searchInput" class="cg-search-input" placeholder="Buscar por usuario, propósito, canal o IP...">
+          </div>
+          <div class="cg-segmented-filter">
+            <button type="button" class="cg-seg-btn is-active" data-status-filter="ALL">Todos</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="VIGENTE">Vigentes</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="CONSUMIDO">Consumidos</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="EXPIRADO">Expirados</button>
+          </div>
+        </div>
+
+        <div class="cg-table-wrap">
+          <table class="cg-crud-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Usuario / Propósito</th>
+                <th>Canal / IP</th>
+                <th class="th-center">Estado / Expira</th>
+                <th class="th-center">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="auditoriaTableBody">
+              {{#each tokens}}
+                <tr data-status="{{estado}}">
+                  <td class="cg-col-id">#{{token_id}}</td>
+                  <td>
+                    <strong>{{usuario_nombre}}</strong><br>
+                    <small class="cg-muted">{{proposito}}</small>
+                  </td>
+                  <td>
+                    <strong>{{canal_envio}}</strong><br>
+                    <small class="cg-muted">{{ip_solicitud}}</small>
+                  </td>
+                  <td class="th-center">
+                    <span class="cg-badge badge-{{estado_slug}}">{{estado}}</span><br>
+                    <small class="cg-muted">{{expira_fmt}}</small>
+                  </td>
+                  <td class="th-center">
+                    <div class="cg-row-actions">
+                      <button type="button" class="cg-action-btn" data-action="edit" data-id="{{token_id}}">
+                        <i class="fa fa-pencil-square-o"></i><span>Editar</span>
+                      </button>
+                      {{#if es_vigente}}
+                        <button type="button" class="cg-action-btn" data-action="invalidate" data-id="{{token_id}}">
+                          <i class="fa fa-times-circle-o"></i><span>Invalidar</span>
+                        </button>
+                      {{/if}}
+                      <button type="button" class="cg-action-btn" data-action="delete" data-id="{{token_id}}">
+                        <i class="fa fa-trash-o"></i><span>Eliminar</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              {{/each}}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="/js/cruds/auditoria.js"></script>

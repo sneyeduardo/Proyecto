@@ -1,0 +1,178 @@
+<link rel="stylesheet" href="/css/cruds.css">
+
+<main class="cg-crud-wrapper" data-modulo="productos-comentarios">
+  <nav class="cg-crud-subnav">
+    {{#each navItems}}
+      <a href="{{href}}" class="cg-subnav-pill {{#if activo}}is-current{{/if}}">{{label}}</a>
+    {{/each}}
+  </nav>
+
+  <div class="cg-crud-container">
+    <div class="cg-crud-topbar">
+      <h1 class="cg-crud-topbar-title">Comentarios y Reseñas de Productos • Calificaciones y Moderación</h1>
+      <div class="cg-crud-topbar-actions">
+        <button type="button" class="cg-top-btn cg-btn-green" id="btnCrudNew">Nuevo Registro</button>
+        <button type="button" class="cg-top-btn cg-btn-gray" id="btnCrudSave">Guardar Cambios</button>
+        <button type="button" class="cg-top-btn cg-btn-slate" id="btnCrudDelete" disabled>Eliminar</button>
+      </div>
+    </div>
+
+    <div id="crudFeedback" class="cg-crud-feedback" role="alert" hidden></div>
+
+    <div class="cg-crud-body-grid cg-grid-wide-form">
+      <section class="cg-crud-form-panel">
+        <h2 class="cg-panel-heading">Registro / Edición de Reseña</h2>
+
+        <form class="cg-crud-form" id="comentarioForm" novalidate>
+          <input type="hidden" id="comIdHidden" value="">
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="comIdDisplay">ID Comentario</label>
+              <input type="text" id="comIdDisplay" class="cg-readonly-input" value="Automático" readonly>
+            </div>
+            <div class="cg-field-group">
+              <label for="comProducto">Producto <span class="cg-req">*</span></label>
+              <select id="comProducto" class="cg-select" required>
+                <option value="">Selecciona un producto...</option>
+                {{#each productos}}
+                  <option value="{{producto_id}}" data-cat="{{categoria_nombre}}" data-sub="{{subespecialidad_nombre}}">
+                    #{{producto_id}} - {{nombre_producto}}
+                  </option>
+                {{/each}}
+              </select>
+            </div>
+          </div>
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="comAutor">Autor / Cliente <span class="cg-req">*</span></label>
+              <select id="comAutor" class="cg-select" required>
+                <option value="">Selecciona un usuario...</option>
+                {{#each autores}}
+                  <option value="{{actor_id}}">#{{actor_id}} - {{nombre_actor}} ({{tipo_actor}})</option>
+                {{/each}}
+              </select>
+            </div>
+            <div class="cg-field-group">
+              <label>Categoría / Subespecialidad</label>
+              <input type="text" id="comTaxonomiaDisplay" class="cg-readonly-input" value="Se completa según el producto" readonly>
+            </div>
+          </div>
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="comEstrellas">Calificación <span class="cg-req">*</span></label>
+              <select id="comEstrellas" class="cg-select">
+                <option value="5">5 ★ (Excelente)</option>
+                <option value="4">4 ★ (Bueno)</option>
+                <option value="3">3 ★ (Regular)</option>
+                <option value="2">2 ★ (Deficiente)</option>
+                <option value="1">1 ★ (Malo)</option>
+              </select>
+            </div>
+            <div class="cg-field-group">
+              <label>Compra Verificada</label>
+              <label class="cg-switch-wrap" style="margin-top:6px;">
+                <input type="checkbox" id="comVerificada">
+                <span class="cg-switch-slider"></span>
+                <span class="cg-switch-text" id="comVerificadaText">No verificada</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="comTitulo">Título del Comentario</label>
+            <input type="text" id="comTitulo" class="cg-text-input" maxlength="120" placeholder="Resumen breve de la experiencia">
+          </div>
+
+          <div class="cg-field-group">
+            <label for="comTexto">Comentario <span class="cg-req">*</span></label>
+            <textarea id="comTexto" class="cg-desc-textarea" rows="3" placeholder="Opinión sobre el producto o servicio..." required></textarea>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="comRespuesta">Respuesta del Vendedor</label>
+            <textarea id="comRespuesta" class="cg-desc-textarea" rows="2" placeholder="Opcional: respuesta oficial de la tienda"></textarea>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="comEstatus">Estatus <span class="cg-req">*</span></label>
+            <select id="comEstatus" class="cg-select">
+              <option value="VISIBLE">VISIBLE</option>
+              <option value="OCULTO_MODERACION">OCULTO_MODERACION</option>
+              <option value="REPORTADO">REPORTADO</option>
+            </select>
+          </div>
+
+          <button type="submit" class="cg-btn-save">Guardar Reseña</button>
+        </form>
+      </section>
+
+      <section class="cg-crud-list-panel">
+        <h2 class="cg-panel-heading">Listado de Comentarios y Reseñas</h2>
+
+        <div class="cg-filter-bar">
+          <div class="cg-filter-col cg-filter-search">
+            <input type="text" id="searchInput" class="cg-search-input" placeholder="Buscar producto, autor o texto...">
+          </div>
+          <div class="cg-segmented-filter">
+            <button type="button" class="cg-seg-btn is-active" data-status-filter="ALL">Todos</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="VISIBLE">Visibles</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="VERIFICADA">Verificados</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="MODERACION">Moderación</button>
+          </div>
+        </div>
+
+        <div class="cg-table-wrap">
+          <table class="cg-crud-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Producto / Autor</th>
+                <th>Calificación / Reseña</th>
+                <th class="th-center">Estatus</th>
+                <th class="th-center">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="mpDetTableBody">
+              {{#each comentarios}}
+                <tr data-status="{{estatus}}" data-verificada="{{#if es_verificada}}1{{else}}0{{/if}}">
+                  <td class="cg-col-id">#{{comentario_id}}</td>
+                  <td>
+                    <strong>{{nombre_producto}}</strong><br>
+                    <small class="cg-muted">{{autor_nombre}} ({{tipo_actor}})</small>
+                  </td>
+                  <td>
+                    <strong>{{estrellas_visuales}} ({{calificacion_estrellas}}/5)</strong><br>
+                    <small class="cg-muted">{{extracto}}</small>
+                  </td>
+                  <td class="th-center">
+                    <span class="cg-badge badge-{{estado_slug}}">{{estatus}}</span>
+                    {{#if es_verificada}}<br><small class="cg-muted">✓ Verificada</small>{{/if}}
+                  </td>
+                  <td class="th-center">
+                    <div class="cg-row-actions">
+                      <button type="button" class="cg-action-btn" data-action="edit" data-id="{{comentario_id}}">
+                        <i class="fa fa-pencil-square-o"></i><span>Editar</span>
+                      </button>
+                      <button type="button" class="cg-action-btn" data-action="{{#if es_visible}}hide{{else}}show{{/if}}" data-id="{{comentario_id}}">
+                        <i class="fa {{#if es_visible}}fa-eye-slash{{else}}fa-eye{{/if}}"></i>
+                        <span>{{#if es_visible}}Ocultar{{else}}Visible{{/if}}</span>
+                      </button>
+                      <button type="button" class="cg-action-btn" data-action="delete" data-id="{{comentario_id}}">
+                        <i class="fa fa-trash-o"></i><span>Eliminar</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              {{/each}}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="/js/cruds/marketplace-detalle.js"></script>

@@ -1,0 +1,157 @@
+<link rel="stylesheet" href="/css/cruds.css">
+
+<main class="cg-crud-wrapper" data-modulo="firmas-usuarios">
+  <nav class="cg-crud-subnav">
+    {{#each navItems}}
+      <a href="{{href}}" class="cg-subnav-pill {{#if activo}}is-current{{/if}}">{{label}}</a>
+    {{/each}}
+  </nav>
+
+  <div class="cg-crud-container">
+    <div class="cg-crud-topbar">
+      <h1 class="cg-crud-topbar-title">Gestión de Firmas de Usuarios • Evidencia Legal de Aceptación</h1>
+      <div class="cg-crud-topbar-actions">
+        <button type="button" class="cg-top-btn cg-btn-green" id="btnCrudNew">Nuevo Registro</button>
+        <button type="button" class="cg-top-btn cg-btn-gray" id="btnCrudSave">Guardar Cambios</button>
+        <button type="button" class="cg-top-btn cg-btn-slate" id="btnCrudDelete" disabled>Eliminar</button>
+      </div>
+    </div>
+
+    <div id="crudFeedback" class="cg-crud-feedback" role="alert" hidden></div>
+
+    <div class="cg-crud-body-grid cg-grid-wide-form">
+      <section class="cg-crud-form-panel">
+        <h2 class="cg-panel-heading">Registro / Edición de Firma Legal</h2>
+
+        <form class="cg-crud-form" id="firmaForm" novalidate>
+          <input type="hidden" id="firmaIdHidden" value="">
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="firmaIdDisplay">ID Firma</label>
+              <input type="text" id="firmaIdDisplay" class="cg-readonly-input" value="Automático" readonly>
+            </div>
+            <div class="cg-field-group">
+              <label for="firmaUsuario">Usuario <span class="cg-req">*</span></label>
+              <select id="firmaUsuario" class="cg-select" required>
+                <option value="">Selecciona un usuario...</option>
+                {{#each usuarios}}
+                  <option value="{{usuario_id}}">#{{usuario_id}} - {{nombre_mostrar}} ({{email}})</option>
+                {{/each}}
+              </select>
+            </div>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="firmaDocumento">Documento Legal <span class="cg-req">*</span></label>
+            <select id="firmaDocumento" class="cg-select" required>
+              <option value="">Selecciona un documento...</option>
+              {{#each documentos}}
+                <option value="{{documento_id}}">#{{documento_id}} - {{tipo_documento}} {{version}} ({{titulo}})</option>
+              {{/each}}
+            </select>
+          </div>
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="firmaEstado">Estado de Firma <span class="cg-req">*</span></label>
+              <select id="firmaEstado" class="cg-select">
+                <option value="1">Firmado Digitalmente</option>
+                <option value="0">No Firmado</option>
+              </select>
+            </div>
+            <div class="cg-field-group">
+              <label for="firmaIp">IP de Firma <span class="cg-req">*</span></label>
+              <input type="text" id="firmaIp" class="cg-text-input" maxlength="45" placeholder="Ej. 190.202.44.118" required>
+            </div>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="firmaHash">Código de Evidencia (Opcional — se genera automáticamente)</label>
+            <input type="text" id="firmaHash" class="cg-text-input cg-mono" maxlength="64" placeholder="Se calculará automáticamente al guardar">
+          </div>
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="firmaFecha">Fecha y Hora de Firma</label>
+              <input type="datetime-local" id="firmaFecha" class="cg-text-input">
+            </div>
+            <div class="cg-field-group">
+              <label for="firmaUa">Navegador / Dispositivo</label>
+              <input type="text" id="firmaUa" class="cg-text-input" maxlength="255" placeholder="Mozilla/5.0...">
+            </div>
+          </div>
+
+          <button type="submit" class="cg-btn-save">Guardar Firma Legal</button>
+        </form>
+      </section>
+
+      <section class="cg-crud-list-panel">
+        <h2 class="cg-panel-heading">Listado de Firmas Registradas</h2>
+
+        <div class="cg-filter-bar">
+          <div class="cg-filter-col cg-filter-search">
+            <input type="text" id="searchInput" class="cg-search-input" placeholder="Buscar por usuario, documento o IP...">
+          </div>
+          <div class="cg-segmented-filter">
+            <button type="button" class="cg-seg-btn is-active" data-status-filter="ALL">Todas</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="FIRMADO">Firmadas</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="POLITICA_PRIVACIDAD">Políticas</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="TERMINOS_CONDICIONES">Términos</button>
+          </div>
+        </div>
+
+        <div class="cg-table-wrap">
+          <table class="cg-crud-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Usuario / Documento</th>
+                <th>Evidencia / IP</th>
+                <th class="th-center">Estado / Fecha</th>
+                <th class="th-center">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="auditoriaTableBody">
+              {{#each firmas}}
+                <tr data-status="{{#if es_firmado}}FIRMADO{{else}}NO_FIRMADO{{/if}}" data-tipo="{{tipo_documento}}">
+                  <td class="cg-col-id">#{{firma_id}}</td>
+                  <td>
+                    <strong>{{usuario_nombre}}</strong><br>
+                    <small class="cg-muted">{{tipo_documento}} {{doc_version}}</small>
+                  </td>
+                  <td>
+                    <span class="cg-mono" title="{{firma_hash_evidencia}}">{{hash_corto}}</span><br>
+                    <small class="cg-muted">{{ip_firma}}</small>
+                  </td>
+                  <td class="th-center">
+                    <span class="cg-badge {{#if es_firmado}}badge-firmado{{else}}badge-historico{{/if}}">
+                      {{#if es_firmado}}FIRMADO{{else}}NO FIRMADO{{/if}}
+                    </span><br>
+                    <small class="cg-muted">{{firmado_fmt}}</small>
+                  </td>
+                  <td class="th-center">
+                    <div class="cg-row-actions">
+                      <button type="button" class="cg-action-btn" data-action="edit" data-id="{{firma_id}}">
+                        <i class="fa fa-pencil-square-o"></i><span>Editar</span>
+                      </button>
+                      <button type="button" class="cg-action-btn" data-action="{{#if es_firmado}}deactivate{{else}}activate{{/if}}" data-id="{{firma_id}}">
+                        <i class="fa {{#if es_firmado}}fa-times-circle-o{{else}}fa-check-circle-o{{/if}}"></i>
+                        <span>{{#if es_firmado}}Anular{{else}}Firmar{{/if}}</span>
+                      </button>
+                      <button type="button" class="cg-action-btn" data-action="delete" data-id="{{firma_id}}">
+                        <i class="fa fa-trash-o"></i><span>Eliminar</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              {{/each}}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="/js/cruds/auditoria.js"></script>

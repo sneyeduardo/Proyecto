@@ -1,0 +1,146 @@
+<link rel="stylesheet" href="/css/cruds.css">
+
+<main class="cg-crud-wrapper" data-modulo="roles">
+  <nav class="cg-crud-subnav">
+    {{#each navItems}}
+      <a href="{{href}}" class="cg-subnav-pill {{#if activo}}is-current{{/if}}">{{label}}</a>
+    {{/each}}
+  </nav>
+
+  <div class="cg-crud-container">
+    <div class="cg-crud-topbar">
+      <h1 class="cg-crud-topbar-title">Gestión de Roles y Perfiles • Control de Acceso</h1>
+      <div class="cg-crud-topbar-actions">
+        <button type="button" class="cg-top-btn cg-btn-green" id="btnCrudNew">Nuevo Registro</button>
+        <button type="button" class="cg-top-btn cg-btn-gray" id="btnCrudSave">Guardar Cambios</button>
+        <button type="button" class="cg-top-btn cg-btn-slate" id="btnCrudDelete" disabled>Eliminar</button>
+      </div>
+    </div>
+
+    <div id="crudFeedback" class="cg-crud-feedback" role="alert" hidden></div>
+
+    <div class="cg-crud-body-grid">
+      <section class="cg-crud-form-panel">
+        <h2 class="cg-panel-heading">Registro / Edición de Rol o Perfil</h2>
+
+        <form class="cg-crud-form" id="rolForm" novalidate>
+          <input type="hidden" id="rolIdHidden" value="">
+
+          <div class="cg-field-group">
+            <label for="rolIdDisplay">ID de Rol</label>
+            <input type="text" id="rolIdDisplay" class="cg-readonly-input" value="Automático" readonly>
+          </div>
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="rolCodigo">Código del Rol <span class="cg-req">*</span></label>
+              <input type="text" id="rolCodigo" class="cg-text-input" maxlength="50" placeholder="Ej. PERFIL_NAT_PRO" required>
+            </div>
+            <div class="cg-field-group">
+              <label for="rolNombre">Nombre del Rol <span class="cg-req">*</span></label>
+              <input type="text" id="rolNombre" class="cg-text-input" maxlength="100" required>
+            </div>
+          </div>
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="rolAmbito">Ámbito de Aplicación <span class="cg-req">*</span></label>
+              <select id="rolAmbito" class="cg-select">
+                <option value="NO_AUTENTICADO">NO_AUTENTICADO</option>
+                <option value="CLIENTE_NATURAL">CLIENTE_NATURAL</option>
+                <option value="CLIENTE_JURIDICO">CLIENTE_JURIDICO</option>
+                <option value="USUARIO_APP">USUARIO_APP</option>
+              </select>
+            </div>
+            <div class="cg-field-group">
+              <label>Rol Protegido del Sistema</label>
+              <label class="cg-switch-wrap" style="margin-top:6px;">
+                <input type="checkbox" id="rolSistema">
+                <span class="cg-switch-slider"></span>
+                <span class="cg-switch-text" id="rolSistemaText">No</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="rolDesc">Descripción</label>
+            <textarea id="rolDesc" class="cg-desc-textarea" rows="2" maxlength="255"></textarea>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="rolEstado">Estado <span class="cg-req">*</span></label>
+            <select id="rolEstado" class="cg-select">
+              <option value="ACTIVO">ACTIVO</option>
+              <option value="INACTIVO">INACTIVO</option>
+              <option value="EN REVISION">EN REVISION</option>
+              <option value="SUSPENDIDO">SUSPENDIDO</option>
+            </select>
+          </div>
+
+          <button type="submit" class="cg-btn-save">Guardar Rol</button>
+        </form>
+      </section>
+
+      <section class="cg-crud-list-panel">
+        <h2 class="cg-panel-heading">Listado de Roles y Perfiles</h2>
+
+        <div class="cg-filter-bar">
+          <div class="cg-filter-col cg-filter-search">
+            <input type="text" id="searchInput" class="cg-search-input" placeholder="Buscar rol por código, nombre o ámbito...">
+          </div>
+          <div class="cg-segmented-filter">
+            <button type="button" class="cg-seg-btn is-active" data-status-filter="ALL">Todos</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="ACTIVO">Activos</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="INACTIVO">Inactivos</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="EN REVISION">Revisión</button>
+          </div>
+        </div>
+
+        <div class="cg-table-wrap">
+          <table class="cg-crud-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Rol / Ámbito</th>
+                <th class="th-center">Estado</th>
+                <th class="th-center">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="seguridadTableBody">
+              {{#each roles}}
+                <tr data-status="{{activo}}">
+                  <td class="cg-col-id">#{{rol_id}}</td>
+                  <td>
+                    <strong>{{codigo_rol}}</strong> • {{nombre}}<br>
+                    <small class="cg-muted">{{ambito_aplicacion}}{{#if es_sistema_bool}} • Sistema{{/if}}</small>
+                  </td>
+                  <td class="th-center">
+                    <span class="cg-badge badge-{{estado_slug}}">{{activo}}</span>
+                  </td>
+                  <td class="th-center">
+                    <div class="cg-row-actions">
+                      <button type="button" class="cg-action-btn" data-action="edit" data-id="{{rol_id}}">
+                        <i class="fa fa-pencil-square-o"></i><span>Editar</span>
+                      </button>
+                      <button type="button" class="cg-action-btn" data-action="{{#if es_activo}}deactivate{{else}}activate{{/if}}" data-id="{{rol_id}}">
+                        <i class="fa {{#if es_activo}}fa-times-circle-o{{else}}fa-check-circle-o{{/if}}"></i>
+                        <span>{{#if es_activo}}Inactivar{{else}}Activar{{/if}}</span>
+                      </button>
+                      {{#unless es_sistema_bool}}
+                        <button type="button" class="cg-action-btn" data-action="delete" data-id="{{rol_id}}">
+                          <i class="fa fa-trash-o"></i><span>Eliminar</span>
+                        </button>
+                      {{/unless}}
+                    </div>
+                  </td>
+                </tr>
+              {{/each}}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="/js/cruds/seguridad.js"></script>

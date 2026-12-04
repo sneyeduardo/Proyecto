@@ -1,0 +1,164 @@
+<link rel="stylesheet" href="/css/cruds.css">
+
+<main class="cg-crud-wrapper" data-modulo="notif-panel">
+  <nav class="cg-crud-subnav">
+    {{#each navItems}}
+      <a href="{{href}}" class="cg-subnav-pill {{#if activo}}is-current{{/if}}">{{label}}</a>
+    {{/each}}
+  </nav>
+
+  <div class="cg-crud-container">
+    <div class="cg-crud-topbar">
+      <h1 class="cg-crud-topbar-title">Panel Vertical de Notificaciones • Vista Activa y Respuesta Rápida</h1>
+      <div class="cg-crud-topbar-actions">
+        <button type="button" class="cg-top-btn cg-btn-gray" id="btnRefreshPanel">Actualizar Vista</button>
+      </div>
+    </div>
+
+    <div id="crudFeedback" class="cg-crud-feedback" role="alert" hidden></div>
+
+    <div class="cg-crud-body-grid cg-grid-wide-form">
+      <section class="cg-crud-form-panel">
+        <h2 class="cg-panel-heading">Inspector de Notificación y Respuesta Directa</h2>
+
+        <form class="cg-crud-form" id="panelReplyForm" novalidate>
+          <input type="hidden" id="npNotifId" value="">
+          <input type="hidden" id="npReceptorId" value="">
+          <input type="hidden" id="npEmisorId" value="">
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="npIdCode">Notificación / Evento</label>
+              <input type="text" id="npIdCode" class="cg-readonly-input cg-mono" value="Selecciona una fila de la tabla" readonly>
+            </div>
+            <div class="cg-field-group">
+              <label for="npPrioIcono">Prioridad / Categoría</label>
+              <input type="text" id="npPrioIcono" class="cg-readonly-input" value="-" readonly>
+            </div>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="npTitulo">Título</label>
+            <input type="text" id="npTitulo" class="cg-readonly-input" value="-" readonly>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="npMensaje">Mensaje</label>
+            <textarea id="npMensaje" class="cg-desc-textarea" rows="2" readonly></textarea>
+          </div>
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="npEmisor">Emisor</label>
+              <input type="text" id="npEmisor" class="cg-readonly-input" value="-" readonly>
+            </div>
+            <div class="cg-field-group">
+              <label for="npOrigenUrl">Origen / Ruta</label>
+              <input type="text" id="npOrigenUrl" class="cg-readonly-input" value="-" readonly>
+            </div>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="npContacto">Canales de Contacto Directo</label>
+            <input type="text" id="npContacto" class="cg-readonly-input" value="-" readonly>
+          </div>
+
+          <hr style="border:0;border-top:1px solid #e2e8f0;margin:4px 0;">
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="npCanalReply">Canal de Respuesta</label>
+              <select id="npCanalReply" class="cg-select">
+                <option value="WHATSAPP">WHATSAPP</option>
+                <option value="MENSAJE_INTERNO_APP">MENSAJE_INTERNO_APP</option>
+                <option value="CORREO_ELECTRONICO">CORREO_ELECTRONICO</option>
+                <option value="LLAMADA_TELEFONICA">LLAMADA_TELEFONICA</option>
+                <option value="INSTAGRAM">INSTAGRAM</option>
+                <option value="LINKEDIN">LINKEDIN</option>
+              </select>
+            </div>
+            <div class="cg-field-group">
+              <label for="npDestinoReply">Contacto Destino</label>
+              <input type="text" id="npDestinoReply" class="cg-text-input" placeholder="Teléfono, correo o usuario">
+            </div>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="npMsgReply">Mensaje de Respuesta Directa</label>
+            <textarea id="npMsgReply" class="cg-desc-textarea" rows="2" placeholder="Escribe la respuesta a registrar en auditoría..."></textarea>
+          </div>
+
+          <button type="submit" id="btnEnviarRespuesta" class="cg-btn-save" disabled>Registrar Respuesta Directa</button>
+        </form>
+      </section>
+
+      <section class="cg-crud-list-panel">
+        <h2 class="cg-panel-heading">Notificaciones Vigentes en Panel</h2>
+
+        <div class="cg-filter-bar">
+          <div class="cg-filter-col cg-filter-search">
+            <input type="text" id="searchInput" class="cg-search-input" placeholder="Buscar por emisor, título, evento o ruta...">
+          </div>
+          <div class="cg-segmented-filter">
+            <button type="button" class="cg-seg-btn is-active" data-status-filter="ALL">Todas</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="NO_LEIDA">No Leídas</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="LEIDA">Leídas</button>
+          </div>
+        </div>
+
+        <div class="cg-table-wrap">
+          <table class="cg-crud-table">
+            <thead>
+              <tr>
+                <th>ID / Evento</th>
+                <th>Emisor</th>
+                <th>Título / Ruta</th>
+                <th class="th-center">Estado / Expira</th>
+                <th class="th-center">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="notifTableBody">
+              {{#each registros}}
+                <tr data-leida="{{#if leida_bool}}1{{else}}0{{/if}}">
+                  <td class="cg-col-id">
+                    #{{notificacion_id}}<br>
+                    <small class="cg-muted">{{codigo_evento}}</small>
+                  </td>
+                  <td>
+                    <strong>{{emisor_nombre_mostrar}}</strong><br>
+                    <small class="cg-muted">{{emisor_tipo_texto}}</small>
+                  </td>
+                  <td>
+                    <strong>{{titulo}}</strong><br>
+                    <small class="cg-muted">{{url_accion_interna}}</small>
+                  </td>
+                  <td class="th-center">
+                    <span class="cg-badge {{#if leida_bool}}badge-inactiva{{else}}badge-activa{{/if}}">
+                      {{#if leida_bool}}LEÍDA{{else}}NO LEÍDA{{/if}}
+                    </span><br>
+                    <small class="cg-muted">{{expira_fmt}}</small>
+                  </td>
+                  <td class="th-center">
+                    <div class="cg-row-actions">
+                      <button type="button" class="cg-action-btn" data-action="inspect" data-id="{{notificacion_id}}">
+                        <i class="fa fa-eye"></i><span>Ver</span>
+                      </button>
+                      <button type="button" class="cg-action-btn" data-action="{{#if leida_bool}}unread{{else}}read{{/if}}" data-id="{{notificacion_id}}">
+                        <i class="fa fa-check-circle-o"></i><span>{{#if leida_bool}}No leída{{else}}Leída{{/if}}</span>
+                      </button>
+                      <button type="button" class="cg-action-btn" data-action="archive" data-id="{{notificacion_id}}">
+                        <i class="fa fa-archive"></i><span>Archivar</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              {{/each}}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="/js/cruds/notificaciones.js"></script>

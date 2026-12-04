@@ -1,0 +1,193 @@
+<link rel="stylesheet" href="/css/cruds.css">
+
+<main class="cg-crud-wrapper" data-modulo="contacto-tickets">
+  <nav class="cg-crud-subnav">
+    {{#each navItems}}
+      <a href="{{href}}" class="cg-subnav-pill {{#if activo}}is-current{{/if}}">{{label}}</a>
+    {{/each}}
+  </nav>
+
+  <div class="cg-crud-container">
+    <div class="cg-crud-topbar">
+      <h1 class="cg-crud-topbar-title">Tickets de Contáctanos • Bandeja de Soporte y Seguimiento</h1>
+      <div class="cg-crud-topbar-actions">
+        <button type="button" class="cg-top-btn cg-btn-gray" id="btnRefreshTickets">Actualizar Bandeja</button>
+      </div>
+    </div>
+
+    <div id="crudFeedback" class="cg-crud-feedback" role="alert" hidden></div>
+
+    <div class="cg-crud-body-grid cg-grid-wide-form">
+      <section class="cg-crud-form-panel">
+        <h2 class="cg-panel-heading">Detalle del Ticket y Gestión</h2>
+
+        <form class="cg-crud-form" id="ticketUpdateForm" novalidate>
+          <input type="hidden" id="tkIdHidden" value="">
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="tkCodigo">Código de Ticket</label>
+              <input type="text" id="tkCodigo" class="cg-readonly-input cg-mono" value="Selecciona un ticket de la tabla" readonly>
+            </div>
+            <div class="cg-field-group">
+              <label for="tkArea">Tipo / Área Responsable</label>
+              <input type="text" id="tkArea" class="cg-readonly-input" value="-" readonly>
+            </div>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="tkRemitente">Remitente / Contacto</label>
+            <input type="text" id="tkRemitente" class="cg-readonly-input" value="-" readonly>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="tkAsunto">Asunto</label>
+            <input type="text" id="tkAsunto" class="cg-readonly-input" value="-" readonly>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="tkDetalle">Detalle de la Solicitud</label>
+            <textarea id="tkDetalle" class="cg-desc-textarea" rows="3" readonly></textarea>
+          </div>
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="tkEstado">Estado del Ticket</label>
+              <select id="tkEstado" class="cg-select">
+                <option value="ABIERTO">ABIERTO</option>
+                <option value="EN_REVISION_TECNICA">EN_REVISION_TECNICA</option>
+                <option value="EN_REVISION_ADMIN">EN_REVISION_ADMIN</option>
+                <option value="PENDIENTE_RESPUESTA_USUARIO">PENDIENTE_RESPUESTA_USUARIO</option>
+                <option value="RESUELTO">RESUELTO</option>
+                <option value="CERRADO">CERRADO</option>
+              </select>
+            </div>
+            <div class="cg-field-group">
+              <label for="tkPrioridad">Prioridad</label>
+              <select id="tkPrioridad" class="cg-select">
+                <option value="BAJA">BAJA</option>
+                <option value="MEDIA">MEDIA</option>
+                <option value="ALTA">ALTA</option>
+                <option value="URGENTE">URGENTE</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="tkAgente">Agente Asignado</label>
+              <select id="tkAgente" class="cg-select">
+                <option value="">Sin asignar</option>
+                {{#each agentes}}
+                  <option value="{{usuario_id}}">{{nombre_mostrar}} ({{tipo_usuario}})</option>
+                {{/each}}
+              </select>
+            </div>
+            <div class="cg-field-group">
+              <label for="tkEstatusReg">Estatus Registro</label>
+              <select id="tkEstatusReg" class="cg-select">
+                <option value="ACTIVO">ACTIVO</option>
+                <option value="ARCHIVADO">ARCHIVADO</option>
+                <option value="SPAM_BLOQUEADO">SPAM_BLOQUEADO</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" id="btnSaveTicket" class="cg-btn-save" disabled>Actualizar Ticket</button>
+        </form>
+
+        <hr style="border:0;border-top:1px solid #e2e8f0;margin:16px 0 12px;">
+
+        <h3 style="font-size:14px;font-weight:800;margin:0 0 8px;color:#152b54;">Hilo de Seguimiento</h3>
+        <div id="tkThreadBox" class="cg-thread-box">
+          <small class="cg-muted">Selecciona un ticket para ver su historial de respuestas.</small>
+        </div>
+
+        <form class="cg-crud-form" id="ticketReplyForm" style="margin-top:10px;" novalidate>
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="tkReplyOrigen">Origen</label>
+              <select id="tkReplyOrigen" class="cg-select">
+                <option value="AREA_ADMINISTRATIVA">AREA_ADMINISTRATIVA</option>
+                <option value="AREA_TECNICA">AREA_TECNICA</option>
+              </select>
+            </div>
+            <div class="cg-field-group">
+              <label for="tkReplyTipo">Tipo</label>
+              <select id="tkReplyTipo" class="cg-select">
+                <option value="RESPUESTA_PUBLICA">RESPUESTA_PUBLICA</option>
+                <option value="NOTA_INTERNA">NOTA_INTERNA</option>
+                <option value="ESCALAMIENTO">ESCALAMIENTO</option>
+              </select>
+            </div>
+          </div>
+          <div class="cg-field-group">
+            <label for="tkReplyMsg">Nuevo Mensaje / Nota</label>
+            <textarea id="tkReplyMsg" class="cg-desc-textarea" rows="2" placeholder="Escribe una respuesta o nota de seguimiento..."></textarea>
+          </div>
+          <button type="submit" id="btnSendReply" class="cg-top-btn cg-btn-blue" style="padding:9px 14px;" disabled>Registrar Seguimiento</button>
+        </form>
+      </section>
+
+      <section class="cg-crud-list-panel">
+        <h2 class="cg-panel-heading">Solicitudes Recibidas</h2>
+
+        <div class="cg-filter-bar">
+          <div class="cg-filter-col cg-filter-search">
+            <input type="text" id="searchInput" class="cg-search-input" placeholder="Buscar código, remitente, asunto o área...">
+          </div>
+          <div class="cg-segmented-filter">
+            <button type="button" class="cg-seg-btn is-active" data-status-filter="ALL">Todos</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="ABIERTO">Abiertos</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="REVISION">En Revisión</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="CERRADOS">Resueltos</button>
+          </div>
+        </div>
+
+        <div class="cg-table-wrap">
+          <table class="cg-crud-table">
+            <thead>
+              <tr>
+                <th>Ticket</th>
+                <th>Remitente / Asunto</th>
+                <th>Área / Prioridad</th>
+                <th class="th-center">Estado</th>
+                <th class="th-center">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="cierreTableBody">
+              {{#each tickets}}
+                <tr data-status="{{estado_ticket}}" data-cerrado="{{#if es_cerrado}}1{{else}}0{{/if}}">
+                  <td class="cg-col-id">
+                    <span class="cg-mono">{{codigo_ticket}}</span><br>
+                    <small class="cg-muted">{{creado_fmt}}</small>
+                  </td>
+                  <td>
+                    <strong>{{asunto}}</strong><br>
+                    <small class="cg-muted">{{remitente_nombre}} ({{remitente_correo}})</small>
+                  </td>
+                  <td>
+                    <strong>{{area_responsable}}</strong><br>
+                    <small class="cg-muted">Prioridad: {{prioridad}} • {{total_mensajes}} msg</small>
+                  </td>
+                  <td class="th-center">
+                    <span class="cg-badge badge-{{estado_slug}}">{{estado_ticket}}</span>
+                  </td>
+                  <td class="th-center">
+                    <div class="cg-row-actions">
+                      <button type="button" class="cg-action-btn" data-action="inspect" data-id="{{solicitud_id}}">
+                        <i class="fa fa-eye"></i><span>Atender</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              {{/each}}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="/js/cruds/cierre.js"></script>
