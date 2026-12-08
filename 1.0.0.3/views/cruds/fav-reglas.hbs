@@ -1,0 +1,150 @@
+<link rel="stylesheet" href="/css/cruds.css">
+
+<main class="cg-crud-wrapper" data-modulo="fav-reglas">
+  <nav class="cg-crud-subnav">
+    {{#each navItems}}
+      <a href="{{href}}" class="cg-subnav-pill {{#if activo}}is-current{{/if}}">{{label}}</a>
+    {{/each}}
+  </nav>
+
+  <div class="cg-crud-container">
+    <div class="cg-crud-topbar">
+      <h1 class="cg-crud-topbar-title">Reglas del Sistema de Favoritos • Parámetros Globales y Límites</h1>
+      <div class="cg-crud-topbar-actions">
+        <button type="button" class="cg-top-btn cg-btn-green" id="btnCrudNew">Nuevo Registro</button>
+        <button type="button" class="cg-top-btn cg-btn-gray" id="btnCrudSave">Guardar Cambios</button>
+        <button type="button" class="cg-top-btn cg-btn-slate" id="btnCrudDelete" disabled>Eliminar</button>
+      </div>
+    </div>
+
+    <div id="crudFeedback" class="cg-crud-feedback" role="alert" hidden></div>
+
+    <div class="cg-crud-body-grid">
+      <section class="cg-crud-form-panel">
+        <h2 class="cg-panel-heading">Registro / Edición de Regla</h2>
+
+        <form class="cg-crud-form" id="favReglaForm" novalidate>
+          <input type="hidden" id="frIdHidden" value="">
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="frIdDisplay">ID Regla</label>
+              <input type="text" id="frIdDisplay" class="cg-readonly-input" value="Automático" readonly>
+            </div>
+            <div class="cg-field-group">
+              <label for="frGratis">Máx. Listas Plan Gratis <span class="cg-req">*</span></label>
+              <input type="number" id="frGratis" class="cg-text-input" min="0" value="3" required>
+            </div>
+          </div>
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="frPago">Máx. Listas Plan Pago <span class="cg-req">*</span></label>
+              <input type="number" id="frPago" class="cg-text-input" min="0" value="50" required>
+            </div>
+            <div class="cg-field-group">
+              <label for="frMaxItems">Máx. Ítems por Lista <span class="cg-req">*</span></label>
+              <input type="number" id="frMaxItems" class="cg-text-input" min="1" value="200" required>
+            </div>
+          </div>
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="frPorcentaje">% Mín. Bajada de Precio <span class="cg-req">*</span></label>
+              <input type="number" step="0.01" min="0.01" max="99.99" id="frPorcentaje" class="cg-text-input" value="5.00" required>
+            </div>
+            <div class="cg-field-group">
+              <label for="frRetencion">Días Retención Inactivos <span class="cg-req">*</span></label>
+              <input type="number" id="frRetencion" class="cg-text-input" min="0" value="365" required>
+            </div>
+          </div>
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label>Listas Compartidas</label>
+              <label class="cg-switch-wrap" style="margin-top:6px;">
+                <input type="checkbox" id="frCompartidas" checked>
+                <span class="cg-switch-slider"></span>
+                <span class="cg-switch-text" id="frCompartidasText">Habilitadas</span>
+              </label>
+            </div>
+            <div class="cg-field-group">
+              <label for="frEstatus">Estatus <span class="cg-req">*</span></label>
+              <select id="frEstatus" class="cg-select">
+                <option value="ACTIVO">ACTIVO</option>
+                <option value="INACTIVO">INACTIVO</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="cg-btn-save">Guardar Regla</button>
+        </form>
+      </section>
+
+      <section class="cg-crud-list-panel">
+        <h2 class="cg-panel-heading">Listado de Reglas del Sistema</h2>
+
+        <div class="cg-filter-bar">
+          <div class="cg-filter-col cg-filter-search">
+            <input type="text" id="searchInput" class="cg-search-input" placeholder="Buscar por límites, porcentaje o estatus...">
+          </div>
+          <div class="cg-segmented-filter">
+            <button type="button" class="cg-seg-btn is-active" data-status-filter="ALL">Todas</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="ACTIVO">Activas</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="COMPARTIDAS">Compartidas</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="INACTIVO">Inactivas</button>
+          </div>
+        </div>
+
+        <div class="cg-table-wrap">
+          <table class="cg-crud-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Límites Listas / Ítems</th>
+                <th>% Bajada / Retención</th>
+                <th class="th-center">Compartir / Estatus</th>
+                <th class="th-center">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="favTableBody">
+              {{#each reglas}}
+                <tr data-status="{{estatus}}" data-compartidas="{{#if compartidas_bool}}1{{else}}0{{/if}}">
+                  <td class="cg-col-id">#{{regla_id}}</td>
+                  <td>
+                    <strong>Gratis: {{max_listas_plan_gratis}} • Pago: {{max_listas_plan_pago}}</strong><br>
+                    <small class="cg-muted">Máx. {{max_items_por_lista}} ítems por lista</small>
+                  </td>
+                  <td>
+                    <strong>Mín. {{porcentaje_fmt}}%</strong><br>
+                    <small class="cg-muted">Retención: {{dias_retencion_inactivos}} días</small>
+                  </td>
+                  <td class="th-center">
+                    <span class="cg-badge badge-{{estado_slug}}">{{estatus}}</span><br>
+                    <small class="cg-muted">{{#if compartidas_bool}}Compartir Sí{{else}}Compartir No{{/if}}</small>
+                  </td>
+                  <td class="th-center">
+                    <div class="cg-row-actions">
+                      <button type="button" class="cg-action-btn" data-action="edit" data-id="{{regla_id}}">
+                        <i class="fa fa-pencil-square-o"></i><span>Editar</span>
+                      </button>
+                      <button type="button" class="cg-action-btn" data-action="{{#if es_activo}}deactivate{{else}}activate{{/if}}" data-id="{{regla_id}}">
+                        <i class="fa {{#if es_activo}}fa-times-circle-o{{else}}fa-check-circle-o{{/if}}"></i>
+                        <span>{{#if es_activo}}Inactivar{{else}}Activar{{/if}}</span>
+                      </button>
+                      <button type="button" class="cg-action-btn" data-action="delete" data-id="{{regla_id}}">
+                        <i class="fa fa-trash-o"></i><span>Eliminar</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              {{/each}}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="/js/cruds/favoritos.js"></script>

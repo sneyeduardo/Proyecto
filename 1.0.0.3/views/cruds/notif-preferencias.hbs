@@ -1,0 +1,155 @@
+<link rel="stylesheet" href="/css/cruds.css">
+
+<main class="cg-crud-wrapper" data-modulo="notif-preferencias">
+  <nav class="cg-crud-subnav">
+    {{#each navItems}}
+      <a href="{{href}}" class="cg-subnav-pill {{#if activo}}is-current{{/if}}">{{label}}</a>
+    {{/each}}
+  </nav>
+
+  <div class="cg-crud-container">
+    <div class="cg-crud-topbar">
+      <h1 class="cg-crud-topbar-title">Preferencias de Notificación por Actor • Canales y Horario Silencioso</h1>
+      <div class="cg-crud-topbar-actions">
+        <button type="button" class="cg-top-btn cg-btn-green" id="btnCrudNew">Nuevo Registro</button>
+        <button type="button" class="cg-top-btn cg-btn-gray" id="btnCrudSave">Guardar Cambios</button>
+        <button type="button" class="cg-top-btn cg-btn-slate" id="btnCrudDelete" disabled>Eliminar</button>
+      </div>
+    </div>
+
+    <div id="crudFeedback" class="cg-crud-feedback" role="alert" hidden></div>
+
+    <div class="cg-crud-body-grid">
+      <section class="cg-crud-form-panel">
+        <h2 class="cg-panel-heading">Registro / Edición de Preferencia</h2>
+
+        <form class="cg-crud-form" id="prefForm" novalidate>
+          <input type="hidden" id="prefIdHidden" value="">
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="prefIdDisplay">ID Preferencia</label>
+              <input type="text" id="prefIdDisplay" class="cg-readonly-input" value="Automático" readonly>
+            </div>
+            <div class="cg-field-group">
+              <label for="prefActor">Usuario / Actor <span class="cg-req">*</span></label>
+              <select id="prefActor" class="cg-select" required>
+                <option value="">Selecciona actor...</option>
+                {{#each actores}}
+                  <option value="{{actor_id}}">#{{actor_id}} - {{nombre_actor}} ({{tipo_actor}})</option>
+                {{/each}}
+              </select>
+            </div>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="prefEvento">Tipo de Evento <span class="cg-req">*</span></label>
+            <select id="prefEvento" class="cg-select" required>
+              <option value="">Selecciona evento...</option>
+              {{#each eventos}}
+                <option value="{{tipo_evento_id}}">#{{tipo_evento_id}} - {{codigo_evento}} ({{categoria_evento}})</option>
+              {{/each}}
+            </select>
+          </div>
+
+          <div class="cg-field-group">
+            <label>Canales Habilitados</label>
+            <div class="cg-checks-grid">
+              <label><input type="checkbox" id="prefInApp" checked> In-App (Panel)</label>
+              <label><input type="checkbox" id="prefEmail" checked> Correo Electrónico</label>
+              <label><input type="checkbox" id="prefWhatsapp"> WhatsApp</label>
+            </div>
+          </div>
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="prefDesde">Silenciar Desde (Opcional)</label>
+              <input type="time" id="prefDesde" class="cg-text-input">
+            </div>
+            <div class="cg-field-group">
+              <label for="prefHasta">Silenciar Hasta (Opcional)</label>
+              <input type="time" id="prefHasta" class="cg-text-input">
+            </div>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="prefEstatus">Estatus <span class="cg-req">*</span></label>
+            <select id="prefEstatus" class="cg-select">
+              <option value="ACTIVO">ACTIVO</option>
+              <option value="INACTIVO">INACTIVO</option>
+            </select>
+          </div>
+
+          <button type="submit" class="cg-btn-save">Guardar Preferencia</button>
+        </form>
+      </section>
+
+      <section class="cg-crud-list-panel">
+        <h2 class="cg-panel-heading">Listado de Preferencias por Actor</h2>
+
+        <div class="cg-filter-bar">
+          <div class="cg-filter-col cg-filter-search">
+            <input type="text" id="searchInput" class="cg-search-input" placeholder="Buscar actor, evento o canal...">
+          </div>
+          <div class="cg-segmented-filter">
+            <button type="button" class="cg-seg-btn is-active" data-status-filter="ALL">Todas</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="ACTIVO">Activas</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="WHATSAPP">Con WhatsApp</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="INACTIVO">Inactivas</button>
+          </div>
+        </div>
+
+        <div class="cg-table-wrap">
+          <table class="cg-crud-table">
+            <thead>
+              <tr>
+                <th>ID / Actor</th>
+                <th>Tipo de Evento</th>
+                <th>Canales / Silencio</th>
+                <th class="th-center">Estatus</th>
+                <th class="th-center">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="notifTableBody">
+              {{#each preferencias}}
+                <tr data-status="{{estatus}}" data-wa="{{#if whatsapp_bool}}1{{else}}0{{/if}}">
+                  <td>
+                    <strong>#{{preferencia_id}} • {{actor_nombre}}</strong><br>
+                    <small class="cg-muted">{{tipo_actor}}</small>
+                  </td>
+                  <td>
+                    <strong>{{codigo_evento}}</strong><br>
+                    <small class="cg-muted">{{categoria_evento}}</small>
+                  </td>
+                  <td>
+                    <strong>{{canales_resumen}}</strong><br>
+                    <small class="cg-muted">{{silencio_resumen}}</small>
+                  </td>
+                  <td class="th-center">
+                    <span class="cg-badge badge-{{estado_slug}}">{{estatus}}</span>
+                  </td>
+                  <td class="th-center">
+                    <div class="cg-row-actions">
+                      <button type="button" class="cg-action-btn" data-action="edit" data-id="{{preferencia_id}}">
+                        <i class="fa fa-pencil-square-o"></i><span>Editar</span>
+                      </button>
+                      <button type="button" class="cg-action-btn" data-action="{{#if es_activo}}deactivate{{else}}activate{{/if}}" data-id="{{preferencia_id}}">
+                        <i class="fa {{#if es_activo}}fa-times-circle-o{{else}}fa-check-circle-o{{/if}}"></i>
+                        <span>{{#if es_activo}}Inactivar{{else}}Activar{{/if}}</span>
+                      </button>
+                      <button type="button" class="cg-action-btn" data-action="delete" data-id="{{preferencia_id}}">
+                        <i class="fa fa-trash-o"></i><span>Eliminar</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              {{/each}}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="/js/cruds/notificaciones.js"></script>

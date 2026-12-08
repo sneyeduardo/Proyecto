@@ -1,0 +1,232 @@
+<link rel="stylesheet" href="/css/cruds.css">
+
+<main class="cg-crud-wrapper" data-modulo="noticias-articulos">
+  <nav class="cg-crud-subnav">
+    {{#each navItems}}
+      <a href="{{href}}" class="cg-subnav-pill {{#if activo}}is-current{{/if}}">{{label}}</a>
+    {{/each}}
+  </nav>
+
+  <div class="cg-crud-container">
+    <div class="cg-crud-topbar">
+      <h1 class="cg-crud-topbar-title">Noticias, Reportajes y Blogs • Gestión de Artículos</h1>
+      <div class="cg-crud-topbar-actions">
+        <button type="button" class="cg-top-btn cg-btn-green" id="btnCrudNew">Nuevo Artículo</button>
+        <button type="button" class="cg-top-btn cg-btn-gray" id="btnCrudSave">Guardar Cambios</button>
+      </div>
+    </div>
+
+    <div id="crudFeedback" class="cg-crud-feedback" role="alert" hidden></div>
+
+    <div class="cg-crud-body-grid cg-grid-wide-form">
+      <section class="cg-crud-form-panel">
+        <h2 class="cg-panel-heading">Editor de Artículo / Guía Técnica</h2>
+
+        <form class="cg-crud-form" id="notArtForm" novalidate>
+          <input type="hidden" id="artIdHidden" value="">
+
+          <div class="cg-row-3">
+            <div class="cg-field-group">
+              <label for="artCodigoDisplay">Código</label>
+              <input type="text" id="artCodigoDisplay" class="cg-readonly-input cg-mono" value="Automático" readonly>
+            </div>
+            <div class="cg-field-group">
+              <label for="artTipo">Tipo Contenido <span class="cg-req">*</span></label>
+              <select id="artTipo" class="cg-select">
+                <option value="NOTICIA">NOTICIA</option>
+                <option value="REPORTAJE">REPORTAJE</option>
+                <option value="VIDEO_REPORTAJE">VIDEO_REPORTAJE</option>
+                <option value="ENTREVISTA">ENTREVISTA</option>
+                <option value="NOVEDAD_PORTAL">NOVEDAD_PORTAL</option>
+                <option value="GUIA_TECNICA">GUIA_TECNICA (Blog)</option>
+              </select>
+            </div>
+            <div class="cg-field-group">
+              <label for="artEstatus">Estatus <span class="cg-req">*</span></label>
+              <select id="artEstatus" class="cg-select">
+                <option value="BORRADOR">BORRADOR</option>
+                <option value="EN_REVISION">EN_REVISION</option>
+                <option value="PROGRAMADO">PROGRAMADO</option>
+                <option value="PUBLICADO">PUBLICADO</option>
+                <option value="ARCHIVADO">ARCHIVADO</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="artCategoria">Categoría <span class="cg-req">*</span></label>
+              <select id="artCategoria" class="cg-select" required>
+                <option value="">Selecciona...</option>
+                {{#each categorias}}
+                  <option value="{{categoria_noticia_id}}">{{nombre_categoria}}</option>
+                {{/each}}
+              </select>
+            </div>
+            <div class="cg-field-group">
+              <label for="artAutor">Autor / Editorial <span class="cg-req">*</span></label>
+              <select id="artAutor" class="cg-select" required>
+                <option value="">Selecciona...</option>
+                {{#each autores}}
+                  <option value="{{autor_editorial_id}}">{{nombre_completo}} ({{cargo_editorial}})</option>
+                {{/each}}
+              </select>
+            </div>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="artTitulo">Titular <span class="cg-req">*</span></label>
+            <input type="text" id="artTitulo" class="cg-text-input" maxlength="200" required>
+          </div>
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="artSubtitulo">Subtítulo / Bajada</label>
+              <input type="text" id="artSubtitulo" class="cg-text-input" maxlength="320">
+            </div>
+            <div class="cg-field-group">
+              <label for="artSlug">Slug URL (auto si se deja vacío)</label>
+              <input type="text" id="artSlug" class="cg-text-input cg-mono" maxlength="220">
+            </div>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="artResumen">Resumen / Extracto <span class="cg-req">*</span></label>
+            <textarea id="artResumen" class="cg-desc-textarea" rows="2" maxlength="500" required></textarea>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="artContenido">Contenido del Artículo (HTML o Texto) <span class="cg-req">*</span></label>
+            <textarea id="artContenido" class="cg-desc-textarea" rows="5" required></textarea>
+          </div>
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="artImagen">URL Imagen de Portada <span class="cg-req">*</span></label>
+              <input type="url" id="artImagen" class="cg-text-input" maxlength="500" placeholder="https://..." required>
+            </div>
+            <div class="cg-field-group">
+              <label for="artImagenAlt">Texto Alt / Pie de Foto</label>
+              <input type="text" id="artImagenAlt" class="cg-text-input" maxlength="160">
+            </div>
+          </div>
+
+          <div class="cg-row-3">
+            <div class="cg-field-group">
+              <label for="artVideoPlat">Plataforma Video</label>
+              <select id="artVideoPlat" class="cg-select">
+                <option value="NINGUNO">NINGUNO</option>
+                <option value="YOUTUBE">YOUTUBE</option>
+                <option value="VIMEO">VIMEO</option>
+                <option value="MP4_CDN">MP4_CDN</option>
+              </select>
+            </div>
+            <div class="cg-field-group">
+              <label for="artVideoUrl">URL Video</label>
+              <input type="url" id="artVideoUrl" class="cg-text-input" maxlength="500" placeholder="Solo si tiene video">
+            </div>
+            <div class="cg-field-group">
+              <label for="artVideoDur">Duración (seg)</label>
+              <input type="number" id="artVideoDur" class="cg-text-input" min="0" placeholder="Ej. 275">
+            </div>
+          </div>
+
+          <div class="cg-row-3">
+            <div class="cg-field-group">
+              <label for="artFechaPub">Fecha Publicación</label>
+              <input type="datetime-local" id="artFechaPub" class="cg-text-input">
+            </div>
+            <div class="cg-field-group">
+              <label for="artOrdenDest">Orden Portada</label>
+              <input type="number" id="artOrdenDest" class="cg-text-input" min="1" max="255" value="99">
+            </div>
+            <div class="cg-field-group">
+              <label>Curaduría</label>
+              <div style="display:flex;gap:12px;margin-top:8px;font-size:12px;font-weight:600;">
+                <label><input type="checkbox" id="artDestacado"> Destacado</label>
+                <label><input type="checkbox" id="artUltimaHora"> Última Hora</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="cg-field-group">
+            <label>Etiquetas Temáticas</label>
+            <div class="cg-tag-check-grid" id="artTagsWrap">
+              {{#each etiquetas}}
+                <label class="cg-tag-check-item">
+                  <input type="checkbox" name="art_etiquetas" value="{{etiqueta_id}}">
+                  <span>#{{nombre_etiqueta}}</span>
+                </label>
+              {{/each}}
+            </div>
+          </div>
+
+          <button type="submit" class="cg-btn-save">Guardar Artículo</button>
+        </form>
+      </section>
+
+      <section class="cg-crud-list-panel">
+        <h2 class="cg-panel-heading">Artículos y Reportajes</h2>
+
+        <div class="cg-filter-bar">
+          <div class="cg-filter-col cg-filter-search">
+            <input type="text" id="searchInput" class="cg-search-input" placeholder="Buscar titular, código, categoría o autor...">
+          </div>
+          <div class="cg-segmented-filter">
+            <button type="button" class="cg-seg-btn is-active" data-status-filter="ALL">Todos</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="PUBLICADO">Publicados</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="BORRADOR">Borradores</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="PROGRAMADO">Programados</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="ARCHIVADO">Archivados</button>
+          </div>
+        </div>
+
+        <div class="cg-table-wrap">
+          <table class="cg-crud-table">
+            <thead>
+              <tr>
+                <th>Código / Tipo</th>
+                <th>Titular / Categoría</th>
+                <th>Publicación / Vistas</th>
+                <th class="th-center">Estatus</th>
+                <th class="th-center">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="noticiasTableBody">
+              {{#each articulos}}
+                <tr data-status="{{estatus}}">
+                  <td class="cg-col-id">
+                    <span class="cg-mono">{{codigo_articulo}}</span><br>
+                    <small class="cg-muted">{{tipo_contenido}}</small>
+                  </td>
+                  <td>
+                    <strong>{{titulo}}</strong><br>
+                    <small class="cg-muted">{{nombre_categoria}} • {{autor_nombre}}{{#if es_destacado_bool}} • ★ Destacado{{/if}}</small>
+                  </td>
+                  <td>
+                    <small>{{fecha_pub_fmt}}</small><br>
+                    <small class="cg-muted">{{total_vistas}} vistas • {{tiempo_lectura_min}} min</small>
+                  </td>
+                  <td class="th-center"><span class="cg-badge badge-{{estado_slug}}">{{estatus}}</span></td>
+                  <td class="th-center">
+                    <div class="cg-row-actions">
+                      <button type="button" class="cg-action-btn" data-action="edit" data-id="{{articulo_id}}"><i class="fa fa-pencil-square-o"></i><span>Editar</span></button>
+                      {{#if es_publicado}}
+                        <a href="/noticias/{{slug_url}}" target="_blank" class="cg-action-btn"><i class="fa fa-external-link"></i><span>Ver</span></a>
+                        <button type="button" class="cg-action-btn" data-action="archive" data-id="{{articulo_id}}"><i class="fa fa-archive"></i><span>Archivar</span></button>
+                      {{else}}
+                        <button type="button" class="cg-action-btn" data-action="publish" data-id="{{articulo_id}}"><i class="fa fa-check-circle-o"></i><span>Publicar</span></button>
+                      {{/if}}
+                    </div>
+                  </td>
+                </tr>
+              {{/each}}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="/js/cruds/noticias.js"></script>

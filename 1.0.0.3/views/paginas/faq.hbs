@@ -1,0 +1,44 @@
+<link rel="stylesheet" href="/css/paginas-publicas.css">
+
+<main class="cg-pub-wrapper" data-pagina="faq">
+  <div class="cg-pub-container">
+    <section class="faq-hero">
+      <h1>{{hero.titulo}}</h1>
+      <p>{{hero.subtitulo}}</p>
+
+      <div class="faq-search-box">
+        <input type="text" id="faqSearchInput" class="faq-search-input" placeholder="{{hero.placeholderBuscador}}">
+        <span class="faq-search-icon" aria-hidden="true"><i class="fa fa-search"></i></span>
+      </div>
+
+      <nav class="faq-cats" aria-label="Categorías de preguntas frecuentes">
+        {{#each categorias}}
+          <button type="button" class="faq-cat-pill {{#if activa}}is-active{{/if}}" data-category="{{clave}}">{{etiqueta}}</button>
+        {{/each}}
+      </nav>
+    </section>
+
+    <section class="faq-body">
+      <div id="faqEmptyState" class="cg-pub-empty" hidden>
+        <i class="fa fa-question-circle"></i>
+        <p>No encontramos preguntas que coincidan con tu búsqueda.</p>
+      </div>
+
+      <div class="faq-list" id="faqList">
+        {{#each preguntas}}
+          <article class="faq-item {{#if abierta}}is-open{{/if}}" data-category="{{categoria}}">
+            <button type="button" class="faq-trigger" aria-expanded="{{#if abierta}}true{{else}}false{{/if}}">
+              <span>{{pregunta}}</span>
+              <i class="fa {{#if abierta}}fa-minus{{else}}fa-plus{{/if}}"></i>
+            </button>
+            <div class="faq-answer" {{#unless abierta}}hidden{{/unless}}>
+              <p>{{respuesta}}</p>
+            </div>
+          </article>
+        {{/each}}
+      </div>
+    </section>
+  </div>
+</main>
+
+<script src="/js/paginas-publicas.js"></script>

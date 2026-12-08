@@ -1,0 +1,172 @@
+<link rel="stylesheet" href="/css/cruds.css">
+
+<main class="cg-crud-wrapper" data-modulo="fav-items">
+  <nav class="cg-crud-subnav">
+    {{#each navItems}}
+      <a href="{{href}}" class="cg-subnav-pill {{#if activo}}is-current{{/if}}">{{label}}</a>
+    {{/each}}
+  </nav>
+
+  <div class="cg-crud-container">
+    <div class="cg-crud-topbar">
+      <h1 class="cg-crud-topbar-title">Ítems de Favoritos • Precio Guardado, Prioridad y Seguimiento</h1>
+      <div class="cg-crud-topbar-actions">
+        <button type="button" class="cg-top-btn cg-btn-green" id="btnCrudNew">Nuevo Registro</button>
+        <button type="button" class="cg-top-btn cg-btn-gray" id="btnCrudSave">Guardar Cambios</button>
+        <button type="button" class="cg-top-btn cg-btn-slate" id="btnCrudDelete" disabled>Eliminar</button>
+      </div>
+    </div>
+
+    <div id="crudFeedback" class="cg-crud-feedback" role="alert" hidden></div>
+
+    <div class="cg-crud-body-grid">
+      <section class="cg-crud-form-panel">
+        <h2 class="cg-panel-heading">Registro / Edición de Ítem Favorito</h2>
+
+        <form class="cg-crud-form" id="favItemForm" novalidate>
+          <input type="hidden" id="fiIdHidden" value="">
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="fiIdDisplay">ID Favorito</label>
+              <input type="text" id="fiIdDisplay" class="cg-readonly-input" value="Automático" readonly>
+            </div>
+            <div class="cg-field-group">
+              <label for="fiActor">Usuario / Actor <span class="cg-req">*</span></label>
+              <select id="fiActor" class="cg-select" required>
+                <option value="">Selecciona usuario...</option>
+                {{#each actores}}
+                  <option value="{{actor_id}}">#{{actor_id}} - {{nombre_actor}} ({{tipo_actor}})</option>
+                {{/each}}
+              </select>
+            </div>
+          </div>
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="fiLista">Lista de Favoritos <span class="cg-req">*</span></label>
+              <select id="fiLista" class="cg-select" required>
+                <option value="">Selecciona primero un usuario...</option>
+                {{#each listas}}
+                  <option value="{{lista_id}}" data-actor="{{actor_id}}">#{{lista_id}} - {{nombre_lista}}</option>
+                {{/each}}
+              </select>
+            </div>
+            <div class="cg-field-group">
+              <label for="fiProducto">Producto / Servicio <span class="cg-req">*</span></label>
+              <select id="fiProducto" class="cg-select" required>
+                <option value="">Selecciona producto...</option>
+                {{#each productos}}
+                  <option value="{{producto_id}}" data-precio="{{precio_vigente_fmt}}">#{{producto_id}} - {{nombre_producto}} ({{sku_interno}})</option>
+                {{/each}}
+              </select>
+            </div>
+          </div>
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="fiPrecio">Precio Guardado USD <span class="cg-req">*</span></label>
+              <input type="number" step="0.0001" min="0" id="fiPrecio" class="cg-text-input" placeholder="Se autocompleta al elegir producto" required>
+            </div>
+            <div class="cg-field-group">
+              <label for="fiCantidad">Cantidad Deseada <span class="cg-req">*</span></label>
+              <input type="number" min="1" id="fiCantidad" class="cg-text-input" value="1" required>
+            </div>
+          </div>
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="fiPrioridad">Prioridad <span class="cg-req">*</span></label>
+              <select id="fiPrioridad" class="cg-select">
+                <option value="ALTA">ALTA</option>
+                <option value="MEDIA" selected>MEDIA</option>
+                <option value="BAJA">BAJA</option>
+              </select>
+            </div>
+            <div class="cg-field-group">
+              <label for="fiEstatus">Estatus <span class="cg-req">*</span></label>
+              <select id="fiEstatus" class="cg-select">
+                <option value="ACTIVO">ACTIVO</option>
+                <option value="REMOVIDO">REMOVIDO</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="fiNota">Nota Personal</label>
+            <input type="text" id="fiNota" class="cg-text-input" maxlength="250" placeholder="Ej. Cotizar para etapa de plomería piso 2">
+          </div>
+
+          <button type="submit" class="cg-btn-save">Guardar Ítem Favorito</button>
+        </form>
+      </section>
+
+      <section class="cg-crud-list-panel">
+        <h2 class="cg-panel-heading">Listado de Ítems Favoritos</h2>
+
+        <div class="cg-filter-bar">
+          <div class="cg-filter-col cg-filter-search">
+            <input type="text" id="searchInput" class="cg-search-input" placeholder="Buscar producto, lista, usuario o nota...">
+          </div>
+          <div class="cg-segmented-filter">
+            <button type="button" class="cg-seg-btn is-active" data-status-filter="ALL">Todos</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="ACTIVO">Activos</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="ALTA">Prioridad Alta</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="REMOVIDO">Removidos</button>
+          </div>
+        </div>
+
+        <div class="cg-table-wrap">
+          <table class="cg-crud-table">
+            <thead>
+              <tr>
+                <th>ID / Producto</th>
+                <th>Lista / Usuario</th>
+                <th>USD / Cant. / Prioridad</th>
+                <th class="th-center">Estatus</th>
+                <th class="th-center">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="favTableBody">
+              {{#each items}}
+                <tr data-status="{{estatus}}" data-alta="{{#if es_alta}}1{{else}}0{{/if}}">
+                  <td>
+                    <strong>#{{favorito_id}} • {{nombre_producto}}</strong><br>
+                    <small class="cg-muted">SKU: {{sku_interno}}</small>
+                  </td>
+                  <td>
+                    <strong>{{nombre_lista}}</strong><br>
+                    <small class="cg-muted">{{actor_nombre}}</small>
+                  </td>
+                  <td>
+                    <strong>${{precio_fmt}} • Cant: {{cantidad_deseada}}</strong><br>
+                    <small class="cg-muted">Prioridad: {{prioridad}} • {{veces_guardado}}x</small>
+                  </td>
+                  <td class="th-center">
+                    <span class="cg-badge badge-{{estado_slug}}">{{estatus}}</span>
+                  </td>
+                  <td class="th-center">
+                    <div class="cg-row-actions">
+                      <button type="button" class="cg-action-btn" data-action="edit" data-id="{{favorito_id}}">
+                        <i class="fa fa-pencil-square-o"></i><span>Editar</span>
+                      </button>
+                      <button type="button" class="cg-action-btn" data-action="{{#if es_activo}}remove{{else}}activate{{/if}}" data-id="{{favorito_id}}">
+                        <i class="fa {{#if es_activo}}fa-minus-circle{{else}}fa-plus-circle{{/if}}"></i>
+                        <span>{{#if es_activo}}Remover{{else}}Activar{{/if}}</span>
+                      </button>
+                      <button type="button" class="cg-action-btn" data-action="delete" data-id="{{favorito_id}}">
+                        <i class="fa fa-trash-o"></i><span>Eliminar</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              {{/each}}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="/js/cruds/favoritos.js"></script>

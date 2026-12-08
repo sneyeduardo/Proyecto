@@ -1,0 +1,148 @@
+<link rel="stylesheet" href="/css/cruds.css">
+
+<main class="cg-crud-wrapper" data-modulo="fav-config-actor">
+  <nav class="cg-crud-subnav">
+    {{#each navItems}}
+      <a href="{{href}}" class="cg-subnav-pill {{#if activo}}is-current{{/if}}">{{label}}</a>
+    {{/each}}
+  </nav>
+
+  <div class="cg-crud-container">
+    <div class="cg-crud-topbar">
+      <h1 class="cg-crud-topbar-title">Configuración de Favoritos por Actor • Alertas de Precio, Stock y Privacidad</h1>
+      <div class="cg-crud-topbar-actions">
+        <button type="button" class="cg-top-btn cg-btn-green" id="btnCrudNew">Nuevo Registro</button>
+        <button type="button" class="cg-top-btn cg-btn-gray" id="btnCrudSave">Guardar Cambios</button>
+      </div>
+    </div>
+
+    <div id="crudFeedback" class="cg-crud-feedback" role="alert" hidden></div>
+
+    <div class="cg-crud-body-grid">
+      <section class="cg-crud-form-panel">
+        <h2 class="cg-panel-heading">Preferencias de Alertas por Actor</h2>
+
+        <form class="cg-crud-form" id="favConfigForm" novalidate>
+          <div class="cg-field-group">
+            <label for="fcActor">Usuario / Actor Comercial <span class="cg-req">*</span></label>
+            <select id="fcActor" class="cg-select" required>
+              <option value="">Selecciona actor...</option>
+              {{#each actores}}
+                <option value="{{actor_id}}">#{{actor_id}} - {{nombre_actor}} ({{tipo_actor}})</option>
+              {{/each}}
+            </select>
+          </div>
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label>Alertar Bajada de Precio</label>
+              <label class="cg-switch-wrap" style="margin-top:6px;">
+                <input type="checkbox" id="fcBajada" checked>
+                <span class="cg-switch-slider"></span>
+                <span class="cg-switch-text" id="fcBajadaText">Activado</span>
+              </label>
+            </div>
+            <div class="cg-field-group">
+              <label for="fcPorcentaje">% Descuento Alerta (1–90%) <span class="cg-req">*</span></label>
+              <input type="number" step="0.01" min="1" max="90" id="fcPorcentaje" class="cg-text-input" value="5.00" required>
+            </div>
+          </div>
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label>Alertar Reposición Stock</label>
+              <label class="cg-switch-wrap" style="margin-top:6px;">
+                <input type="checkbox" id="fcReposicion" checked>
+                <span class="cg-switch-slider"></span>
+                <span class="cg-switch-text" id="fcReposicionText">Activado</span>
+              </label>
+            </div>
+            <div class="cg-field-group">
+              <label>Alertar Pocas Unidades</label>
+              <label class="cg-switch-wrap" style="margin-top:6px;">
+                <input type="checkbox" id="fcPocas" checked>
+                <span class="cg-switch-slider"></span>
+                <span class="cg-switch-text" id="fcPocasText">Activado</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="cg-field-group">
+            <label>Lista por Defecto Privada</label>
+            <label class="cg-switch-wrap" style="margin-top:4px;">
+              <input type="checkbox" id="fcPrivada" checked>
+              <span class="cg-switch-slider"></span>
+              <span class="cg-switch-text" id="fcPrivadaText">Privada</span>
+            </label>
+          </div>
+
+          <button type="submit" class="cg-btn-save">Guardar Configuración</button>
+        </form>
+      </section>
+
+      <section class="cg-crud-list-panel">
+        <h2 class="cg-panel-heading">Listado de Configuraciones por Actor</h2>
+
+        <div class="cg-filter-bar">
+          <div class="cg-filter-col cg-filter-search">
+            <input type="text" id="searchInput" class="cg-search-input" placeholder="Buscar actor o porcentaje de alerta...">
+          </div>
+          <div class="cg-segmented-filter">
+            <button type="button" class="cg-seg-btn is-active" data-status-filter="ALL">Todos</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="PRECIO">Alerta Precio</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="STOCK">Stock</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="PRIVADA">Privadas</button>
+          </div>
+        </div>
+
+        <div class="cg-table-wrap">
+          <table class="cg-crud-table">
+            <thead>
+              <tr>
+                <th>Actor</th>
+                <th>Alerta Precio / Umbral</th>
+                <th>Stock / Privacidad</th>
+                <th>Actualizado</th>
+                <th class="th-center">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="favTableBody">
+              {{#each configuraciones}}
+                <tr data-precio="{{#if alerta_precio_bool}}1{{else}}0{{/if}}" data-stock="{{#if reposicion_bool}}1{{else}}0{{/if}}" data-privada="{{#if privada_bool}}1{{else}}0{{/if}}">
+                  <td>
+                    <strong>#{{actor_id}} • {{actor_nombre}}</strong><br>
+                    <small class="cg-muted">{{tipo_actor}}</small>
+                  </td>
+                  <td>
+                    <strong>{{#if alerta_precio_bool}}Precio ✓{{else}}Precio ✕{{/if}}</strong><br>
+                    <small class="cg-muted">Umbral: {{porcentaje_fmt}}%</small>
+                  </td>
+                  <td>
+                    <small>Reposición: {{#if reposicion_bool}}Sí{{else}}No{{/if}} • Pocas: {{#if pocas_bool}}Sí{{else}}No{{/if}}</small><br>
+                    <small class="cg-muted">Lista default: {{#if privada_bool}}Privada{{else}}Pública{{/if}}</small>
+                  </td>
+                  <td><small class="cg-muted">{{actualizado_fmt}}</small></td>
+                  <td class="th-center">
+                    <div class="cg-row-actions">
+                      <button type="button" class="cg-action-btn" data-action="edit" data-id="{{actor_id}}">
+                        <i class="fa fa-pencil-square-o"></i><span>Editar</span>
+                      </button>
+                      <button type="button" class="cg-action-btn" data-action="reset" data-id="{{actor_id}}">
+                        <i class="fa fa-refresh"></i><span>Reset</span>
+                      </button>
+                      <button type="button" class="cg-action-btn" data-action="delete" data-id="{{actor_id}}">
+                        <i class="fa fa-trash-o"></i><span>Eliminar</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              {{/each}}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="/js/cruds/favoritos.js"></script>

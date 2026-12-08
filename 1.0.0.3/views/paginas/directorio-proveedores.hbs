@@ -1,0 +1,156 @@
+<link rel="stylesheet" href="/css/paginas-publicas.css">
+
+<main class="cg-pub-wrapper" data-pagina="directorio-proveedores">
+  <div class="cg-pub-container">
+    <div class="cg-pub-banner">
+      <h1 class="cg-pub-banner-title">{{tituloDirectorio}}</h1>
+    </div>
+
+    <section class="cg-dir-filters" aria-label="Filtros del directorio de proveedores e industrias">
+      <form method="GET" action="/directorio/proveedores" id="dirFilterForm" class="cg-dir-filters-form">
+        <input type="hidden" name="letra" id="dirLetraInput" value="{{filtros.letraActiva}}">
+        <input type="hidden" name="limit" id="dirLimitInput" value="">
+        <input type="hidden" name="page" id="dirPageInput" value="1">
+
+        <div class="cg-dir-grid-4">
+          <div class="cg-pub-field">
+            <label for="dirSearchInput">Razón Social, RIF o #Tag</label>
+            <input type="text" id="dirSearchInput" name="q" class="cg-pub-input" value="{{filtros.q}}" placeholder="Ej. Aceros, J-304958123...">
+          </div>
+
+          <div class="cg-pub-field">
+            <label for="dirSectorSelect">Sector / Categoría</label>
+            <select id="dirSectorSelect" name="categoria_id" class="cg-pub-select">
+              <option value="">Todos los sectores</option>
+              {{#each opcionesSector}}
+                <option value="{{valor}}" {{#if seleccionada}}selected{{/if}}>{{etiqueta}}</option>
+              {{/each}}
+            </select>
+          </div>
+
+          <div class="cg-pub-field">
+            <label for="dirTipoEmpSelect">Tipo de Empresa</label>
+            <select id="dirTipoEmpSelect" name="tipo_comercio_id" class="cg-pub-select">
+              <option value="">Todos los tipos</option>
+              {{#each opcionesTipoEmpresa}}
+                <option value="{{valor}}" {{#if seleccionada}}selected{{/if}}>{{etiqueta}}</option>
+              {{/each}}
+            </select>
+          </div>
+
+          <div class="cg-pub-field">
+            <label for="dirEstadoSelect">Ubicación (Estado)</label>
+            <select id="dirEstadoSelect" name="estado_id" class="cg-pub-select">
+              <option value="">Todo el país</option>
+              {{#each opcionesUbicacion}}
+                <option value="{{valor}}" {{#if seleccionada}}selected{{/if}}>{{etiqueta}}</option>
+              {{/each}}
+            </select>
+          </div>
+        </div>
+
+        <div class="cg-dir-bottom-row">
+          <div class="cg-pub-field cg-dir-disp-col">
+            <label for="dirVerifSelect">Verificación</label>
+            <select id="dirVerifSelect" name="verificacion" class="cg-pub-select">
+              <option value="">Todas las empresas</option>
+              {{#each opcionesVerificacion}}
+                <option value="{{valor}}" {{#if seleccionada}}selected{{/if}}>{{etiqueta}}</option>
+              {{/each}}
+            </select>
+          </div>
+
+          <div class="cg-dir-actions">
+            <button type="submit" class="cg-pub-btn cg-pub-btn-primary">Aplicar Filtros</button>
+            <a href="/directorio/proveedores" class="cg-pub-btn cg-pub-btn-light">Limpiar</a>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <nav class="cg-alpha-bar" aria-label="Índice alfabético A-Z">
+      {{#each letrasAlfabeto}}
+        <button type="button" class="cg-alpha-btn {{#if activa}}is-active{{/if}}" data-letter="{{letra}}">{{letra}}</button>
+      {{/each}}
+    </nav>
+
+    {{#if hayResultados}}
+      <section class="cg-dir-groups" aria-label="Listado de proveedores e industrias">
+        {{#each gruposAlfabeticos}}
+          <div class="cg-dir-group">
+            <div class="cg-dir-group-head">
+              <span class="cg-dir-letter">{{letra}}</span>
+              <div class="cg-dir-tags">
+                {{#each tags}}
+                  <span class="cg-dir-tag-chip">{{this}}</span>
+                {{/each}}
+              </div>
+            </div>
+
+            <div class="cg-dir-cards">
+              {{#each proveedores}}
+                <article class="cg-dir-card">
+                  <div class="cg-dir-logo">
+                    {{#if logoUrl}}
+                      <img src="{{logoUrl}}" alt="{{razonSocial}}">
+                    {{else}}
+                      <div class="cg-dir-logo-fallback">
+                        <strong>{{sigla}}</strong>
+                        <span>{{subtextoLogo}}</span>
+                      </div>
+                    {{/if}}
+                  </div>
+
+                  <div class="cg-dir-info">
+                    <div class="cg-dir-name-row">
+                      <h2 class="cg-dir-name">{{razonSocial}}</h2>
+                      <span class="cg-dir-pill">{{tagPrincipal}}</span>
+                      {{#if verificado}}
+                        <span class="cg-dir-avail is-ok"><i class="fa fa-check-circle"></i> Verificado</span>
+                      {{/if}}
+                    </div>
+                    <div class="cg-dir-meta"><i class="fa fa-map-marker"></i> {{direccion}}</div>
+                    <div class="cg-dir-meta"><i class="fa fa-phone"></i> {{telefono}}</div>
+                  </div>
+
+                  <div class="cg-dir-social">
+                    {{#each redes}}
+                      <a href="{{url}}" target="_blank" rel="noopener" class="cg-social-btn" title="{{etiqueta}}" aria-label="{{etiqueta}}">
+                        <i class="{{iconoClass}}"></i>
+                      </a>
+                    {{/each}}
+                  </div>
+                </article>
+              {{/each}}
+            </div>
+          </div>
+        {{/each}}
+      </section>
+    {{else}}
+      <div class="cg-pub-empty">
+        <i class="fa fa-building-o"></i>
+        <p>No encontramos proveedores o industrias con los filtros aplicados.</p>
+      </div>
+    {{/if}}
+
+    <footer class="cg-dir-pagination">
+      <div class="cg-page-size">
+        <span>Mostrar:</span>
+        <select id="dirPageSizeSelect" class="cg-pub-select cg-select-xs">
+          {{#each tamanosPagina}}
+            <option value="{{valor}}" {{#if seleccionada}}selected{{/if}}>{{etiqueta}}</option>
+          {{/each}}
+        </select>
+      </div>
+
+      <div class="cg-page-summary">{{resumenPaginacion}}</div>
+
+      <div class="cg-page-btns">
+        <button type="button" class="cg-page-btn" data-go-page="{{prevPage}}" {{#unless hasPrev}}disabled{{/unless}}>« Previa</button>
+        <button type="button" class="cg-page-btn" data-go-page="{{nextPage}}" {{#unless hasNext}}disabled{{/unless}}>Próxima »</button>
+      </div>
+    </footer>
+  </div>
+</main>
+
+<script src="/js/paginas-publicas.js"></script>

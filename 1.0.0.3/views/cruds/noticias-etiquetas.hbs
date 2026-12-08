@@ -1,0 +1,106 @@
+<link rel="stylesheet" href="/css/cruds.css">
+
+<main class="cg-crud-wrapper" data-modulo="noticias-etiquetas">
+  <nav class="cg-crud-subnav">
+    {{#each navItems}}
+      <a href="{{href}}" class="cg-subnav-pill {{#if activo}}is-current{{/if}}">{{label}}</a>
+    {{/each}}
+  </nav>
+
+  <div class="cg-crud-container">
+    <div class="cg-crud-topbar">
+      <h1 class="cg-crud-topbar-title">Noticias y Blogs • Etiquetas Temáticas (Tags)</h1>
+      <div class="cg-crud-topbar-actions">
+        <button type="button" class="cg-top-btn cg-btn-green" id="btnCrudNew">Nueva Etiqueta</button>
+        <button type="button" class="cg-top-btn cg-btn-gray" id="btnCrudSave">Guardar Cambios</button>
+        <button type="button" class="cg-top-btn cg-btn-slate" id="btnCrudDelete" disabled>Eliminar</button>
+      </div>
+    </div>
+
+    <div id="crudFeedback" class="cg-crud-feedback" role="alert" hidden></div>
+
+    <div class="cg-crud-body-grid">
+      <section class="cg-crud-form-panel">
+        <h2 class="cg-panel-heading">Registro / Edición de Etiqueta</h2>
+
+        <form class="cg-crud-form" id="notTagForm" novalidate>
+          <input type="hidden" id="ntIdHidden" value="">
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="ntIdDisplay">ID</label>
+              <input type="text" id="ntIdDisplay" class="cg-readonly-input" value="Automático" readonly>
+            </div>
+            <div class="cg-field-group">
+              <label for="ntEstatus">Estatus</label>
+              <select id="ntEstatus" class="cg-select">
+                <option value="ACTIVO">ACTIVO</option>
+                <option value="INACTIVO">INACTIVO</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="ntNombre">Nombre Etiqueta <span class="cg-req">*</span></label>
+            <input type="text" id="ntNombre" class="cg-text-input" maxlength="60" placeholder="Ej. Cemento Verde" required>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="ntSlug">Slug (auto si se deja vacío)</label>
+            <input type="text" id="ntSlug" class="cg-text-input cg-mono" maxlength="80" placeholder="cemento-verde">
+          </div>
+
+          <button type="submit" class="cg-btn-save">Guardar Etiqueta</button>
+        </form>
+      </section>
+
+      <section class="cg-crud-list-panel">
+        <h2 class="cg-panel-heading">Listado de Etiquetas</h2>
+
+        <div class="cg-filter-bar">
+          <div class="cg-filter-col cg-filter-search">
+            <input type="text" id="searchInput" class="cg-search-input" placeholder="Buscar etiqueta o slug...">
+          </div>
+          <div class="cg-segmented-filter">
+            <button type="button" class="cg-seg-btn is-active" data-status-filter="ALL">Todas</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="ACTIVO">Activas</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="INACTIVO">Inactivas</button>
+          </div>
+        </div>
+
+        <div class="cg-table-wrap">
+          <table class="cg-crud-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Etiqueta / Slug</th>
+                <th class="th-center">Usos</th>
+                <th class="th-center">Estatus</th>
+                <th class="th-center">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="noticiasTableBody">
+              {{#each etiquetas}}
+                <tr data-status="{{estatus}}">
+                  <td class="cg-col-id">#{{etiqueta_id}}</td>
+                  <td><strong>#{{nombre_etiqueta}}</strong><br><small class="cg-muted cg-mono">{{slug_etiqueta}}</small></td>
+                  <td class="th-center"><strong>{{total_usos}}</strong></td>
+                  <td class="th-center"><span class="cg-badge badge-{{estado_slug}}">{{estatus}}</span></td>
+                  <td class="th-center">
+                    <div class="cg-row-actions">
+                      <button type="button" class="cg-action-btn" data-action="edit" data-id="{{etiqueta_id}}"><i class="fa fa-pencil-square-o"></i><span>Editar</span></button>
+                      <button type="button" class="cg-action-btn" data-action="{{#if es_activo}}deactivate{{else}}activate{{/if}}" data-id="{{etiqueta_id}}"><i class="fa {{#if es_activo}}fa-times-circle-o{{else}}fa-check-circle-o{{/if}}"></i><span>{{#if es_activo}}Inactivar{{else}}Activar{{/if}}</span></button>
+                      <button type="button" class="cg-action-btn" data-action="delete" data-id="{{etiqueta_id}}"><i class="fa fa-trash-o"></i><span>Eliminar</span></button>
+                    </div>
+                  </td>
+                </tr>
+              {{/each}}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="/js/cruds/noticias.js"></script>

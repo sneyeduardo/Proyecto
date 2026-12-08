@@ -1,0 +1,143 @@
+<link rel="stylesheet" href="/css/cruds.css">
+
+<main class="cg-crud-wrapper" data-modulo="actores">
+  <nav class="cg-crud-subnav">
+    {{#each navItems}}
+      <a href="{{href}}" class="cg-subnav-pill {{#if activo}}is-current{{/if}}">{{label}}</a>
+    {{/each}}
+  </nav>
+
+  <div class="cg-crud-container">
+    <div class="cg-crud-topbar">
+      <h1 class="cg-crud-topbar-title">Gestión de Actores Comerciales • Supertipo del Portal</h1>
+      <div class="cg-crud-topbar-actions">
+        <button type="button" class="cg-top-btn cg-btn-green" id="btnCrudNew">Nuevo Registro</button>
+        <button type="button" class="cg-top-btn cg-btn-gray" id="btnCrudSave">Guardar Cambios</button>
+        <button type="button" class="cg-top-btn cg-btn-slate" id="btnCrudDelete" disabled>Eliminar</button>
+      </div>
+    </div>
+
+    <div id="crudFeedback" class="cg-crud-feedback" role="alert" hidden></div>
+
+    <div class="cg-crud-body-grid">
+      <section class="cg-crud-form-panel">
+        <h2 class="cg-panel-heading">Registro / Edición de Actor Comercial</h2>
+
+        <form class="cg-crud-form" id="actorForm" novalidate>
+          <input type="hidden" id="actorIdHidden" value="">
+
+          <div class="cg-field-group">
+            <label for="actorIdDisplay">ID del Actor (actor_id)</label>
+            <input type="text" id="actorIdDisplay" class="cg-readonly-input" value="Nuevo (Automático)" readonly>
+          </div>
+
+          <div class="cg-field-group">
+            <label>Tipo de Actor <span class="cg-req">*</span></label>
+            <input type="hidden" id="actorTipoInput" value="NATURAL">
+            <div class="cg-segmented-3" id="actorTipoGroup">
+              <button type="button" class="cg-seg3-btn is-selected" data-val="NATURAL">NATURAL</button>
+              <button type="button" class="cg-seg3-btn" data-val="JURIDICO">JURIDICO</button>
+              <button type="button" class="cg-seg3-btn" data-val="USUARIO_APP">USUARIO_APP</button>
+            </div>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="actorUuidInput">Código Público (UUID v4) <span class="cg-req">*</span></label>
+            <div class="cg-uuid-row">
+              <input type="text" id="actorUuidInput" class="cg-text-input cg-mono" maxlength="36" placeholder="Se genera automáticamente si lo dejas vacío">
+              <button type="button" class="cg-icon-btn" id="btnGenUuid" title="Generar UUID"><i class="fa fa-refresh"></i></button>
+              <button type="button" class="cg-icon-btn" id="btnCopyUuid" title="Copiar UUID"><i class="fa fa-files-o"></i></button>
+            </div>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="actorEstadoSelect">Estado Comercial <span class="cg-req">*</span></label>
+            <select id="actorEstadoSelect" class="cg-select">
+              <option value="ACTIVO">ACTIVO</option>
+              <option value="EN_VERIFICACION" selected>EN_VERIFICACION</option>
+              <option value="SUSPENDIDO">SUSPENDIDO</option>
+              <option value="INACTIVO">INACTIVO</option>
+            </select>
+          </div>
+
+          <div class="cg-timestamps" id="actorTimestamps" hidden>
+            <p><strong>Creado en:</strong> <span id="actorCreated">-</span></p>
+            <p><strong>Actualizado en:</strong> <span id="actorUpdated">-</span></p>
+          </div>
+
+          <button type="submit" class="cg-btn-save">Guardar Actor Comercial</button>
+        </form>
+      </section>
+
+      <section class="cg-crud-list-panel">
+        <h2 class="cg-panel-heading">Listado de Actores Comerciales</h2>
+
+        <div class="cg-filter-bar">
+          <div class="cg-filter-col cg-filter-search">
+            <input type="text" id="searchInput" class="cg-search-input" placeholder="Buscar por ID o UUID...">
+          </div>
+          <select id="filterTipoActor" class="cg-filter-select">
+            <option value="">Todos los tipos</option>
+            <option value="NATURAL">NATURAL</option>
+            <option value="JURIDICO">JURIDICO</option>
+            <option value="USUARIO_APP">USUARIO_APP</option>
+          </select>
+          <select id="filterEstadoActor" class="cg-filter-select">
+            <option value="">Todos los estados</option>
+            <option value="ACTIVO">ACTIVO</option>
+            <option value="EN_VERIFICACION">EN_VERIFICACION</option>
+            <option value="SUSPENDIDO">SUSPENDIDO</option>
+            <option value="INACTIVO">INACTIVO</option>
+          </select>
+        </div>
+
+        <div class="cg-table-wrap">
+          <table class="cg-crud-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Tipo de Actor</th>
+                <th>Código Público (UUID)</th>
+                <th class="th-center">Estado</th>
+                <th>Creación</th>
+                <th class="th-center">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="negocioTableBody">
+              {{#each actores}}
+                <tr
+                  data-id="{{actor_id}}"
+                  data-tipo="{{tipo_actor}}"
+                  data-uuid="{{codigo_publico}}"
+                  data-estado="{{estado_comercial}}"
+                  data-creado="{{creado_fmt}}"
+                  data-actualizado="{{actualizado_fmt}}"
+                >
+                  <td class="cg-col-id">#{{actor_id}}</td>
+                  <td class="cg-col-fk">{{tipo_actor}}</td>
+                  <td class="cg-mono" title="{{codigo_publico}}">{{uuid_corto}}</td>
+                  <td class="th-center">
+                    <span class="cg-badge badge-{{estado_slug}}">{{estado_comercial}}</span>
+                  </td>
+                  <td>{{creado_fmt}}</td>
+                  <td class="th-center">
+                    <div class="cg-row-actions">
+                      <button type="button" class="cg-action-btn" data-action="edit" data-id="{{actor_id}}">
+                        <i class="fa fa-pencil-square-o"></i><span>Editar</span>
+                      </button>
+                      <button type="button" class="cg-action-btn" data-action="delete" data-id="{{actor_id}}">
+                        <i class="fa fa-trash-o"></i><span>Eliminar</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              {{/each}}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="/js/cruds/negocio.js"></script>

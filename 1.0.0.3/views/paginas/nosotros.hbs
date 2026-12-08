@@ -1,0 +1,38 @@
+<link rel="stylesheet" href="/css/paginas-publicas.css">
+
+<main class="cg-pub-wrapper" data-pagina="nosotros">
+  <div class="cg-pub-container">
+    <section class="ap-hero" aria-label="Encabezado institucional Nosotros">
+      <div class="ap-hero-overlay">
+        <h1 class="ap-hero-title">{{hero.titulo}}</h1>
+        <p class="ap-hero-subtitle">{{hero.subtitulo}}</p>
+      </div>
+    </section>
+
+    <section class="ap-statement">
+      <p>{{declaracionNacional}}</p>
+    </section>
+
+    <section class="ap-pillars-grid" aria-label="Pilares institucionales">
+      {{#each pilares}}
+        <article class="ap-pillar-card {{claseTema}}">
+          <div class="ap-pillar-head">
+            <h2>{{titulo}}</h2>
+            <span class="ap-pillar-icon" aria-hidden="true"><i class="{{iconoClass}}"></i></span>
+          </div>
+          <p>{{descripcion}}</p>
+        </article>
+      {{/each}}
+    </section>
+
+    <section class="ap-metrics-grid" aria-label="Indicadores de cobertura">
+      {{#each metricas}}
+        <article class="ap-metric-card">
+          <span class="ap-metric-kicker">{{marcaSuperior}}</span>
+          <strong class="ap-metric-value">{{valorPrincipal}}</strong>
+          <span class="ap-metric-label">{{etiqueta}}</span>
+        </article>
+      {{/each}}
+    </section>
+  </div>
+</main>

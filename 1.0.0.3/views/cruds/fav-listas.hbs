@@ -1,0 +1,167 @@
+<link rel="stylesheet" href="/css/cruds.css">
+
+<main class="cg-crud-wrapper" data-modulo="fav-listas">
+  <nav class="cg-crud-subnav">
+    {{#each navItems}}
+      <a href="{{href}}" class="cg-subnav-pill {{#if activo}}is-current{{/if}}">{{label}}</a>
+    {{/each}}
+  </nav>
+
+  <div class="cg-crud-container">
+    <div class="cg-crud-topbar">
+      <h1 class="cg-crud-topbar-title">Listas de Favoritos • Carpetas por Proyecto de Construcción</h1>
+      <div class="cg-crud-topbar-actions">
+        <button type="button" class="cg-top-btn cg-btn-green" id="btnCrudNew">Nuevo Registro</button>
+        <button type="button" class="cg-top-btn cg-btn-gray" id="btnCrudSave">Guardar Cambios</button>
+        <button type="button" class="cg-top-btn cg-btn-slate" id="btnCrudDelete" disabled>Eliminar</button>
+      </div>
+    </div>
+
+    <div id="crudFeedback" class="cg-crud-feedback" role="alert" hidden></div>
+
+    <div class="cg-crud-body-grid">
+      <section class="cg-crud-form-panel">
+        <h2 class="cg-panel-heading">Registro / Edición de Lista</h2>
+
+        <form class="cg-crud-form" id="favListaForm" novalidate>
+          <input type="hidden" id="flIdHidden" value="">
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="flIdDisplay">ID Lista</label>
+              <input type="text" id="flIdDisplay" class="cg-readonly-input" value="Automático" readonly>
+            </div>
+            <div class="cg-field-group">
+              <label for="flActor">Propietario <span class="cg-req">*</span></label>
+              <select id="flActor" class="cg-select" required>
+                <option value="">Selecciona usuario...</option>
+                {{#each actores}}
+                  <option value="{{actor_id}}">#{{actor_id}} - {{nombre_actor}} ({{tipo_actor}})</option>
+                {{/each}}
+              </select>
+            </div>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="flNombre">Nombre de la Lista <span class="cg-req">*</span></label>
+            <input type="text" id="flNombre" class="cg-text-input" maxlength="100" placeholder="Ej. Obra Residencial Los Palos Grandes" required>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="flDesc">Descripción</label>
+            <textarea id="flDesc" class="cg-desc-textarea" rows="2" maxlength="255" placeholder="Materiales y suministros para esta obra..."></textarea>
+          </div>
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label>Lista por Defecto</label>
+              <label class="cg-switch-wrap" style="margin-top:6px;">
+                <input type="checkbox" id="flDefault">
+                <span class="cg-switch-slider"></span>
+                <span class="cg-switch-text" id="flDefaultText">Secundaria</span>
+              </label>
+            </div>
+            <div class="cg-field-group">
+              <label for="flVisibilidad">Visibilidad <span class="cg-req">*</span></label>
+              <select id="flVisibilidad" class="cg-select">
+                <option value="PRIVADA">PRIVADA</option>
+                <option value="COMPARTIDA_ENLACE">COMPARTIDA_ENLACE</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="flCodigo">Código para Compartir (se genera automático si es compartida)</label>
+            <div style="display:flex;gap:6px;width:100%;">
+              <input type="text" id="flCodigo" class="cg-readonly-input cg-mono" placeholder="Solo disponible para listas compartidas" readonly>
+              <button type="button" id="btnCopyShareCode" class="cg-top-btn cg-btn-gray" style="white-space:nowrap;" disabled>Copiar</button>
+            </div>
+          </div>
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="flTotalItems">Ítems Activos</label>
+              <input type="text" id="flTotalItems" class="cg-readonly-input" value="0" readonly>
+            </div>
+            <div class="cg-field-group">
+              <label for="flEstatus">Estatus <span class="cg-req">*</span></label>
+              <select id="flEstatus" class="cg-select">
+                <option value="ACTIVO">ACTIVO</option>
+                <option value="ARCHIVADO">ARCHIVADO</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="cg-btn-save">Guardar Lista</button>
+        </form>
+      </section>
+
+      <section class="cg-crud-list-panel">
+        <h2 class="cg-panel-heading">Listado de Listas de Favoritos</h2>
+
+        <div class="cg-filter-bar">
+          <div class="cg-filter-col cg-filter-search">
+            <input type="text" id="searchInput" class="cg-search-input" placeholder="Buscar lista, propietario o código...">
+          </div>
+          <div class="cg-segmented-filter">
+            <button type="button" class="cg-seg-btn is-active" data-status-filter="ALL">Todas</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="ACTIVO">Activas</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="COMPARTIDA">Compartidas</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="ARCHIVADO">Archivadas</button>
+          </div>
+        </div>
+
+        <div class="cg-table-wrap">
+          <table class="cg-crud-table">
+            <thead>
+              <tr>
+                <th>ID / Nombre</th>
+                <th>Propietario</th>
+                <th>Visibilidad / Ítems</th>
+                <th class="th-center">Estatus</th>
+                <th class="th-center">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="favTableBody">
+              {{#each listas}}
+                <tr data-status="{{estatus}}" data-compartida="{{#if es_compartida}}1{{else}}0{{/if}}">
+                  <td>
+                    <strong>#{{lista_id}} • {{nombre_lista}}</strong><br>
+                    <small class="cg-muted">{{#if default_bool}}★ Lista principal{{else}}Carpeta de proyecto{{/if}}</small>
+                  </td>
+                  <td>
+                    <strong>{{propietario_nombre}}</strong><br>
+                    <small class="cg-muted">{{tipo_actor}}</small>
+                  </td>
+                  <td>
+                    <strong>{{visibilidad}}</strong><br>
+                    <small class="cg-muted">{{total_items_activos}} ítems activos</small>
+                  </td>
+                  <td class="th-center">
+                    <span class="cg-badge badge-{{estado_slug}}">{{estatus}}</span>
+                  </td>
+                  <td class="th-center">
+                    <div class="cg-row-actions">
+                      <button type="button" class="cg-action-btn" data-action="edit" data-id="{{lista_id}}">
+                        <i class="fa fa-pencil-square-o"></i><span>Editar</span>
+                      </button>
+                      <button type="button" class="cg-action-btn" data-action="{{#if es_activo}}archive{{else}}restore{{/if}}" data-id="{{lista_id}}">
+                        <i class="fa {{#if es_activo}}fa-archive{{else}}fa-check-circle-o{{/if}}"></i>
+                        <span>{{#if es_activo}}Archivar{{else}}Activar{{/if}}</span>
+                      </button>
+                      <button type="button" class="cg-action-btn" data-action="delete" data-id="{{lista_id}}">
+                        <i class="fa fa-trash-o"></i><span>Eliminar</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              {{/each}}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="/js/cruds/favoritos.js"></script>

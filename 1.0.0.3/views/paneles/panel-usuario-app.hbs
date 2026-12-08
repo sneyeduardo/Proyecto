@@ -1,0 +1,94 @@
+<link rel="stylesheet" href="/css/paneles-perfil.css">
+
+<main class="cg-panel-wrapper">
+  <div class="cg-panel-container">
+
+    <header class="cg-panel-header">
+      <div class="cg-panel-identity">
+        <div class="cg-panel-circle-brand" title="{{referencia.nombreCorto}}">
+          <i class="fa fa-building-o"></i>
+          <span>{{referencia.nombreCorto}}</span>
+        </div>
+
+        <div class="cg-panel-avatar">
+          {{#if usuario.avatarUrl}}
+            <img src="{{usuario.avatarUrl}}" alt="{{usuario.nombre}}">
+          {{else}}
+            <span>{{usuario.iniciales}}</span>
+          {{/if}}
+        </div>
+
+        <div class="cg-panel-title-meta">
+          {{#if mostrarVolver}}
+            <a href="{{urlVolver}}" class="cg-panel-back-btn">
+              <i class="fa fa-arrow-left"></i>
+              <span>{{textoVolver}}</span>
+            </a>
+          {{/if}}
+
+          <h1 class="cg-panel-main-title">{{tituloPanel}}</h1>
+          <p class="cg-panel-subtitle">
+            {{#if mostrarRolEnSubtitulo}}
+              Usuario conectado: <strong>{{usuario.rolNombre}}</strong> •
+            {{/if}}
+            {{avisoValidacion}}
+          </p>
+        </div>
+      </div>
+
+      {{#if estadoMaestros.visible}}
+        <div class="cg-panel-status-pill {{#unless estadoMaestros.actualizados}}is-warning{{/unless}}">
+          <i class="fa {{#if estadoMaestros.actualizados}}fa-check-circle{{else}}fa-exclamation-triangle{{/if}}"></i>
+          <span>{{estadoMaestros.texto}}</span>
+        </div>
+      {{/if}}
+    </header>
+
+    <section class="cg-panel-modules-grid {{gridClass}}" aria-label="{{tituloPanel}}">
+      {{#each modulos}}
+        <article class="cg-panel-card {{#if ../cardInlineHeader}}is-inline{{/if}}" style="--panel-accent: {{colorAcento}};">
+          <div class="cg-panel-card-top">
+            {{#if ../cardInlineHeader}}
+              <div class="cg-panel-card-head-inline">
+                <i class="{{icono}}" style="color: {{colorIcono}};"></i>
+                <h2 class="cg-panel-card-title">{{titulo}}</h2>
+              </div>
+            {{else}}
+              <div class="cg-panel-card-icon" style="color: {{colorIcono}};">
+                <i class="{{icono}}"></i>
+              </div>
+            {{/if}}
+
+            <a href="{{urlPrincipal}}" class="cg-panel-card-chevron" aria-label="Abrir {{titulo}}">
+              <i class="fa fa-chevron-right"></i>
+            </a>
+          </div>
+
+          {{#unless ../cardInlineHeader}}
+            <h2 class="cg-panel-card-title">{{titulo}}</h2>
+          {{/unless}}
+
+          <p class="cg-panel-card-desc">{{descripcion}}</p>
+
+          <div class="cg-panel-card-footer">
+            {{#each enlacesInferiores}}
+              <a href="{{url}}" class="cg-panel-footer-link" style="color: {{colorTexto}};">{{etiqueta}}</a>
+              {{#unless @last}}<span class="cg-panel-footer-sep">•</span>{{/unless}}
+            {{/each}}
+            <span class="cg-panel-footer-arrow" style="color: {{colorFlecha}};">→</span>
+          </div>
+        </article>
+      {{/each}}
+    </section>
+
+    <div class="cg-panel-floating-bar">
+      {{#each accesosFlotantes}}
+        <a href="{{url}}" class="cg-panel-floating-btn" data-action="{{clave}}">
+          <i class="{{icono}}"></i>
+          <span>{{etiqueta}}</span>
+        </a>
+      {{/each}}
+    </div>
+
+  </div>
+</main>

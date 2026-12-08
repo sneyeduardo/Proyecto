@@ -1,0 +1,281 @@
+<link rel="stylesheet" href="/css/cruds.css">
+
+<main class="cg-crud-wrapper" data-modulo="pizarra-solicitudes">
+  <nav class="cg-crud-subnav">
+    {{#each navItems}}
+      <a href="{{href}}" class="cg-subnav-pill {{#if activo}}is-current{{/if}}">{{label}}</a>
+    {{/each}}
+  </nav>
+
+  <div class="cg-crud-container">
+    <div class="cg-crud-topbar">
+      <h1 class="cg-crud-topbar-title">Pizarra Interactiva de Solicitudes • Stickers, Matching y Cotizaciones</h1>
+      <div class="cg-crud-topbar-actions">
+        <button type="button" class="cg-top-btn cg-btn-green" id="btnCrudNew">Nuevo Sticker</button>
+        <button type="button" class="cg-top-btn cg-btn-gray" id="btnCrudSave">Guardar Cambios</button>
+      </div>
+    </div>
+
+    <div id="crudFeedback" class="cg-crud-feedback" role="alert" hidden></div>
+
+    <div class="cg-crud-body-grid cg-grid-wide-form">
+      <section class="cg-crud-form-panel">
+        <h2 class="cg-panel-heading">Registro / Edición de Sticker</h2>
+
+        <form class="cg-crud-form" id="pizarraForm" novalidate>
+          <input type="hidden" id="pzIdHidden" value="">
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="pzCodigoDisplay">Código Sticker</label>
+              <input type="text" id="pzCodigoDisplay" class="cg-readonly-input cg-mono" value="Automático (nace CREADA)" readonly>
+            </div>
+            <div class="cg-field-group">
+              <label for="pzSolicitante">Solicitante <span class="cg-req">*</span></label>
+              <select id="pzSolicitante" class="cg-select" required>
+                <option value="">Selecciona actor activo...</option>
+                {{#each actores}}
+                  <option value="{{actor_id}}">#{{actor_id}} - {{nombre_actor}} ({{tipo_actor}})</option>
+                {{/each}}
+              </select>
+            </div>
+          </div>
+
+          <div class="cg-row-3">
+            <div class="cg-field-group">
+              <label for="pzTipoReq">Tipo <span class="cg-req">*</span></label>
+              <select id="pzTipoReq" class="cg-select">
+                <option value="PRODUCTO">PRODUCTO</option>
+                <option value="SERVICIO">SERVICIO</option>
+              </select>
+            </div>
+            <div class="cg-field-group">
+              <label for="pzCategoria">Categoría <span class="cg-req">*</span></label>
+              <select id="pzCategoria" class="cg-select" required>
+                <option value="">Selecciona...</option>
+                {{#each categorias}}
+                  <option value="{{categoria_id}}">{{descripcion}}</option>
+                {{/each}}
+              </select>
+            </div>
+            <div class="cg-field-group">
+              <label for="pzSubesp">Subespecialidad <span class="cg-req">*</span></label>
+              <select id="pzSubesp" class="cg-select" required>
+                <option value="">Selecciona...</option>
+                {{#each subespecialidades}}
+                  <option value="{{subespecialidad_id}}" data-cat="{{categoria_id}}">{{descripcion}}</option>
+                {{/each}}
+              </select>
+            </div>
+          </div>
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="pzProducto">Producto de Catálogo (Opcional)</label>
+              <select id="pzProducto" class="cg-select">
+                <option value="">Ninguno / Solicitud libre</option>
+                {{#each productos}}
+                  <option value="{{producto_id}}">#{{producto_id}} - {{nombre_producto}} ({{sku_interno}})</option>
+                {{/each}}
+              </select>
+            </div>
+            <div class="cg-field-group">
+              <label for="pzColor">Color del Sticker</label>
+              <select id="pzColor" class="cg-select">
+                <option value="#FFF59D">Amarillo Clásico (#FFF59D)</option>
+                <option value="#BFDBFE">Azul Obra (#BFDBFE)</option>
+                <option value="#BBF7D0">Verde Suministro (#BBF7D0)</option>
+                <option value="#FED7AA">Naranja Urgente (#FED7AA)</option>
+                <option value="#FECACA">Rojo Prioritario (#FECACA)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="pzTitulo">Título del Sticker <span class="cg-req">*</span></label>
+            <input type="text" id="pzTitulo" class="cg-text-input" maxlength="140" placeholder="Ej. Suministro urgente de cabillas 1/2 en Caracas" required>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="pzCondiciones">Cantidad y Condiciones <span class="cg-req">*</span></label>
+            <input type="text" id="pzCondiciones" class="cg-text-input" maxlength="500" placeholder="Ej. 180 qq • Entrega en obra • Pago transferencia" required>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="pzDesc">Descripción Detallada <span class="cg-req">*</span></label>
+            <textarea id="pzDesc" class="cg-desc-textarea" rows="3" required></textarea>
+          </div>
+
+          <div class="cg-row-3">
+            <div class="cg-field-group">
+              <label for="pzPais">País <span class="cg-req">*</span></label>
+              <select id="pzPais" class="cg-select" required>
+                <option value="">Selecciona...</option>
+                {{#each paises}}
+                  <option value="{{pais_id}}">{{nombre_pais}}</option>
+                {{/each}}
+              </select>
+            </div>
+            <div class="cg-field-group">
+              <label for="pzEstado">Estado <span class="cg-req">*</span></label>
+              <select id="pzEstado" class="cg-select" required>
+                <option value="">Selecciona...</option>
+                {{#each estados}}
+                  <option value="{{estado_id}}" data-pais="{{pais_id}}">{{descripcion}}</option>
+                {{/each}}
+              </select>
+            </div>
+            <div class="cg-field-group">
+              <label for="pzMunicipio">Municipio <span class="cg-req">*</span></label>
+              <select id="pzMunicipio" class="cg-select" required>
+                <option value="">Selecciona...</option>
+                {{#each municipios}}
+                  <option value="{{municipio_id}}" data-estado="{{estado_id}}">{{descripcion}}</option>
+                {{/each}}
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" id="btnSaveSticker" class="cg-btn-save">Guardar Sticker</button>
+        </form>
+
+        <!-- PANEL DE CICLO DE VIDA, MATCHING Y RESPUESTAS (AL SELECCIONAR STICKER) -->
+        <div id="pzLifecycleBox" class="cg-anu-box" style="margin-top:14px;" hidden>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong style="font-size:13px;color:#152b54;">Ciclo de Vida y Matching</strong>
+            <span id="pzCurrentStatusBadge" class="cg-badge badge-creada">CREADA</span>
+          </div>
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="pzMotivoCierre">Motivo (solo al Cerrar)</label>
+              <select id="pzMotivoCierre" class="cg-select">
+                <option value="ATENDIDA_PROVEEDOR">ATENDIDA_PROVEEDOR</option>
+                <option value="CANCELADA_SOLICITANTE">CANCELADA_SOLICITANTE</option>
+                <option value="EXPIRADA_VIGENCIA">EXPIRADA_VIGENCIA</option>
+                <option value="MODERACION">MODERACION</option>
+              </select>
+            </div>
+            <div class="cg-field-group">
+              <label>Cambiar Estatus</label>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:2px;">
+                <button type="button" class="cg-top-btn cg-btn-green" data-state-change="ACTIVA">Activar</button>
+                <button type="button" class="cg-top-btn cg-btn-slate" data-state-change="INACTIVA">Inactivar</button>
+                <button type="button" class="cg-top-btn cg-btn-gray" data-state-change="CERRADA">Cerrar</button>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <strong style="font-size:12px;color:#152b54;">Proveedores Coincidentes (Matching)</strong>
+            <div id="pzMatchesList" class="cg-thread-box" style="margin-top:6px;">
+              <small class="cg-muted">Activa el sticker para ejecutar el emparejamiento automático.</small>
+            </div>
+          </div>
+
+          <div>
+            <strong style="font-size:12px;color:#152b54;">Respuestas / Cotizaciones Recibidas</strong>
+            <div id="pzRespuestasList" class="cg-thread-box" style="margin-top:6px;">
+              <small class="cg-muted">Sin respuestas registradas todavía.</small>
+            </div>
+
+            <form id="pzRespuestaForm" class="cg-crud-form" style="margin-top:8px;" novalidate>
+              <div class="cg-row-3">
+                <div class="cg-field-group">
+                  <label for="pzRespProv">Proveedor</label>
+                  <select id="pzRespProv" class="cg-select">
+                    <option value="">Selecciona...</option>
+                    {{#each actores}}
+                      <option value="{{actor_id}}">#{{actor_id}} - {{nombre_actor}}</option>
+                    {{/each}}
+                  </select>
+                </div>
+                <div class="cg-field-group">
+                  <label for="pzRespPrecio">Precio USD</label>
+                  <input type="number" step="0.01" min="0" id="pzRespPrecio" class="cg-text-input" placeholder="Opcional">
+                </div>
+                <div class="cg-field-group">
+                  <label for="pzRespTiempo">Entrega</label>
+                  <input type="text" id="pzRespTiempo" class="cg-text-input" maxlength="80" placeholder="Ej. 24 horas">
+                </div>
+              </div>
+              <div class="cg-field-group">
+                <textarea id="pzRespMsg" class="cg-desc-textarea" rows="2" placeholder="Escribe propuesta de disponibilidad, precio o condiciones..."></textarea>
+              </div>
+              <button type="submit" id="btnSendPzReply" class="cg-top-btn cg-btn-blue" style="padding:8px 14px;">Registrar Cotización</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="cg-crud-list-panel">
+        <h2 class="cg-panel-heading">Stickers en Pizarra Interactiva</h2>
+
+        <div class="cg-filter-bar">
+          <div class="cg-filter-col cg-filter-search">
+            <input type="text" id="searchInput" class="cg-search-input" placeholder="Buscar código, título, categoría, ubicación o solicitante...">
+          </div>
+          <div class="cg-segmented-filter">
+            <button type="button" class="cg-seg-btn is-active" data-status-filter="ALL">Todos</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="CREADA">Creados</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="ACTIVA">Activos</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="INACTIVA">Inactivos</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="CERRADA">Cerrados</button>
+          </div>
+        </div>
+
+        <div class="cg-table-wrap">
+          <table class="cg-crud-table">
+            <thead>
+              <tr>
+                <th>Sticker</th>
+                <th>Título / Solicitante</th>
+                <th>Rubro / Ubicación</th>
+                <th class="th-center">Estatus / Match</th>
+                <th class="th-center">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="pizarraTableBody">
+              {{#each stickers}}
+                <tr data-status="{{estatus}}">
+                  <td class="cg-col-id">
+                    <span class="cg-sticker-dot" style="background:{{color_sticker_ui}};"></span>
+                    <span class="cg-mono">{{codigo_sticker}}</span><br>
+                    <small class="cg-muted">{{tipo_requerimiento}} • {{creado_fmt}}</small>
+                  </td>
+                  <td>
+                    <strong>{{titulo_sticker}}</strong><br>
+                    <small class="cg-muted">{{solicitante_nombre}} ({{solicitante_tipo}})</small>
+                  </td>
+                  <td>
+                    <small><strong>{{taxonomia_resumen}}</strong></small><br>
+                    <small class="cg-muted">{{ubicacion_resumen}}</small>
+                  </td>
+                  <td class="th-center">
+                    <span class="cg-badge badge-{{estado_slug}}">{{estatus}}</span><br>
+                    <small class="cg-muted">{{total_proveedores_notificados}} match • {{total_respuestas_recibidas}} resp.</small>
+                  </td>
+                  <td class="th-center">
+                    <div class="cg-row-actions">
+                      <button type="button" class="cg-action-btn" data-action="edit" data-id="{{solicitud_id}}">
+                        <i class="fa fa-pencil-square-o"></i><span>Gestionar</span>
+                      </button>
+                      {{#unless es_cerrada}}
+                        <button type="button" class="cg-action-btn" data-action="{{#if es_activa}}quick-inactivar{{else}}quick-activar{{/if}}" data-id="{{solicitud_id}}">
+                          <i class="fa {{#if es_activa}}fa-pause-circle-o{{else}}fa-play-circle-o{{/if}}"></i>
+                          <span>{{#if es_activa}}Pausar{{else}}Activar{{/if}}</span>
+                        </button>
+                      {{/unless}}
+                    </div>
+                  </td>
+                </tr>
+              {{/each}}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="/js/cruds/pizarra.js"></script>

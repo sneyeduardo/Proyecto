@@ -1,0 +1,139 @@
+<link rel="stylesheet" href="/css/cruds.css">
+
+<main class="cg-crud-wrapper" data-modulo="fav-panel">
+  <nav class="cg-crud-subnav">
+    {{#each navItems}}
+      <a href="{{href}}" class="cg-subnav-pill {{#if activo}}is-current{{/if}}">{{label}}</a>
+    {{/each}}
+  </nav>
+
+  <div class="cg-crud-container">
+    <div class="cg-crud-topbar">
+      <h1 class="cg-crud-topbar-title">Panel Vertical de Favoritos • Comparativa de Precios, Tienda y Stock</h1>
+      <div class="cg-crud-topbar-actions">
+        <button type="button" class="cg-top-btn cg-btn-gray" id="btnRefreshPanel">Actualizar Vista</button>
+      </div>
+    </div>
+
+    <div id="crudFeedback" class="cg-crud-feedback" role="alert" hidden></div>
+
+    <div class="cg-crud-body-grid cg-grid-wide-form">
+      <section class="cg-crud-form-panel">
+        <h2 class="cg-panel-heading">Inspector de Producto Favorito</h2>
+
+        <div class="cg-crud-form">
+          <div class="cg-field-group">
+            <label for="fpActorLista">Usuario y Lista</label>
+            <input type="text" id="fpActorLista" class="cg-readonly-input" value="Selecciona un ítem de la tabla" readonly>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="fpProducto">Producto / Marca / Tipo</label>
+            <input type="text" id="fpProducto" class="cg-readonly-input" value="-" readonly>
+          </div>
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="fpStock">Disponibilidad y Calificación</label>
+              <input type="text" id="fpStock" class="cg-readonly-input" value="-" readonly>
+            </div>
+            <div class="cg-field-group">
+              <label for="fpPrecios">Precio Guardado vs. Actual</label>
+              <input type="text" id="fpPrecios" class="cg-readonly-input" value="-" readonly>
+            </div>
+          </div>
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label>Ahorro / Variación</label>
+              <span id="fpAhorroPill" class="cg-badge badge-inactiva" style="margin-top:4px;">Sin selección</span>
+            </div>
+            <div class="cg-field-group">
+              <label for="fpMeta">Cantidad y Prioridad</label>
+              <input type="text" id="fpMeta" class="cg-readonly-input" value="-" readonly>
+            </div>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="fpTienda">Tienda Vendedora</label>
+            <input type="text" id="fpTienda" class="cg-readonly-input" value="-" readonly>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="fpImagen">Imagen Principal</label>
+            <input type="text" id="fpImagen" class="cg-readonly-input cg-mono" value="-" readonly>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="fpNota">Nota Personal</label>
+            <input type="text" id="fpNota" class="cg-readonly-input" value="-" readonly>
+          </div>
+        </div>
+      </section>
+
+      <section class="cg-crud-list-panel">
+        <h2 class="cg-panel-heading">Favoritos Activos con Comparativa</h2>
+
+        <div class="cg-filter-bar">
+          <div class="cg-filter-col cg-filter-search">
+            <input type="text" id="searchInput" class="cg-search-input" placeholder="Buscar por producto, marca, lista o tienda...">
+          </div>
+          <div class="cg-segmented-filter">
+            <button type="button" class="cg-seg-btn is-active" data-status-filter="ALL">Todos</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="AHORRO">Con Ahorro</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="ALTA">Prioridad Alta</button>
+          </div>
+        </div>
+
+        <div class="cg-table-wrap">
+          <table class="cg-crud-table">
+            <thead>
+              <tr>
+                <th>Fav / Producto</th>
+                <th>Lista / Tienda</th>
+                <th>Guardado → Actual</th>
+                <th class="th-center">Ahorro</th>
+                <th class="th-center">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="favTableBody">
+              {{#each registros}}
+                <tr data-ahorro="{{#if tiene_ahorro}}1{{else}}0{{/if}}" data-prioridad="{{prioridad}}">
+                  <td>
+                    <strong>#{{favorito_id}} • {{nombre_producto}}</strong><br>
+                    <small class="cg-muted">{{marca}} • {{estatus_producto}} ({{cantidad_disp}} und.)</small>
+                  </td>
+                  <td>
+                    <strong>{{nombre_lista}}</strong><br>
+                    <small class="cg-muted">{{nombre_tienda}}</small>
+                  </td>
+                  <td>
+                    <strong>${{precio_guardado_fmt}} → ${{precio_actual_fmt}}</strong><br>
+                    <small class="cg-muted">Cant: {{cantidad_deseada}} • {{prioridad}}</small>
+                  </td>
+                  <td class="th-center">
+                    <span class="cg-badge {{#if tiene_ahorro}}badge-activa{{else}}badge-inactiva{{/if}}">
+                      {{ahorro_texto}}
+                    </span>
+                  </td>
+                  <td class="th-center">
+                    <div class="cg-row-actions">
+                      <button type="button" class="cg-action-btn" data-action="inspect" data-id="{{favorito_id}}">
+                        <i class="fa fa-eye"></i><span>Ver</span>
+                      </button>
+                      <button type="button" class="cg-action-btn" data-action="remove" data-id="{{favorito_id}}">
+                        <i class="fa fa-minus-circle"></i><span>Remover</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              {{/each}}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="/js/cruds/favoritos.js"></script>

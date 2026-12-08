@@ -1,0 +1,93 @@
+<link rel="stylesheet" href="/css/paginas-publicas.css">
+
+<main class="cg-pub-wrapper" data-pagina="contactanos">
+  <div class="cg-pub-container">
+    <nav class="cp-breadcrumb" aria-label="Ruta de navegación">
+      <a href="/">Inicio</a>
+      <span>&gt;</span>
+      <span>Páginas</span>
+      <span>&gt;</span>
+      <strong>Contáctanos</strong>
+    </nav>
+
+    <div class="cg-pub-banner">
+      <h1 class="cg-pub-banner-title">{{tituloPagina}}</h1>
+    </div>
+
+    <div class="cp-body-grid">
+      <section class="cp-form-card">
+        <h2 class="cp-heading">Enviar Solicitud de Información o Soporte</h2>
+        <p class="cp-subtitle">Completa el formulario y te asignaremos un número de seguimiento al instante.</p>
+
+        <div id="contactFeedback" class="cp-feedback" role="alert" hidden></div>
+
+        <form id="contactRequestForm" class="cp-form" novalidate>
+          <div class="cp-row-2">
+            <div class="cg-pub-field">
+              <label for="cpFullName">Nombre y Apellido <span class="cp-req">*</span></label>
+              <input type="text" id="cpFullName" class="cg-pub-input" maxlength="150" value="{{#if usuarioSesion}}{{usuarioSesion.nombre_mostrar}}{{/if}}" required>
+            </div>
+
+            <div class="cg-pub-field">
+              <label for="cpEmail">Correo Electrónico <span class="cp-req">*</span></label>
+              <input type="email" id="cpEmail" class="cg-pub-input" maxlength="254" value="{{#if usuarioSesion}}{{usuarioSesion.email}}{{/if}}" required>
+            </div>
+          </div>
+
+          <div class="cp-row-2">
+            <div class="cg-pub-field">
+              <label for="cpPhone">Teléfono / WhatsApp</label>
+              <input type="tel" id="cpPhone" class="cg-pub-input" maxlength="30" placeholder="+58 412-000-0000">
+            </div>
+
+            <div class="cg-pub-field">
+              <label for="cpRequestType">Tipo de Solicitud <span class="cp-req">*</span></label>
+              <select id="cpRequestType" class="cg-pub-select" required>
+                {{#each tiposSolicitud}}
+                  <option value="{{valor}}" {{#if seleccionada}}selected{{/if}}>{{etiqueta}}</option>
+                {{/each}}
+              </select>
+            </div>
+          </div>
+
+          <div class="cg-pub-field">
+            <label for="cpSubject">Asunto <span class="cp-req">*</span></label>
+            <input type="text" id="cpSubject" class="cg-pub-input" maxlength="180" placeholder="Resumen breve de tu consulta" required>
+          </div>
+
+          <div class="cg-pub-field">
+            <label for="cpMessage">Mensaje / Detalle de Solicitud <span class="cp-req">*</span></label>
+            <textarea id="cpMessage" class="cg-pub-textarea" rows="4" placeholder="Cuéntanos en qué podemos ayudarte..." required></textarea>
+          </div>
+
+          <button type="submit" id="cpSubmitBtn" class="cg-pub-btn cg-pub-btn-crimson cg-pub-btn-full">
+            Enviar Solicitud
+          </button>
+        </form>
+      </section>
+
+      <aside class="cp-info-card">
+        <h2 class="cp-heading">Canales de Atención ConstruGuía</h2>
+        <div class="cp-channels-list">
+          {{#if hayCanales}}
+            {{#each canales}}
+              <div class="cp-channel-item">
+                <span class="cp-channel-icon" aria-hidden="true"><i class="{{iconoClass}}"></i></span>
+                <div>
+                  <div class="cp-channel-title">{{titulo}}</div>
+                  {{#each lineas}}
+                    <div class="cp-channel-line">{{this}}</div>
+                  {{/each}}
+                </div>
+              </div>
+            {{/each}}
+          {{else}}
+            <p class="cp-subtitle">Ejecuta el script SQL de Contáctanos en Aiven para cargar los canales institucionales.</p>
+          {{/if}}
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<script src="/js/paginas-publicas.js"></script>

@@ -1,0 +1,139 @@
+<link rel="stylesheet" href="/css/cruds.css">
+
+<main class="cg-crud-wrapper" data-modulo="productos-marketplace">
+  <nav class="cg-crud-subnav">
+    {{#each navItems}}
+      <a href="{{href}}" class="cg-subnav-pill {{#if activo}}is-current{{/if}}">{{label}}</a>
+    {{/each}}
+  </nav>
+
+  <div class="cg-crud-container">
+    <div class="cg-crud-topbar">
+      <h1 class="cg-crud-topbar-title">Productos en Marketplace • Publicación Activa y Orden de Vitrina</h1>
+      <div class="cg-crud-topbar-actions">
+        <button type="button" class="cg-top-btn cg-btn-green" id="btnCrudNew">Nuevo Registro</button>
+        <button type="button" class="cg-top-btn cg-btn-gray" id="btnCrudSave">Guardar Cambios</button>
+      </div>
+    </div>
+
+    <div id="crudFeedback" class="cg-crud-feedback" role="alert" hidden></div>
+
+    <div class="cg-crud-body-grid">
+      <section class="cg-crud-form-panel">
+        <h2 class="cg-panel-heading">Registro / Edición de Publicación en Vitrina</h2>
+
+        <form class="cg-crud-form" id="pubMarketForm" novalidate>
+          <div class="cg-field-group">
+            <label for="pmTienda">Tienda Marketplace <span class="cg-req">*</span></label>
+            <select id="pmTienda" class="cg-select" required>
+              <option value="">Selecciona una tienda...</option>
+              {{#each tiendas}}
+                <option value="{{marketplace_id}}" data-actor="{{actor_id}}">#{{marketplace_id}} - {{nombre_tienda}} ({{razon_social}})</option>
+              {{/each}}
+            </select>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="pmProducto">Producto de Inventario <span class="cg-req">*</span></label>
+            <select id="pmProducto" class="cg-select" required>
+              <option value="">Selecciona primero una tienda...</option>
+              {{#each productos}}
+                <option value="{{producto_id}}" data-actor="{{actor_id}}">#{{producto_id}} - {{nombre_producto}} ({{sku_interno}})</option>
+              {{/each}}
+            </select>
+          </div>
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="pmOrden">Orden en Vitrina <span class="cg-req">*</span></label>
+              <input type="number" id="pmOrden" class="cg-text-input" min="0" max="65535" value="1" required>
+            </div>
+            <div class="cg-field-group">
+              <label for="pmEstatus">Estatus de Publicación <span class="cg-req">*</span></label>
+              <select id="pmEstatus" class="cg-select">
+                <option value="PUBLICADO">PUBLICADO</option>
+                <option value="OCULTO">OCULTO</option>
+                <option value="REVISION_PENDIENTE">REVISION_PENDIENTE</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="cg-field-group">
+            <label>Destacado en Tienda</label>
+            <label class="cg-switch-wrap">
+              <input type="checkbox" id="pmDestacado">
+              <span class="cg-switch-slider"></span>
+              <span class="cg-switch-text" id="pmDestacadoText">Normal</span>
+            </label>
+          </div>
+
+          <button type="submit" class="cg-btn-save">Guardar Publicación</button>
+        </form>
+      </section>
+
+      <section class="cg-crud-list-panel">
+        <h2 class="cg-panel-heading">Listado de Productos Publicados en Marketplace</h2>
+
+        <div class="cg-filter-bar">
+          <div class="cg-filter-col cg-filter-search">
+            <input type="text" id="searchInput" class="cg-search-input" placeholder="Buscar producto, SKU o tienda...">
+          </div>
+          <div class="cg-segmented-filter">
+            <button type="button" class="cg-seg-btn is-active" data-status-filter="ALL">Todos</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="PUBLICADO">Publicados</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="DESTACADO">Destacados</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="OCULTO_REV">Ocultos / Revisión</button>
+          </div>
+        </div>
+
+        <div class="cg-table-wrap">
+          <table class="cg-crud-table">
+            <thead>
+              <tr>
+                <th>Vitrina</th>
+                <th>Producto / SKU / Tienda</th>
+                <th>Destacado / Orden</th>
+                <th class="th-center">Estatus</th>
+                <th class="th-center">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="mpTableBody">
+              {{#each publicaciones}}
+                <tr data-status="{{estatus_publicacion}}" data-destacado="{{#if es_destacado}}1{{else}}0{{/if}}">
+                  <td class="cg-col-id">#{{marketplace_id}}-{{producto_id}}</td>
+                  <td>
+                    <strong>{{nombre_producto}}</strong><br>
+                    <small class="cg-muted">SKU: {{sku_interno}} • {{nombre_tienda}}</small>
+                  </td>
+                  <td>
+                    <strong>{{#if es_destacado}}★ Destacado{{else}}Normal{{/if}}</strong><br>
+                    <small class="cg-muted">Posición {{orden_vitrina}}</small>
+                  </td>
+                  <td class="th-center">
+                    <span class="cg-badge badge-{{estado_slug}}">{{estatus_publicacion}}</span>
+                  </td>
+                  <td class="th-center">
+                    <div class="cg-row-actions">
+                      <button type="button" class="cg-action-btn" data-action="edit" data-key="{{clave_compuesta}}">
+                        <i class="fa fa-pencil-square-o"></i><span>Editar</span>
+                      </button>
+                      <button type="button" class="cg-action-btn" data-action="{{#if es_publicado}}hide{{else}}publish{{/if}}" data-key="{{clave_compuesta}}">
+                        <i class="fa {{#if es_publicado}}fa-eye-slash{{else}}fa-eye{{/if}}"></i>
+                        <span>{{#if es_publicado}}Ocultar{{else}}Publicar{{/if}}</span>
+                      </button>
+                      <button type="button" class="cg-action-btn" data-action="delete" data-key="{{clave_compuesta}}">
+                        <i class="fa fa-trash-o"></i><span>Eliminar</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              {{/each}}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="/js/cruds/marketplace.js"></script>

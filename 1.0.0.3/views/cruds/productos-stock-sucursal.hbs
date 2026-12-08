@@ -1,0 +1,135 @@
+<link rel="stylesheet" href="/css/cruds.css">
+
+<main class="cg-crud-wrapper" data-modulo="productos-stock-sucursal">
+  <nav class="cg-crud-subnav">
+    {{#each navItems}}
+      <a href="{{href}}" class="cg-subnav-pill {{#if activo}}is-current{{/if}}">{{label}}</a>
+    {{/each}}
+  </nav>
+
+  <div class="cg-crud-container">
+    <div class="cg-crud-topbar">
+      <h1 class="cg-crud-topbar-title">Stock por Sucursal • Inventario Físico y Retiro en Tienda</h1>
+      <div class="cg-crud-topbar-actions">
+        <button type="button" class="cg-top-btn cg-btn-green" id="btnCrudNew">Nuevo Registro</button>
+        <button type="button" class="cg-top-btn cg-btn-gray" id="btnCrudSave">Guardar Cambios</button>
+      </div>
+    </div>
+
+    <div id="crudFeedback" class="cg-crud-feedback" role="alert" hidden></div>
+
+    <div class="cg-crud-body-grid">
+      <section class="cg-crud-form-panel">
+        <h2 class="cg-panel-heading">Registro / Edición de Inventario por Sucursal</h2>
+
+        <form class="cg-crud-form" id="stockSucursalForm" novalidate>
+          <div class="cg-field-group">
+            <label for="ssProducto">Producto <span class="cg-req">*</span></label>
+            <select id="ssProducto" class="cg-select" required>
+              <option value="">Selecciona producto...</option>
+              {{#each productos}}
+                <option value="{{producto_id}}" data-actor="{{actor_id}}">#{{producto_id}} - {{nombre_producto}} ({{sku_interno}})</option>
+              {{/each}}
+            </select>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="ssSucursal">Sucursal Física <span class="cg-req">*</span></label>
+            <select id="ssSucursal" class="cg-select" required>
+              <option value="">Selecciona una sucursal...</option>
+              {{#each sucursales}}
+                <option value="{{sucursal_key}}" data-actor="{{actor_id}}">
+                  {{razon_social}} — Suc. #{{sucursal_id}}: {{descripcion}}
+                </option>
+              {{/each}}
+            </select>
+          </div>
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="ssCantidad">Cantidad en Sucursal <span class="cg-req">*</span></label>
+              <input type="number" id="ssCantidad" class="cg-text-input" min="0" value="0" required>
+            </div>
+            <div class="cg-field-group">
+              <label>Retiro en Tienda</label>
+              <label class="cg-switch-wrap" style="margin-top:6px;">
+                <input type="checkbox" id="ssRetiro" checked>
+                <span class="cg-switch-slider"></span>
+                <span class="cg-switch-text" id="ssRetiroText">Disponible</span>
+              </label>
+            </div>
+          </div>
+
+          <button type="submit" class="cg-btn-save">Guardar Stock por Sucursal</button>
+        </form>
+      </section>
+
+      <section class="cg-crud-list-panel">
+        <h2 class="cg-panel-heading">Listado de Stock por Sucursal</h2>
+
+        <div class="cg-filter-bar">
+          <div class="cg-filter-col cg-filter-search">
+            <input type="text" id="searchInput" class="cg-search-input" placeholder="Buscar producto, SKU, empresa o sucursal...">
+          </div>
+          <div class="cg-segmented-filter">
+            <button type="button" class="cg-seg-btn is-active" data-status-filter="ALL">Todos</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="RETIRO_SI">Con Retiro</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="CON_STOCK">Con Stock</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="SIN_STOCK">Sin Stock</button>
+          </div>
+        </div>
+
+        <div class="cg-table-wrap">
+          <table class="cg-crud-table">
+            <thead>
+              <tr>
+                <th>Producto</th>
+                <th>Empresa / Sucursal</th>
+                <th>Stock / Retiro</th>
+                <th>Actualizado</th>
+                <th class="th-center">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="mpDetTableBody">
+              {{#each registros}}
+                <tr data-retiro="{{#if retiro_bool}}1{{else}}0{{/if}}" data-stock="{{#if tiene_stock}}1{{else}}0{{/if}}">
+                  <td>
+                    <strong>#{{producto_id}} • {{nombre_producto}}</strong><br>
+                    <small class="cg-muted">SKU: {{sku_interno}}</small>
+                  </td>
+                  <td>
+                    <strong>{{sucursal_nombre}}</strong><br>
+                    <small class="cg-muted">{{razon_social}} ({{tipo_identificacion}}-{{numero_identificacion}})</small>
+                  </td>
+                  <td>
+                    <strong>{{cantidad_sucursal}} und.</strong><br>
+                    <span class="cg-badge {{#if retiro_bool}}badge-activa{{else}}badge-inactiva{{/if}}">
+                      {{#if retiro_bool}}RETIRO SÍ{{else}}SIN RETIRO{{/if}}
+                    </span>
+                  </td>
+                  <td><small class="cg-muted">{{actualizado_fmt}}</small></td>
+                  <td class="th-center">
+                    <div class="cg-row-actions">
+                      <button type="button" class="cg-action-btn" data-action="edit" data-key="{{clave_compuesta}}">
+                        <i class="fa fa-pencil-square-o"></i><span>Editar</span>
+                      </button>
+                      <button type="button" class="cg-action-btn" data-action="{{#if retiro_bool}}disable-retiro{{else}}enable-retiro{{/if}}" data-key="{{clave_compuesta}}">
+                        <i class="fa {{#if retiro_bool}}fa-times-circle-o{{else}}fa-check-circle-o{{/if}}"></i>
+                        <span>{{#if retiro_bool}}Sin Retiro{{else}}Retiro{{/if}}</span>
+                      </button>
+                      <button type="button" class="cg-action-btn" data-action="delete" data-key="{{clave_compuesta}}">
+                        <i class="fa fa-trash-o"></i><span>Eliminar</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              {{/each}}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="/js/cruds/marketplace-detalle.js"></script>

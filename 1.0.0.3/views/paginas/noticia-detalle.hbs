@@ -1,0 +1,47 @@
+<link rel="stylesheet" href="/css/paginas-publicas.css">
+
+<main class="cg-pub-wrapper cg-news-reader-wrap">
+  <a href="/noticias" class="cg-news-back"><i class="fa fa-arrow-left"></i> Volver a Noticias y Blogs</a>
+
+  <article class="cg-news-reader-card">
+    <div class="cg-news-reader-head">
+      <span class="cg-news-cat-pill" style="position:static;background:{{articulo.color_badge_hex}};">{{articulo.nombre_categoria}}</span>
+      <span class="cg-news-meta-inline">{{articulo.tipo_contenido}} • {{articulo.fecha_fmt}} • {{articulo.tiempo_lectura_min}} min de lectura • {{articulo.total_vistas}} vistas</span>
+    </div>
+
+    <h1 class="cg-news-reader-title">{{articulo.titulo}}</h1>
+    {{#if articulo.subtitulo_bajada}}
+      <p class="cg-news-reader-lead">{{articulo.subtitulo_bajada}}</p>
+    {{/if}}
+
+    <div class="cg-news-author-strip">
+      <strong>{{articulo.autor_nombre}}</strong> — <span>{{articulo.autor_cargo}}</span>
+    </div>
+
+    <figure class="cg-news-hero-fig">
+      <img src="{{articulo.imagen_portada_url}}" alt="{{articulo.titulo}}">
+      {{#if articulo.pie_foto_portada}}
+        <figcaption>{{articulo.pie_foto_portada}}</figcaption>
+      {{/if}}
+    </figure>
+
+    {{#if articulo.tiene_video}}
+      <div class="cg-news-video-link">
+        <i class="fa fa-play-circle"></i>
+        <a href="{{articulo.video_principal_url}}" target="_blank" rel="noopener">Ver video en {{articulo.video_plataforma}} {{#if articulo.duracion_fmt}}({{articulo.duracion_fmt}}){{/if}}</a>
+      </div>
+    {{/if}}
+
+    <div class="cg-news-reader-content">
+      {{{articulo.contenido_html}}}
+    </div>
+
+    {{#if etiquetas.length}}
+      <div class="cg-news-tags-row">
+        {{#each etiquetas}}
+          <a href="/noticias?etiqueta={{slug_etiqueta}}" class="cg-tag-pill">#{{nombre_etiqueta}}</a>
+        {{/each}}
+      </div>
+    {{/if}}
+  </article>
+</main>

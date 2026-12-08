@@ -1,0 +1,231 @@
+<link rel="stylesheet" href="/css/cruds.css">
+
+<main class="cg-crud-wrapper" data-modulo="planes">
+  <nav class="cg-crud-subnav">
+    {{#each navItems}}
+      <a href="{{href}}" class="cg-subnav-pill {{#if activo}}is-current{{/if}}">{{label}}</a>
+    {{/each}}
+  </nav>
+
+  <div class="cg-crud-container">
+    <div class="cg-crud-topbar">
+      <h1 class="cg-crud-topbar-title">Gestión de Planes de Afiliación • Suscripciones y Visibilidad</h1>
+      <div class="cg-crud-topbar-actions">
+        <button type="button" class="cg-top-btn cg-btn-green" id="btnCrudNew">Nuevo Registro</button>
+        <button type="button" class="cg-top-btn cg-btn-gray" id="btnCrudSave">Guardar Cambios</button>
+        <button type="button" class="cg-top-btn cg-btn-slate" id="btnCrudDelete" disabled>Eliminar</button>
+      </div>
+    </div>
+
+    <div id="crudFeedback" class="cg-crud-feedback" role="alert" hidden></div>
+
+    <div class="cg-crud-body-grid cg-grid-wide-form">
+      <section class="cg-crud-form-panel">
+        <h2 class="cg-panel-heading">Registro / Edición de Plan de Afiliación</h2>
+
+        <form class="cg-crud-form" id="planForm" novalidate>
+          <input type="hidden" id="planIdHidden" value="">
+
+          <div class="cg-row-3">
+            <div class="cg-field-group">
+              <label for="planIdDisplay">ID</label>
+              <input type="text" id="planIdDisplay" class="cg-readonly-input" value="Automático" readonly>
+            </div>
+            <div class="cg-field-group">
+              <label for="planCodigo">Código Único <span class="cg-req">*</span></label>
+              <input type="text" id="planCodigo" class="cg-text-input" maxlength="50" placeholder="PLAN_PRO_JUR" required>
+            </div>
+            <div class="cg-field-group">
+              <label for="planEstado">Estado <span class="cg-req">*</span></label>
+              <select id="planEstado" class="cg-select">
+                <option value="ACTIVO">ACTIVO</option>
+                <option value="INACTIVO">INACTIVO</option>
+                <option value="EN REVISION">EN REVISION</option>
+                <option value="SUSPENDIDO">SUSPENDIDO</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="planNombre">Nombre del Plan <span class="cg-req">*</span></label>
+            <input type="text" id="planNombre" class="cg-text-input" maxlength="100" placeholder="Ej. Plan Empresarial Pro" required>
+          </div>
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label>Cliente Destino <span class="cg-req">*</span></label>
+              <input type="hidden" id="planTipoCliente" value="NATURAL">
+              <div class="cg-segmented-3" id="planTipoGroup">
+                <button type="button" class="cg-seg3-btn is-selected" data-val="NATURAL">NATURAL</button>
+                <button type="button" class="cg-seg3-btn" data-val="JURIDICO">JURIDICO</button>
+                <button type="button" class="cg-seg3-btn" data-val="AMBOS">AMBOS</button>
+              </div>
+            </div>
+            <div class="cg-field-group">
+              <label for="planRolBase">Rol Base <span class="cg-req">*</span></label>
+              <select id="planRolBase" class="cg-select" required>
+                <option value="">Selecciona rol...</option>
+                {{#each roles}}
+                  <option value="{{rol_id}}">#{{rol_id}} - {{codigo_rol}}</option>
+                {{/each}}
+              </select>
+            </div>
+          </div>
+
+          <div class="cg-row-3">
+            <div class="cg-field-group">
+              <label for="planPrecioMensual">Precio Mensual ($)</label>
+              <input type="number" step="0.01" min="0" id="planPrecioMensual" class="cg-text-input" value="0.00">
+            </div>
+            <div class="cg-field-group">
+              <label for="planPrecioAnual">Precio Anual ($)</label>
+              <input type="number" step="0.01" min="0" id="planPrecioAnual" class="cg-text-input" value="0.00">
+            </div>
+            <div class="cg-field-group">
+              <label for="planMaxPub">Máx. Pub. MP</label>
+              <input type="number" min="0" id="planMaxPub" class="cg-text-input" value="5">
+            </div>
+          </div>
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="planDesde">Vigencia Desde <span class="cg-req">*</span></label>
+              <input type="date" id="planDesde" class="cg-text-input" required>
+            </div>
+            <div class="cg-field-group">
+              <label for="planHasta">Vigencia Hasta (Opcional)</label>
+              <input type="date" id="planHasta" class="cg-text-input">
+            </div>
+          </div>
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label>Permite Sala Interactiva</label>
+              <label class="cg-switch-wrap">
+                <input type="checkbox" id="planSala" checked>
+                <span class="cg-switch-slider"></span>
+                <span class="cg-switch-text">Habilitada</span>
+              </label>
+            </div>
+            <div class="cg-field-group">
+              <label>Destacado en Búsquedas</label>
+              <label class="cg-switch-wrap">
+                <input type="checkbox" id="planDestacado">
+                <span class="cg-switch-slider"></span>
+                <span class="cg-switch-text">Destacado</span>
+              </label>
+            </div>
+          </div>
+
+          <details class="cg-details-box">
+            <summary>Opciones de Perfil y Límites (opcion_*)</summary>
+            <div class="cg-details-body">
+              <div class="cg-row-3">
+                <div class="cg-field-group">
+                  <label for="opCatego">Categorías</label>
+                  <input type="number" min="1" id="opCatego" class="cg-text-input" value="1">
+                </div>
+                <div class="cg-field-group">
+                  <label for="opSubcat">Subcategorías</label>
+                  <input type="number" min="1" id="opSubcat" class="cg-text-input" value="1">
+                </div>
+                <div class="cg-field-group">
+                  <label for="opTag">Tags SEO</label>
+                  <input type="number" min="1" id="opTag" class="cg-text-input" value="3">
+                </div>
+              </div>
+              <div class="cg-row-3">
+                <div class="cg-field-group">
+                  <label for="opSedes">Sedes</label>
+                  <input type="number" min="1" id="opSedes" class="cg-text-input" value="1">
+                </div>
+                <div class="cg-field-group">
+                  <label for="opRedes">Redes</label>
+                  <input type="number" min="0" id="opRedes" class="cg-text-input" value="4">
+                </div>
+                <div class="cg-field-group">
+                  <label for="opCatal">Catálogo</label>
+                  <input type="number" min="0" id="opCatal" class="cg-text-input" value="0">
+                </div>
+              </div>
+              <div class="cg-checks-grid">
+                <label><input type="checkbox" id="opLogotipo" checked> Logotipo</label>
+                <label><input type="checkbox" id="opBanner"> Banner</label>
+                <label><input type="checkbox" id="opGeoloc"> Geolocalización</label>
+                <label><input type="checkbox" id="opHorAte"> Horario Atención</label>
+                <label><input type="checkbox" id="opGestVin"> Gestión Vínculos</label>
+                <label><input type="checkbox" id="opNotifica" checked> Notificaciones</label>
+              </div>
+            </div>
+          </details>
+
+          <button type="submit" class="cg-btn-save">Guardar Plan de Afiliación</button>
+        </form>
+      </section>
+
+      <section class="cg-crud-list-panel">
+        <h2 class="cg-panel-heading">Listado de Planes de Afiliación</h2>
+
+        <div class="cg-filter-bar">
+          <div class="cg-filter-col cg-filter-search">
+            <input type="text" id="searchInput" class="cg-search-input" placeholder="Buscar por código, nombre o rol...">
+          </div>
+          <div class="cg-segmented-filter">
+            <button type="button" class="cg-seg-btn is-active" data-status-filter="ALL">Todos</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="ACTIVO">Activos</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="INACTIVO">Inactivos</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="EN REVISION">Revisión</button>
+          </div>
+        </div>
+
+        <div class="cg-table-wrap">
+          <table class="cg-crud-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Plan / Rol Base</th>
+                <th>Destino / Precios</th>
+                <th class="th-center">Estado</th>
+                <th class="th-center">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="planesTableBody">
+              {{#each planes}}
+                <tr data-status="{{activo}}">
+                  <td class="cg-col-id">#{{plan_id}}</td>
+                  <td>
+                    <strong>{{codigo_plan}}</strong> • {{nombre}}<br>
+                    <small class="cg-muted">Rol: {{codigo_rol}} • Máx MP: {{max_publicaciones_mp}}</small>
+                  </td>
+                  <td>
+                    <strong>{{tipo_cliente_destino}}</strong><br>
+                    <small class="cg-muted">${{precio_mensual}}/mes • ${{precio_anual}}/año</small>
+                  </td>
+                  <td class="th-center">
+                    <span class="cg-badge badge-{{estado_slug}}">{{activo}}</span>
+                  </td>
+                  <td class="th-center">
+                    <div class="cg-row-actions">
+                      <button type="button" class="cg-action-btn" data-action="edit" data-id="{{plan_id}}">
+                        <i class="fa fa-pencil-square-o"></i><span>Editar</span>
+                      </button>
+                      <button type="button" class="cg-action-btn" data-action="{{#if es_activo}}deactivate{{else}}activate{{/if}}" data-id="{{plan_id}}">
+                        <i class="fa {{#if es_activo}}fa-times-circle-o{{else}}fa-check-circle-o{{/if}}"></i>
+                        <span>{{#if es_activo}}Inactivar{{else}}Activar{{/if}}</span>
+                      </button>
+                      <button type="button" class="cg-action-btn" data-action="delete" data-id="{{plan_id}}">
+                        <i class="fa fa-trash-o"></i><span>Eliminar</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              {{/each}}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="/js/cruds/planes.js"></script>

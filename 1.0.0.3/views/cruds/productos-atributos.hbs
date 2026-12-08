@@ -1,0 +1,137 @@
+<link rel="stylesheet" href="/css/cruds.css">
+
+<main class="cg-crud-wrapper" data-modulo="productos-atributos">
+  <nav class="cg-crud-subnav">
+    {{#each navItems}}
+      <a href="{{href}}" class="cg-subnav-pill {{#if activo}}is-current{{/if}}">{{label}}</a>
+    {{/each}}
+  </nav>
+
+  <div class="cg-crud-container">
+    <div class="cg-crud-topbar">
+      <h1 class="cg-crud-topbar-title">Atributos Técnicos de Productos • Ficha Técnica Estructurada</h1>
+      <div class="cg-crud-topbar-actions">
+        <button type="button" class="cg-top-btn cg-btn-green" id="btnCrudNew">Nuevo Registro</button>
+        <button type="button" class="cg-top-btn cg-btn-gray" id="btnCrudSave">Guardar Cambios</button>
+        <button type="button" class="cg-top-btn cg-btn-slate" id="btnCrudDelete" disabled>Eliminar</button>
+      </div>
+    </div>
+
+    <div id="crudFeedback" class="cg-crud-feedback" role="alert" hidden></div>
+
+    <div class="cg-crud-body-grid">
+      <section class="cg-crud-form-panel">
+        <h2 class="cg-panel-heading">Registro / Edición de Atributo Técnico</h2>
+
+        <form class="cg-crud-form" id="atributoForm" novalidate>
+          <input type="hidden" id="attrIdHidden" value="">
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="attrIdDisplay">ID Atributo</label>
+              <input type="text" id="attrIdDisplay" class="cg-readonly-input" value="Automático" readonly>
+            </div>
+            <div class="cg-field-group">
+              <label for="attrProducto">Producto <span class="cg-req">*</span></label>
+              <select id="attrProducto" class="cg-select" required>
+                <option value="">Selecciona producto...</option>
+                {{#each productos}}
+                  <option value="{{producto_id}}">#{{producto_id}} - {{nombre_producto}} ({{sku_interno}})</option>
+                {{/each}}
+              </select>
+            </div>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="attrNombre">Nombre del Atributo <span class="cg-req">*</span></label>
+            <input type="text" id="attrNombre" class="cg-text-input" maxlength="80" placeholder="Ej. Norma Técnica, Calibre, Resistencia" required>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="attrValor">Valor del Atributo <span class="cg-req">*</span></label>
+            <input type="text" id="attrValor" class="cg-text-input" maxlength="150" placeholder="Ej. COVENIN 1753 / ASTM A615 Grado 60" required>
+          </div>
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="attrOrden">Orden de Visualización</label>
+              <input type="number" id="attrOrden" class="cg-text-input" min="0" max="255" value="1">
+            </div>
+            <div class="cg-field-group">
+              <label for="attrEstatus">Estatus <span class="cg-req">*</span></label>
+              <select id="attrEstatus" class="cg-select">
+                <option value="ACTIVO">ACTIVO</option>
+                <option value="INACTIVO">INACTIVO</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="cg-btn-save">Guardar Atributo Técnico</button>
+        </form>
+      </section>
+
+      <section class="cg-crud-list-panel">
+        <h2 class="cg-panel-heading">Listado de Atributos Técnicos</h2>
+
+        <div class="cg-filter-bar">
+          <div class="cg-filter-col cg-filter-search">
+            <input type="text" id="searchInput" class="cg-search-input" placeholder="Buscar producto, atributo o valor...">
+          </div>
+          <div class="cg-segmented-filter">
+            <button type="button" class="cg-seg-btn is-active" data-status-filter="ALL">Todos</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="ACTIVO">Activos</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="INACTIVO">Inactivos</button>
+          </div>
+        </div>
+
+        <div class="cg-table-wrap">
+          <table class="cg-crud-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Producto / Atributo</th>
+                <th>Valor / Orden</th>
+                <th class="th-center">Estatus</th>
+                <th class="th-center">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="mpDetTableBody">
+              {{#each atributos}}
+                <tr data-status="{{estatus}}">
+                  <td class="cg-col-id">#{{atributo_id}}</td>
+                  <td>
+                    <strong>{{nombre_producto}}</strong><br>
+                    <small class="cg-muted">{{nombre_atributo}}</small>
+                  </td>
+                  <td>
+                    <strong>{{valor_atributo}}</strong><br>
+                    <small class="cg-muted">Orden {{orden_visualizacion}}</small>
+                  </td>
+                  <td class="th-center">
+                    <span class="cg-badge badge-{{estado_slug}}">{{estatus}}</span>
+                  </td>
+                  <td class="th-center">
+                    <div class="cg-row-actions">
+                      <button type="button" class="cg-action-btn" data-action="edit" data-id="{{atributo_id}}">
+                        <i class="fa fa-pencil-square-o"></i><span>Editar</span>
+                      </button>
+                      <button type="button" class="cg-action-btn" data-action="{{#if es_activo}}deactivate{{else}}activate{{/if}}" data-id="{{atributo_id}}">
+                        <i class="fa {{#if es_activo}}fa-times-circle-o{{else}}fa-check-circle-o{{/if}}"></i>
+                        <span>{{#if es_activo}}Inactivar{{else}}Activar{{/if}}</span>
+                      </button>
+                      <button type="button" class="cg-action-btn" data-action="delete" data-id="{{atributo_id}}">
+                        <i class="fa fa-trash-o"></i><span>Eliminar</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              {{/each}}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="/js/cruds/marketplace-detalle.js"></script>

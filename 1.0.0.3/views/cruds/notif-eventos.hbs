@@ -1,0 +1,191 @@
+<link rel="stylesheet" href="/css/cruds.css">
+
+<main class="cg-crud-wrapper" data-modulo="notif-eventos">
+  <nav class="cg-crud-subnav">
+    {{#each navItems}}
+      <a href="{{href}}" class="cg-subnav-pill {{#if activo}}is-current{{/if}}">{{label}}</a>
+    {{/each}}
+  </nav>
+
+  <div class="cg-crud-container">
+    <div class="cg-crud-topbar">
+      <h1 class="cg-crud-topbar-title">Tipos de Evento de Notificación • Catálogo Maestro y Plantillas</h1>
+      <div class="cg-crud-topbar-actions">
+        <button type="button" class="cg-top-btn cg-btn-green" id="btnCrudNew">Nuevo Registro</button>
+        <button type="button" class="cg-top-btn cg-btn-gray" id="btnCrudSave">Guardar Cambios</button>
+        <button type="button" class="cg-top-btn cg-btn-slate" id="btnCrudDelete" disabled>Eliminar</button>
+      </div>
+    </div>
+
+    <div id="crudFeedback" class="cg-crud-feedback" role="alert" hidden></div>
+
+    <div class="cg-crud-body-grid cg-grid-wide-form">
+      <section class="cg-crud-form-panel">
+        <h2 class="cg-panel-heading">Registro / Edición de Tipo de Evento</h2>
+
+        <form class="cg-crud-form" id="eventoForm" novalidate>
+          <input type="hidden" id="evIdHidden" value="">
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="evIdDisplay">ID Evento</label>
+              <input type="text" id="evIdDisplay" class="cg-readonly-input" value="Automático" readonly>
+            </div>
+            <div class="cg-field-group">
+              <label for="evCodigo">Código de Evento <span class="cg-req">*</span></label>
+              <input type="text" id="evCodigo" class="cg-text-input cg-mono" maxlength="60" placeholder="Ej. SALA_RESPUESTA_PROV" required>
+            </div>
+          </div>
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="evNombre">Nombre del Evento <span class="cg-req">*</span></label>
+              <input type="text" id="evNombre" class="cg-text-input" maxlength="120" required>
+            </div>
+            <div class="cg-field-group">
+              <label for="evCategoria">Categoría <span class="cg-req">*</span></label>
+              <select id="evCategoria" class="cg-select">
+                <option value="SISTEMA_SEGURIDAD">SISTEMA_SEGURIDAD</option>
+                <option value="SUSCRIPCION_PLANES">SUSCRIPCION_PLANES</option>
+                <option value="SALA_INTERACTIVA">SALA_INTERACTIVA</option>
+                <option value="MARKETPLACE_PREVENTA">MARKETPLACE_PREVENTA</option>
+                <option value="ORDENES_LOGISTICA">ORDENES_LOGISTICA</option>
+                <option value="REPUTACION_RESENAS">REPUTACION_RESENAS</option>
+                <option value="PROMOCIONES_ALERTAS">PROMOCIONES_ALERTAS</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="evDesc">Descripción</label>
+            <input type="text" id="evDesc" class="cg-text-input" maxlength="255" placeholder="Cuándo se dispara esta notificación">
+          </div>
+
+          <div class="cg-field-group">
+            <label for="evTituloTpl">Plantilla de Título <span class="cg-req">*</span></label>
+            <input type="text" id="evTituloTpl" class="cg-text-input" maxlength="150" placeholder="Ej. Nueva respuesta de {emisor_nombre}" required>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="evCuerpoTpl">Plantilla de Mensaje <span class="cg-req">*</span></label>
+            <textarea id="evCuerpoTpl" class="cg-desc-textarea" rows="3" maxlength="500" placeholder="Puedes usar variables entre llaves como {emisor_nombre} o {ref_id}" required></textarea>
+          </div>
+
+          <div class="cg-row-3">
+            <div class="cg-field-group">
+              <label for="evIcono">Ícono</label>
+              <input type="text" id="evIcono" class="cg-text-input" maxlength="50" value="bell">
+            </div>
+            <div class="cg-field-group">
+              <label for="evPrioridad">Prioridad <span class="cg-req">*</span></label>
+              <select id="evPrioridad" class="cg-select">
+                <option value="BAJA">BAJA</option>
+                <option value="NORMAL" selected>NORMAL</option>
+                <option value="ALTA">ALTA</option>
+                <option value="CRITICA">CRITICA</option>
+              </select>
+            </div>
+            <div class="cg-field-group">
+              <label for="evVigencia">Vigencia (días) <span class="cg-req">*</span></label>
+              <input type="number" id="evVigencia" class="cg-text-input" min="1" max="3650" value="15" required>
+            </div>
+          </div>
+
+          <div class="cg-row-3">
+            <div class="cg-field-group">
+              <label>Respuesta Directa</label>
+              <label class="cg-switch-wrap" style="margin-top:6px;">
+                <input type="checkbox" id="evRespDirecta" checked>
+                <span class="cg-switch-slider"></span>
+                <span class="cg-switch-text" id="evRespDirectaText">Sí</span>
+              </label>
+            </div>
+            <div class="cg-field-group">
+              <label>Obligatoria</label>
+              <label class="cg-switch-wrap" style="margin-top:6px;">
+                <input type="checkbox" id="evObligatoria">
+                <span class="cg-switch-slider"></span>
+                <span class="cg-switch-text" id="evObligatoriaText">No</span>
+              </label>
+            </div>
+            <div class="cg-field-group">
+              <label for="evEstatus">Estatus <span class="cg-req">*</span></label>
+              <select id="evEstatus" class="cg-select">
+                <option value="ACTIVO">ACTIVO</option>
+                <option value="EN_REVISION">EN_REVISION</option>
+                <option value="INACTIVO">INACTIVO</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="cg-btn-save">Guardar Tipo de Evento</button>
+        </form>
+      </section>
+
+      <section class="cg-crud-list-panel">
+        <h2 class="cg-panel-heading">Listado de Tipos de Evento</h2>
+
+        <div class="cg-filter-bar">
+          <div class="cg-filter-col cg-filter-search">
+            <input type="text" id="searchInput" class="cg-search-input" placeholder="Buscar por código, nombre, categoría o plantilla...">
+          </div>
+          <div class="cg-segmented-filter">
+            <button type="button" class="cg-seg-btn is-active" data-status-filter="ALL">Todos</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="ACTIVO">Activos</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="CRITICO_ALTO">Críticos / Altos</button>
+            <button type="button" class="cg-seg-btn" data-status-filter="EN_REVISION">Revisión</button>
+          </div>
+        </div>
+
+        <div class="cg-table-wrap">
+          <table class="cg-crud-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Código / Categoría</th>
+                <th>Plantilla / Prioridad</th>
+                <th class="th-center">Vigencia / Estatus</th>
+                <th class="th-center">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="notifTableBody">
+              {{#each eventos}}
+                <tr data-status="{{estatus}}" data-alta="{{#if es_prioridad_alta}}1{{else}}0{{/if}}">
+                  <td class="cg-col-id">#{{tipo_evento_id}}</td>
+                  <td>
+                    <strong>{{codigo_evento}}</strong><br>
+                    <small class="cg-muted">{{categoria_evento}} • {{nombre_evento}}</small>
+                  </td>
+                  <td>
+                    <strong>{{nivel_prioridad}}</strong> • {{titulo_template}}<br>
+                    <small class="cg-muted">{{cuerpo_corto}}</small>
+                  </td>
+                  <td class="th-center">
+                    <span class="cg-badge badge-{{estado_slug}}">{{estatus}}</span><br>
+                    <small class="cg-muted">{{dias_vigencia_default}} días</small>
+                  </td>
+                  <td class="th-center">
+                    <div class="cg-row-actions">
+                      <button type="button" class="cg-action-btn" data-action="edit" data-id="{{tipo_evento_id}}">
+                        <i class="fa fa-pencil-square-o"></i><span>Editar</span>
+                      </button>
+                      <button type="button" class="cg-action-btn" data-action="{{#if es_activo}}deactivate{{else}}activate{{/if}}" data-id="{{tipo_evento_id}}">
+                        <i class="fa {{#if es_activo}}fa-times-circle-o{{else}}fa-check-circle-o{{/if}}"></i>
+                        <span>{{#if es_activo}}Inactivar{{else}}Activar{{/if}}</span>
+                      </button>
+                      <button type="button" class="cg-action-btn" data-action="delete" data-id="{{tipo_evento_id}}">
+                        <i class="fa fa-trash-o"></i><span>Eliminar</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              {{/each}}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="/js/cruds/notificaciones.js"></script>

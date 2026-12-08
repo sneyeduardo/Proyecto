@@ -1,0 +1,95 @@
+<link rel="stylesheet" href="/css/paginas-publicas.css">
+
+<main class="cg-pub-wrapper cg-news-page">
+  <div class="cg-dir-banner">
+    <h1>Noticias, Novedades y Blog Técnico ConstruGuía</h1>
+  </div>
+
+  <section class="cg-dir-filter-card" style="margin-top:14px;">
+    <form method="GET" action="/noticias" class="cg-sup-filter-row">
+      <input type="text" name="q" class="cg-dir-pill-input cg-sup-search" value="{{filtros.q}}" placeholder="Buscar noticias, guías técnicas, normativas...">
+      <select name="categoria" class="cg-dir-pill-select">
+        <option value="">Todas las categorías</option>
+        {{#each categorias}}
+          <option value="{{slug_categoria}}" {{#if activa}}selected{{/if}}>{{nombre_categoria}} ({{total_articulos_publicados}})</option>
+        {{/each}}
+      </select>
+      <select name="etiqueta" class="cg-dir-pill-select">
+        <option value="">Todas las etiquetas</option>
+        {{#each etiquetas}}
+          <option value="{{slug_etiqueta}}" {{#if activa}}selected{{/if}}>#{{nombre_etiqueta}}</option>
+        {{/each}}
+      </select>
+      <button type="submit" class="cg-dir-btn-red">Buscar</button>
+      <a href="/noticias" class="cg-dir-link-clear">Limpiar</a>
+    </form>
+  </section>
+
+  <div class="cg-news-layout">
+    <section class="cg-news-main">
+      {{#if hayArticulos}}
+        <div class="cg-news-cards-grid">
+          {{#each articulos}}
+            <article class="cg-news-card">
+              <a href="/noticias/{{slug_url}}" class="cg-news-thumb">
+                <img src="{{imagen_portada_url}}" alt="{{titulo}}">
+                <span class="cg-news-cat-pill" style="background:{{color_badge_hex}};">{{nombre_categoria}}</span>
+                {{#if es_ultima_hora_bool}}
+                  <span class="cg-news-urgent-pill">ÚLTIMA HORA</span>
+                {{/if}}
+                {{#if tiene_video}}
+                  <span class="cg-news-video-pill"><i class="fa fa-play"></i> {{#if duracion_fmt}}{{duracion_fmt}}{{else}}Video{{/if}}</span>
+                {{/if}}
+              </a>
+
+              <div class="cg-news-card-body">
+                <div class="cg-news-meta">
+                  <span>{{tipo_contenido}}</span> • <span>{{fecha_fmt}}</span> • <span>{{tiempo_lectura_min}} min</span>
+                </div>
+                <h2><a href="/noticias/{{slug_url}}">{{titulo}}</a></h2>
+                <p>{{resumen_extracto}}</p>
+                <div class="cg-news-card-foot">
+                  <span><i class="fa fa-user-o"></i> {{autor_nombre}}</span>
+                  <a href="/noticias/{{slug_url}}" class="cg-news-readmore">Leer nota →</a>
+                </div>
+              </div>
+            </article>
+          {{/each}}
+        </div>
+      {{else}}
+        <div class="cg-pub-empty">
+          <i class="fa fa-newspaper-o"></i>
+          <p>Aún no hay publicaciones con estos criterios. Publica el primer artículo desde <a href="/cruds/noticias-articulos">/cruds/noticias-articulos</a>.</p>
+        </div>
+      {{/if}}
+    </section>
+
+    <aside class="cg-news-sidebar">
+      <div class="cg-news-side-box">
+        <h3>Categorías</h3>
+        <ul class="cg-news-cat-list">
+          {{#each categorias}}
+            <li>
+              <a href="/noticias?categoria={{slug_categoria}}">
+                <span><i class="fa fa-circle" style="color:{{color_badge_hex}};font-size:9px;"></i> {{nombre_categoria}}</span>
+                <strong>{{total_articulos_publicados}}</strong>
+              </a>
+            </li>
+          {{/each}}
+        </ul>
+      </div>
+
+      <div class="cg-news-side-box">
+        <h3>Más Leídas</h3>
+        <div class="cg-news-trending">
+          {{#each masLeidas}}
+            <a href="/noticias/{{slug_url}}" class="cg-news-trend-item">
+              <strong>{{titulo}}</strong>
+              <small>{{nombre_categoria}} • {{total_vistas}} vistas</small>
+            </a>
+          {{/each}}
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
