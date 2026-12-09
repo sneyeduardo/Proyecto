@@ -338,7 +338,7 @@ const CRUDS_GRUPOS = Object.freeze([
       { label: 'Artículos y Reportajes', href: '/cruds/noticias-articulos', activo: true },
       { label: 'Portal Público ↗', href: '/noticias', activo: true },
     ],
-  },
+  }, 
 ]);
 
 const getConfig = (entidad) => CATALOGOS_CONFIG[String(entidad || '').toLowerCase()] || null;

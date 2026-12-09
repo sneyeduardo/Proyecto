@@ -1,0 +1,38 @@
+<link rel="stylesheet" href="/css/paginas-publicas.css">
+
+<main class="cg-pub-wrapper" style="max-width: 960px; margin: 24px auto 48px; padding: 0 18px;">
+  <div class="cg-dir-banner" style="margin-bottom: 18px;">
+    <h1>{{doc.titulo}}</h1>
+  </div>
+
+  <article style="background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:26px 28px; box-shadow:0 3px 14px rgba(15,23,42,0.05);">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding-bottom:14px; margin-bottom:18px; border-bottom:1px solid #e2e8f0;">
+      <span style="font-size:12.5px; font-weight:700; color:#152b54;">Versión {{doc.version}} • Vigente desde {{doc.fechaVigencia}}</span>
+      <div style="display:flex; gap:10px; font-size:12.5px; font-weight:700;">
+        <a href="/legal/confidencialidad" style="color:{{#if esConfidencialidad}}#dc2626{{else}}#152b54{{/if}}; text-decoration:none;">Confidencialidad</a>
+        <span style="color:#cbd5e1;">|</span>
+        <a href="/legal/privacidad" style="color:{{#unless esConfidencialidad}}#dc2626{{else}}#152b54{{/unless}}; text-decoration:none;">Privacidad</a>
+      </div>
+    </div>
+
+    <p style="font-size:14.5px; color:#334155; line-height:1.6; margin:0 0 20px;">{{doc.resumen}}</p>
+
+    {{#if doc.contenidoHtml}}
+      <div style="font-size:14.5px; color:#1e293b; line-height:1.7;">
+        {{{doc.contenidoHtml}}}
+      </div>
+    {{else}}
+      {{#each doc.secciones}}
+        <section style="margin-bottom:18px;">
+          <h2 style="margin:0 0 6px; font-size:16.5px; font-weight:800; color:#0b1644;">{{titulo}}</h2>
+          <p style="margin:0; font-size:14px; color:#475569; line-height:1.65;">{{texto}}</p>
+        </section>
+      {{/each}}
+    {{/if}}
+
+    <div style="margin-top:24px; padding-top:16px; border-top:1px solid #e2e8f0; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+      <a href="/contactanos" style="color:#dc2626; font-weight:700; font-size:13px; text-decoration:none;">¿Dudas legales? Contáctanos →</a>
+      <a href="/cruds/documentos-legales" style="color:#152b54; font-weight:700; font-size:13px; text-decoration:none;">Administrar en CRUD Documentos Legales →</a>
+    </div>
+  </article>
+</main>

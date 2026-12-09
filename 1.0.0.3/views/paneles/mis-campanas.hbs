@@ -1,0 +1,47 @@
+<link rel="stylesheet" href="/css/paneles-perfil.css">
+<link rel="stylesheet" href="/css/banner-campanas.css">
+
+<main class="cg-panel-wrapper">
+  <div class="cg-panel-container">
+    <div class="bc-client-top">
+      <a href="{{urlVolver}}" class="cg-panel-back-btn">
+        <i class="fa fa-arrow-left"></i>
+        <span>Volver a Mi Panel</span>
+      </a>
+      <span class="cg-panel-status-pill">
+        <i class="fa fa-lock"></i>
+        <span>Modo Consulta (Solo Lectura) • Administrado por ConstruGuía</span>
+      </span>
+    </div>
+
+    <div class="bc-client-header">
+      <div>
+        <h1 class="cg-panel-main-title">Mis Campañas Publicitarias en Banner</h1>
+        <p class="cg-panel-subtitle">Consulta tus campañas activas, programación horaria y métricas de impacto incluidas en tu suscripción.</p>
+      </div>
+      <div class="bc-quota-card">
+        <strong>{{planResumen.nombrePlan}} ({{planResumen.estado}})</strong>
+        <span>Cupo anual: <strong>{{planResumen.campanasUsadas}} / {{planResumen.campanasIncluidas}}</strong> campañas usadas ({{planResumen.disponibles}} disponibles)</span>
+      </div>
+    </div>
+
+    <section class="bc-client-grid">
+      {{#each campanas}}
+        <article class="bc-client-item">
+          <div class="bc-client-item-head">
+            <span class="cg-mono">{{codigo}}</span>
+            <span class="bc-badge bc-badge--{{estatusVariante}}">{{estatus}}</span>
+          </div>
+          <h3>{{nombreCampana}}</h3>
+          <p class="bc-client-meta"><i class="fa fa-calendar"></i> Vigencia: {{vigencia}}</p>
+          <p class="bc-client-meta"><i class="fa fa-clock-o"></i> Horario: {{horariosResumen}}</p>
+          <p class="bc-client-meta"><i class="fa fa-film"></i> Pieza: {{especificacion}}</p>
+          <div class="bc-client-metrics">
+            <span>{{impresionesTexto}}</span>
+            <span>{{clicsTexto}}</span>
+          </div>
+        </article>
+      {{/each}}
+    </section>
+  </div>
+</main>

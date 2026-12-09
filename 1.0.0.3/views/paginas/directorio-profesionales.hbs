@@ -2,9 +2,12 @@
 
 <main class="cg-pub-wrapper" data-pagina="directorio-profesionales">
   <div class="cg-pub-container">
+    <div class="cg-pub-container">
     <div class="cg-pub-banner">
       <h1 class="cg-pub-banner-title">{{tituloDirectorio}}</h1>
     </div>
+
+    {{> banner-ads}}
 
     <section class="cg-dir-filters" aria-label="Filtros del directorio de profesionales">
       <form method="GET" action="/directorio/profesionales" id="dirFilterForm" class="cg-dir-filters-form">

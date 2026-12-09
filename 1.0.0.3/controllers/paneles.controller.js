@@ -65,12 +65,7 @@ async function verificarEstadoMaestros() {
     }
 
     if (pendientes.length === 0) {
-      return {
-        visible: true,
-        actualizados: true,
-        texto: 'Maestros del Sistema Actualizados',
-        pendientes: [],
-      };
+      return { visible: true, actualizados: true, texto: 'Maestros del Sistema Actualizados', pendientes: [] };
     }
     return {
       visible: true,
@@ -78,19 +73,13 @@ async function verificarEstadoMaestros() {
       texto: `Faltan ${pendientes.length} maestros por cargar`,
       pendientes,
     };
-  } catch (err) {
-    console.error('Aviso verificarEstadoMaestros:', err.message);
-    return {
-      visible: true,
-      actualizados: true,
-      texto: 'Maestros del Sistema Actualizados',
-      pendientes: [],
-    };
+  } catch {
+    return { visible: true, actualizados: true, texto: 'Maestros del Sistema Actualizados', pendientes: [] };
   }
 }
 
 async function obtenerContextoUsuarioApp(req, res) {
-  const usuarioSesion = req.usuario || res.locals.usuario || null;
+  const usuarioSesion = req.user || res.locals.user || req.usuario || res.locals.usuario || null;
   const [estadoMaestros, empresaRes] = await Promise.all([
     verificarEstadoMaestros(),
     pool
@@ -99,14 +88,11 @@ async function obtenerContextoUsuarioApp(req, res) {
   ]);
 
   const empRow = empresaRes?.[0]?.[0];
-  const nombreEmpresa = empRow?.nombre_comercial || empRow?.razon_social || 'ConstruGuía';
+  const nombreEmpresa = empRow?.nombre_comercial || empRow?.razon_social || 'Constructora Andes C.A.';
   const nombreUsuario = usuarioSesion?.nombre_mostrar || 'Admin. Sistema ConstruGuía';
 
   return {
-    referencia: {
-      nombreCorto: nombreEmpresa,
-      iniciales: getInitials(nombreEmpresa),
-    },
+    referencia: { nombreCorto: nombreEmpresa, iniciales: getInitials(nombreEmpresa) },
     usuario: {
       nombre: nombreUsuario,
       rolNombre: usuarioSesion?.tipo_usuario || 'Administrador del Sistema',
@@ -125,45 +111,31 @@ async function obtenerContextoUsuarioApp(req, res) {
    1. PANEL DE ACTOR JURÍDICO (/panel/juridico)
    ============================================================================ */
 async function renderPanelJuridico(req, res) {
-  const usuarioSesion = req.usuario || res.locals.usuario || null;
+  const usuarioSesion = req.user || res.locals.user || req.usuario || res.locals.usuario || null;
   const actorQueryId = Number(req.query.actor_id || usuarioSesion?.actor_id) || 0;
 
-  let empresa = {
-    nombre: 'ConstruGuía Empresa',
-    nombreCorto: 'ConstruGuía',
-    rif: 'Sin RIF',
-  };
+  let empresa = { nombre: 'Constructora Andes C.A.', nombreCorto: 'Constructora Andes C.A.', rif: 'J-40123456-9' };
   let afiliado = {
-    nombre: usuarioSesion?.nombre_mostrar || 'Representante Afiliado',
+    nombre: usuarioSesion?.nombre_mostrar || 'Ing. Rafael Mendoza',
     tipo: 'AFILIADO',
-    actorId: '#—',
-    actorJuridicoId: '#—',
+    actorId: '#42',
+    actorJuridicoId: 'J-40123456-9',
     avatarUrl: '',
-    iniciales: getInitials(usuarioSesion?.nombre_mostrar || 'RA'),
+    iniciales: getInitials(usuarioSesion?.nombre_mostrar || 'RM'),
   };
 
   try {
     const [rows] = await pool.query(
       actorQueryId > 0
-        ? `SELECT cj.*, ac.estado_comercial
-           FROM clientes_juridicos cj
-           INNER JOIN actores_comerciales ac ON ac.actor_id = cj.actor_id
-           WHERE cj.actor_id = ? LIMIT 1`
-        : `SELECT cj.*, ac.estado_comercial
-           FROM clientes_juridicos cj
-           INNER JOIN actores_comerciales ac ON ac.actor_id = cj.actor_id
-           ORDER BY cj.actor_id DESC LIMIT 1`,
+        ? `SELECT cj.*, ac.estado_comercial FROM clientes_juridicos cj INNER JOIN actores_comerciales ac ON ac.actor_id = cj.actor_id WHERE cj.actor_id = ? LIMIT 1`
+        : `SELECT cj.*, ac.estado_comercial FROM clientes_juridicos cj INNER JOIN actores_comerciales ac ON ac.actor_id = cj.actor_id ORDER BY cj.actor_id DESC LIMIT 1`,
       actorQueryId > 0 ? [actorQueryId] : []
     );
 
     if (rows.length) {
       const r = rows[0];
       const nombreEmpresa = r.nombre_comercial || r.razon_social;
-      empresa = {
-        nombre: r.razon_social,
-        nombreCorto: nombreEmpresa,
-        rif: `${r.tipo_identificacion}-${r.numero_identificacion}`,
-      };
+      empresa = { nombre: r.razon_social, nombreCorto: nombreEmpresa, rif: `${r.tipo_identificacion}-${r.numero_identificacion}` };
       afiliado = {
         nombre: r.anu_persona_contacto || usuarioSesion?.nombre_mostrar || nombreEmpresa,
         tipo: 'AFILIADO',
@@ -173,8 +145,8 @@ async function renderPanelJuridico(req, res) {
         iniciales: getInitials(r.anu_persona_contacto || nombreEmpresa),
       };
     }
-  } catch (err) {
-    console.error('Aviso renderPanelJuridico:', err.message);
+  } catch {
+    // Modo Front con datos demo
   }
 
   const estadoMaestros = await verificarEstadoMaestros();
@@ -187,7 +159,7 @@ async function renderPanelJuridico(req, res) {
       icono: 'fa fa-user-o',
       colorAcento: '#dc2626',
       colorIcono: '#dc2626',
-      urlPrincipal: '/cruds/personas-juridicas',
+      urlPrincipal: '/panel/perfil/mi-perfil?tipo=juridico',
       colorFlecha: '#dc2626',
       enlacesInferiores: [
         { etiqueta: 'Cambio de Clave', url: '/cruds/usuarios', colorTexto: '#dc2626' },
@@ -201,7 +173,7 @@ async function renderPanelJuridico(req, res) {
       icono: 'fa fa-file-text-o',
       colorAcento: '#2563eb',
       colorIcono: '#2563eb',
-      urlPrincipal: '/cruds/suscripciones',
+      urlPrincipal: '/panel/perfil/actualizar-plan?tipo=juridico',
       colorFlecha: '#2563eb',
       enlacesInferiores: [
         { etiqueta: 'Planes', url: '/cruds/planes', colorTexto: '#2563eb' },
@@ -215,7 +187,7 @@ async function renderPanelJuridico(req, res) {
       icono: 'fa fa-shopping-cart',
       colorAcento: '#dc2626',
       colorIcono: '#111827',
-      urlPrincipal: '/cruds/marketplace',
+      urlPrincipal: '/panel/perfil/marketplace?tipo=juridico',
       colorFlecha: '#dc2626',
       enlacesInferiores: [
         { etiqueta: 'Productos', url: '/cruds/productos', colorTexto: '#dc2626' },
@@ -229,7 +201,7 @@ async function renderPanelJuridico(req, res) {
       icono: 'fa fa-bell-o',
       colorAcento: '#4b5563',
       colorIcono: '#111827',
-      urlPrincipal: '/cruds/notif-panel',
+      urlPrincipal: '/panel/perfil/notificaciones?tipo=juridico',
       colorFlecha: '#111827',
       enlacesInferiores: [
         { etiqueta: 'Eventos', url: '/cruds/notif-eventos', colorTexto: '#111827' },
@@ -243,7 +215,7 @@ async function renderPanelJuridico(req, res) {
       icono: 'fa fa-heart-o',
       colorAcento: '#dc2626',
       colorIcono: '#dc2626',
-      urlPrincipal: '/cruds/fav-panel',
+      urlPrincipal: '/panel/perfil/favoritos?tipo=juridico',
       colorFlecha: '#dc2626',
       enlacesInferiores: [
         { etiqueta: 'Reglas', url: '/cruds/fav-reglas', colorTexto: '#dc2626' },
@@ -257,10 +229,10 @@ async function renderPanelJuridico(req, res) {
       icono: 'fa fa-comment-o',
       colorAcento: '#2563eb',
       colorIcono: '#2563eb',
-      urlPrincipal: '/cruds/contacto-tickets',
+      urlPrincipal: '/panel/perfil/canales?tipo=juridico',
       colorFlecha: '#2563eb',
       enlacesInferiores: [
-        { etiqueta: 'Canales', url: '/contactanos', colorTexto: '#2563eb' },
+        { etiqueta: 'Canales', url: '/panel/perfil/canales?tipo=juridico', colorTexto: '#2563eb' },
         { etiqueta: 'Tickets', url: '/cruds/contacto-tickets', colorTexto: '#2563eb' },
       ],
     },
@@ -271,11 +243,24 @@ async function renderPanelJuridico(req, res) {
       icono: 'fa fa-book',
       colorAcento: '#374151',
       colorIcono: '#111827',
-      urlPrincipal: '/cruds/noticias-etiquetas',
+      urlPrincipal: '/panel/perfil/blogs?tipo=juridico',
       colorFlecha: '#111827',
       enlacesInferiores: [
         { etiqueta: 'Etiquetas', url: '/cruds/noticias-etiquetas', colorTexto: '#111827' },
         { etiqueta: 'Artículos', url: '/cruds/noticias-articulos', colorTexto: '#111827' },
+      ],
+    },
+    {
+      clave: 'mis_campanas',
+      titulo: 'Mis Campañas Banner',
+      descripcion: 'Consulta tus campañas publicitarias activas y programación horaria (solo lectura)',
+      icono: 'fa fa-bullhorn',
+      colorAcento: '#152b54',
+      colorIcono: '#152b54',
+      urlPrincipal: '/panel/mis-campanas?origen=juridico',
+      colorFlecha: '#152b54',
+      enlacesInferiores: [
+        { etiqueta: 'Ver Mis Campañas', url: '/panel/mis-campanas?origen=juridico', colorTexto: '#152b54' },
       ],
     },
   ];
@@ -295,31 +280,25 @@ async function renderPanelJuridico(req, res) {
    2. PANEL DE PERSONA NATURAL (/panel/natural)
    ============================================================================ */
 async function renderPanelNatural(req, res) {
-  const usuarioSesion = req.usuario || res.locals.usuario || null;
+  const usuarioSesion = req.user || res.locals.user || req.usuario || res.locals.usuario || null;
   const actorQueryId = Number(req.query.actor_id || usuarioSesion?.actor_id) || 0;
 
-  let referencia = { nombreCorto: 'ConstruGuía' };
+  let referencia = { nombreCorto: 'Constructora Andes C.A.' };
   let usuario = {
-    nombre: usuarioSesion?.nombre_mostrar || 'Profesional ConstruGuía',
+    nombre: usuarioSesion?.nombre_mostrar || 'Ing. Luis Herrera',
     tipo: 'Persona Natural',
-    actorId: '#—',
-    profesion: 'Profesional / Técnico',
-    especialidad: 'Construcción e Ingeniería',
+    actorId: '#108',
+    profesion: 'Ingeniero Civil',
+    especialidad: 'Estructuras y Obras',
     avatarUrl: '',
-    iniciales: getInitials(usuarioSesion?.nombre_mostrar || 'PC'),
+    iniciales: getInitials(usuarioSesion?.nombre_mostrar || 'LH'),
   };
 
   try {
     const [rows] = await pool.query(
       actorQueryId > 0
-        ? `SELECT cn.*, c.descripcion AS categoria_nombre
-           FROM clientes_naturales cn
-           LEFT JOIN categoria c ON c.categoria_id = cn.categoria_id
-           WHERE cn.actor_id = ? LIMIT 1`
-        : `SELECT cn.*, c.descripcion AS categoria_nombre
-           FROM clientes_naturales cn
-           LEFT JOIN categoria c ON c.categoria_id = cn.categoria_id
-           ORDER BY cn.actor_id DESC LIMIT 1`,
+        ? `SELECT cn.*, c.descripcion AS categoria_nombre FROM clientes_naturales cn LEFT JOIN categoria c ON c.categoria_id = cn.categoria_id WHERE cn.actor_id = ? LIMIT 1`
+        : `SELECT cn.*, c.descripcion AS categoria_nombre FROM clientes_naturales cn LEFT JOIN categoria c ON c.categoria_id = cn.categoria_id ORDER BY cn.actor_id DESC LIMIT 1`,
       actorQueryId > 0 ? [actorQueryId] : []
     );
 
@@ -336,8 +315,8 @@ async function renderPanelNatural(req, res) {
         iniciales: getInitials(nombreCompleto),
       };
     }
-  } catch (err) {
-    console.error('Aviso renderPanelNatural:', err.message);
+  } catch {
+    // Modo Front con datos demo
   }
 
   const estadoMaestros = await verificarEstadoMaestros();
@@ -350,7 +329,7 @@ async function renderPanelNatural(req, res) {
       icono: 'fa fa-user-o',
       colorAcento: '#dc2626',
       colorIcono: '#dc2626',
-      urlPrincipal: '/cruds/personas-naturales',
+      urlPrincipal: '/panel/perfil/mi-perfil?tipo=natural',
       colorFlecha: '#dc2626',
       enlacesInferiores: [
         { etiqueta: 'Cambio de Clave', url: '/cruds/usuarios', colorTexto: '#dc2626' },
@@ -364,7 +343,7 @@ async function renderPanelNatural(req, res) {
       icono: 'fa fa-file-text-o',
       colorAcento: '#2563eb',
       colorIcono: '#2563eb',
-      urlPrincipal: '/cruds/suscripciones',
+      urlPrincipal: '/panel/perfil/actualizar-plan?tipo=natural',
       colorFlecha: '#2563eb',
       enlacesInferiores: [
         { etiqueta: 'Planes', url: '/cruds/planes', colorTexto: '#2563eb' },
@@ -378,7 +357,7 @@ async function renderPanelNatural(req, res) {
       icono: 'fa fa-bell-o',
       colorAcento: '#152b54',
       colorIcono: '#152b54',
-      urlPrincipal: '/cruds/notif-panel',
+      urlPrincipal: '/panel/perfil/notificaciones?tipo=natural',
       colorFlecha: '#152b54',
       enlacesInferiores: [
         { etiqueta: 'Eventos', url: '/cruds/notif-eventos', colorTexto: '#152b54' },
@@ -392,7 +371,7 @@ async function renderPanelNatural(req, res) {
       icono: 'fa fa-bookmark-o',
       colorAcento: '#4b5563',
       colorIcono: '#111827',
-      urlPrincipal: '/cruds/fav-panel',
+      urlPrincipal: '/panel/perfil/favoritos?tipo=natural',
       colorFlecha: '#111827',
       enlacesInferiores: [
         { etiqueta: 'Reglas', url: '/cruds/fav-reglas', colorTexto: '#111827' },
@@ -406,10 +385,10 @@ async function renderPanelNatural(req, res) {
       icono: 'fa fa-comment-o',
       colorAcento: '#dc2626',
       colorIcono: '#dc2626',
-      urlPrincipal: '/contactanos',
+      urlPrincipal: '/panel/perfil/canales?tipo=natural',
       colorFlecha: '#dc2626',
       enlacesInferiores: [
-        { etiqueta: 'Canales', url: '/contactanos', colorTexto: '#dc2626' },
+        { etiqueta: 'Canales', url: '/panel/perfil/canales?tipo=natural', colorTexto: '#dc2626' },
       ],
     },
     {
@@ -419,11 +398,24 @@ async function renderPanelNatural(req, res) {
       icono: 'fa fa-book',
       colorAcento: '#374151',
       colorIcono: '#111827',
-      urlPrincipal: '/cruds/noticias-etiquetas',
+      urlPrincipal: '/panel/perfil/blogs?tipo=natural',
       colorFlecha: '#111827',
       enlacesInferiores: [
         { etiqueta: 'Etiquetas', url: '/cruds/noticias-etiquetas', colorTexto: '#111827' },
         { etiqueta: 'Artículos', url: '/cruds/noticias-articulos', colorTexto: '#111827' },
+      ],
+    },
+    {
+      clave: 'mis_campanas',
+      titulo: 'Mis Campañas Banner',
+      descripcion: 'Consulta tus campañas publicitarias activas y programación horaria (solo lectura)',
+      icono: 'fa fa-bullhorn',
+      colorAcento: '#152b54',
+      colorIcono: '#152b54',
+      urlPrincipal: '/panel/mis-campanas?origen=natural',
+      colorFlecha: '#152b54',
+      enlacesInferiores: [
+        { etiqueta: 'Ver Mis Campañas', url: '/panel/mis-campanas?origen=natural', colorTexto: '#152b54' },
       ],
     },
   ];
@@ -440,7 +432,316 @@ async function renderPanelNatural(req, res) {
 }
 
 /* ============================================================================
-   3. PANEL PRINCIPAL — USUARIO DE LA APLICACIÓN (/panel/usuario-app)
+   3. SUBPANELES DE BOTONES DE PERFIL (/panel/perfil/:seccion?tipo=natural|juridico)
+   ============================================================================ */
+const SUBPANELES_ACTOR = {
+  'mi-perfil': {
+    titulo: 'Mi Perfil — Seguridad y Datos de Cuenta',
+    soloJuridica: false,
+    gridClass: 'cg-grid-3',
+    tarjetas: (esJuridico) => [
+      {
+        titulo: 'Editar Datos de Perfil',
+        descripcion: esJuridico
+          ? 'Actualiza razón social, logotipo, ubicación, rubros y persona de contacto'
+          : 'Actualiza datos personales, profesión, especialidad, disponibilidad y foto',
+        icono: 'fa fa-id-card-o',
+        colorAcento: '#dc2626',
+        colorIcono: '#dc2626',
+        url: esJuridico ? '/cruds/personas-juridicas' : '/cruds/personas-naturales',
+        textoEnlace: 'Editar Perfil',
+        colorEnlace: '#dc2626',
+      },
+      {
+        titulo: 'Cambio de Clave y Seguridad',
+        descripcion: 'Gestiona contraseña, autenticación OTP y sesiones activas de tu cuenta',
+        icono: 'fa fa-key',
+        colorAcento: '#1d4ed8',
+        colorIcono: '#1d4ed8',
+        url: '/cruds/usuarios',
+        textoEnlace: 'Gestionar Seguridad',
+        colorEnlace: '#1d4ed8',
+      },
+      {
+        titulo: esJuridico ? 'Sucursales y Vínculos' : 'Publicidad y Destacado ADS',
+        descripcion: esJuridico
+          ? 'Administra sedes comerciales y representantes vinculados a la empresa'
+          : 'Consulta tu presencia destacada y anuncios en el directorio de profesionales',
+        icono: esJuridico ? 'fa fa-building-o' : 'fa fa-star-o',
+        colorAcento: '#152b54',
+        colorIcono: '#152b54',
+        url: esJuridico ? '/cruds/sucursales-juridicas' : '/cruds/personas-naturales-ads',
+        textoEnlace: esJuridico ? 'Gestionar Sucursales' : 'Ver Destacado ADS',
+        colorEnlace: '#152b54',
+      },
+    ],
+  },
+  'actualizar-plan': {
+    titulo: 'Actualizar Plan — Suscripción y Normativas',
+    soloJuridica: false,
+    gridClass: 'cg-grid-3',
+    tarjetas: () => [
+      {
+        titulo: 'Planes de Afiliación',
+        descripcion: 'Compara planes disponibles, beneficios y cupos de campañas publicitarias Gold',
+        icono: 'fa fa-file-text-o',
+        colorAcento: '#dc2626',
+        colorIcono: '#dc2626',
+        url: '/cruds/planes',
+        textoEnlace: 'Ver Planes',
+        colorEnlace: '#dc2626',
+      },
+      {
+        titulo: 'Mi Suscripción Vigente',
+        descripcion: 'Consulta estatus de afiliación, fechas de vigencia y renovaciones',
+        icono: 'fa fa-check-square-o',
+        colorAcento: '#1d4ed8',
+        colorIcono: '#1d4ed8',
+        url: '/cruds/suscripciones',
+        textoEnlace: 'Gestionar Suscripción',
+        colorEnlace: '#1d4ed8',
+      },
+      {
+        titulo: 'Acuerdos Legales',
+        descripcion: 'Consulta términos de servicio, confidencialidad y firmas digitales vigentes',
+        icono: 'fa fa-balance-scale',
+        colorAcento: '#152b54',
+        colorIcono: '#152b54',
+        url: '/cruds/documentos-legales',
+        textoEnlace: 'Ver Acuerdos Legales',
+        colorEnlace: '#152b54',
+      },
+    ],
+  },
+  marketplace: {
+    titulo: 'MarketPlace — Catálogo Comercial (Solo Persona Jurídica)',
+    soloJuridica: true,
+    gridClass: 'cg-grid-3',
+    tarjetas: () => [
+      {
+        titulo: 'Productos e Inventario',
+        descripcion: 'Administra catálogo de materiales, fichas técnicas, precios y disponibilidad',
+        icono: 'fa fa-cubes',
+        colorAcento: '#dc2626',
+        colorIcono: '#dc2626',
+        url: '/cruds/productos',
+        textoEnlace: 'Gestionar Productos',
+        colorEnlace: '#dc2626',
+      },
+      {
+        titulo: 'Vitrina Marketplace',
+        descripcion: 'Configura tu tienda comercial y publicación de productos en el portal',
+        icono: 'fa fa-shopping-bag',
+        colorAcento: '#1d4ed8',
+        colorIcono: '#1d4ed8',
+        url: '/cruds/marketplace',
+        textoEnlace: 'Gestionar Marketplace',
+        colorEnlace: '#1d4ed8',
+      },
+      {
+        titulo: 'Stock por Sucursal',
+        descripcion: 'Controla existencias por sede comercial y precios en tiempo real',
+        icono: 'fa fa-industry',
+        colorAcento: '#152b54',
+        colorIcono: '#152b54',
+        url: '/cruds/productos-stock-sucursal',
+        textoEnlace: 'Gestionar Stock',
+        colorEnlace: '#152b54',
+      },
+    ],
+  },
+  notificaciones: {
+    titulo: 'Notificaciones — Alertas y Preferencias',
+    soloJuridica: false,
+    gridClass: 'cg-grid-3',
+    tarjetas: () => [
+      {
+        titulo: 'Bandeja de Notificaciones',
+        descripcion: 'Revisa alertas de la Pizarra Interactiva, cotizaciones y avisos del sistema',
+        icono: 'fa fa-bell-o',
+        colorAcento: '#dc2626',
+        colorIcono: '#dc2626',
+        url: '/cruds/notif-panel',
+        textoEnlace: 'Abrir Bandeja',
+        colorEnlace: '#dc2626',
+      },
+      {
+        titulo: 'Eventos Disparadores',
+        descripcion: 'Consulta los eventos automáticos habilitados para tu tipo de cuenta',
+        icono: 'fa fa-bolt',
+        colorAcento: '#1d4ed8',
+        colorIcono: '#1d4ed8',
+        url: '/cruds/notif-eventos',
+        textoEnlace: 'Ver Eventos',
+        colorEnlace: '#1d4ed8',
+      },
+      {
+        titulo: 'Preferencias de Actor',
+        descripcion: 'Configura canales de recepción (In-App / Email) y frecuencia de alertas',
+        icono: 'fa fa-sliders',
+        colorAcento: '#152b54',
+        colorIcono: '#152b54',
+        url: '/cruds/notif-preferencias',
+        textoEnlace: 'Configurar Preferencias',
+        colorEnlace: '#152b54',
+      },
+    ],
+  },
+  favoritos: {
+    titulo: 'Favoritos — Listas y Criterios Guardados',
+    soloJuridica: false,
+    gridClass: 'cg-grid-3',
+    tarjetas: () => [
+      {
+        titulo: 'Panel de Favoritos',
+        descripcion: 'Visualiza proveedores, profesionales y productos guardados en tus listas',
+        icono: 'fa fa-heart-o',
+        colorAcento: '#dc2626',
+        colorIcono: '#dc2626',
+        url: '/cruds/fav-panel',
+        textoEnlace: 'Abrir Favoritos',
+        colorEnlace: '#dc2626',
+      },
+      {
+        titulo: 'Reglas de Favoritos',
+        descripcion: 'Consulta límites y políticas vigentes para listas y seguimiento de ítems',
+        icono: 'fa fa-list-alt',
+        colorAcento: '#1d4ed8',
+        colorIcono: '#1d4ed8',
+        url: '/cruds/fav-reglas',
+        textoEnlace: 'Ver Reglas',
+        colorEnlace: '#1d4ed8',
+      },
+      {
+        titulo: 'Configuración de Actor',
+        descripcion: 'Personaliza organización de colecciones y alertas de cambio de precio',
+        icono: 'fa fa-cog',
+        colorAcento: '#152b54',
+        colorIcono: '#152b54',
+        url: '/cruds/fav-config-actor',
+        textoEnlace: 'Configurar Favoritos',
+        colorEnlace: '#152b54',
+      },
+    ],
+  },
+  canales: {
+    titulo: 'Contacto y Canales — Atención y Soporte',
+    soloJuridica: false,
+    gridClass: 'cg-grid-3',
+    tarjetas: () => [
+      {
+        titulo: 'Canales de Atención',
+        descripcion: 'Directorio de áreas de soporte técnico, comercial y afiliaciones',
+        icono: 'fa fa-comments-o',
+        colorAcento: '#dc2626',
+        colorIcono: '#dc2626',
+        url: '/cruds/contacto-tipos',
+        textoEnlace: 'Ver Canales',
+        colorEnlace: '#dc2626',
+      },
+      {
+        titulo: 'Mis Tickets de Soporte',
+        descripcion: 'Crea y haz seguimiento a tus solicitudes de atención en ConstruGuía',
+        icono: 'fa fa-ticket',
+        colorAcento: '#1d4ed8',
+        colorIcono: '#1d4ed8',
+        url: '/cruds/contacto-tickets',
+        textoEnlace: 'Gestionar Tickets',
+        colorEnlace: '#1d4ed8',
+      },
+      {
+        titulo: 'Formulario Contáctanos',
+        descripcion: 'Envía una consulta directa al equipo de operaciones del portal',
+        icono: 'fa fa-paper-plane-o',
+        colorAcento: '#152b54',
+        colorIcono: '#152b54',
+        url: '/contactanos',
+        textoEnlace: 'Ir a Contáctanos',
+        colorEnlace: '#152b54',
+      },
+    ],
+  },
+  blogs: {
+    titulo: 'Blogs — Artículos Técnicos y Taxonomía',
+    soloJuridica: false,
+    gridClass: 'cg-grid-3',
+    tarjetas: () => [
+      {
+        titulo: 'Etiquetas Temáticas',
+        descripcion: 'Explora y administra etiquetas de clasificación técnica del blog',
+        icono: 'fa fa-tag',
+        colorAcento: '#dc2626',
+        colorIcono: '#dc2626',
+        url: '/cruds/noticias-etiquetas',
+        textoEnlace: 'Gestionar Etiquetas',
+        colorEnlace: '#dc2626',
+      },
+      {
+        titulo: 'Artículos y Guías Técnicas',
+        descripcion: 'Redacta y consulta publicaciones especializadas del sector construcción',
+        icono: 'fa fa-book',
+        colorAcento: '#1d4ed8',
+        colorIcono: '#1d4ed8',
+        url: '/cruds/noticias-articulos',
+        textoEnlace: 'Gestionar Artículos',
+        colorEnlace: '#1d4ed8',
+      },
+      {
+        titulo: 'Ver Blog Público',
+        descripcion: 'Abre la vista pública de artículos, novedades y guías técnicas',
+        icono: 'fa fa-external-link',
+        colorAcento: '#152b54',
+        colorIcono: '#152b54',
+        url: '/noticias',
+        textoEnlace: 'Abrir Blog Público',
+        colorEnlace: '#152b54',
+      },
+    ],
+  },
+};
+
+async function renderSubpanelActor(req, res) {
+  const seccion = String(req.params.seccion || '').toLowerCase();
+  const cfg = SUBPANELES_ACTOR[seccion];
+  const tipo = String(req.query.tipo || '').toLowerCase() === 'natural' ? 'natural' : 'juridico';
+  const esJuridico = tipo === 'juridico';
+  const urlVolver = esJuridico ? '/panel/juridico' : '/panel/natural';
+
+  if (!cfg) return res.redirect(urlVolver);
+
+  const estadoMaestros = await verificarEstadoMaestros();
+  const identidad = esJuridico
+    ? {
+        nombreCorto: 'Constructora Andes C.A.',
+        nombreUsuario: 'Ing. Rafael Mendoza',
+        iniciales: 'RM',
+        subtitulo: 'Actor Jurídico • RIF J-40123456-9 • Actor #42',
+      }
+    : {
+        nombreCorto: 'ConstruGuía',
+        nombreUsuario: 'Ing. Luis Herrera',
+        iniciales: 'LH',
+        subtitulo: 'Persona Natural • Actor #108 • Ingeniero Civil',
+      };
+
+  const bloqueadoSoloJuridica = Boolean(cfg.soloJuridica && !esJuridico);
+
+  return res.render('paneles/subpanel-actor', {
+    title: `${cfg.titulo} | ConstruGuía`,
+    tituloPanel: cfg.titulo,
+    urlVolver,
+    textoVolver: esJuridico ? 'Volver a Panel Jurídico' : 'Volver a Panel Persona Natural',
+    identidad,
+    estadoMaestros,
+    bloqueadoSoloJuridica,
+    gridClass: cfg.gridClass,
+    tarjetas: bloqueadoSoloJuridica ? [] : cfg.tarjetas(esJuridico),
+    accesosFlotantes: ACCESOS_FLOTANTES,
+  });
+}
+
+/* ============================================================================
+   4. PANEL PRINCIPAL Y SUBPANELES — USUARIO DE LA APLICACIÓN (/panel/usuario-app)
    ============================================================================ */
 async function renderPanelUsuarioApp(req, res) {
   const ctx = await obtenerContextoUsuarioApp(req, res);
@@ -485,6 +786,20 @@ async function renderPanelUsuarioApp(req, res) {
       enlacesInferiores: [
         { etiqueta: 'Productos', url: '/cruds/productos', colorTexto: '#152b54' },
         { etiqueta: 'Marketplace', url: '/cruds/marketplace', colorTexto: '#152b54' },
+      ],
+    },
+    {
+      clave: 'publicidad_banner',
+      titulo: 'Campañas Publicitarias Banner',
+      descripcion: 'Banners del carrusel principal, programación horaria y moderación de planes Gold',
+      icono: 'fa fa-bullhorn',
+      colorAcento: '#dc2626',
+      colorIcono: '#dc2626',
+      urlPrincipal: '/panel/usuario-app/publicidad',
+      colorFlecha: '#dc2626',
+      enlacesInferiores: [
+        { etiqueta: 'Campañas', url: '/cruds/banner-campanas', colorTexto: '#dc2626' },
+        { etiqueta: 'Programación Horaria', url: '/cruds/banner-programacion', colorTexto: '#dc2626' },
       ],
     },
     {
@@ -544,9 +859,6 @@ async function renderPanelUsuarioApp(req, res) {
   });
 }
 
-/* ============================================================================
-   4. SUBPANELES — USUARIO DE LA APLICACIÓN (/panel/usuario-app/:seccion)
-   ============================================================================ */
 const SUBPANELES_USUARIO_APP = {
   maestros: {
     tituloPanel: 'Maestros del Sistema — Usuario de la Aplicación',
@@ -584,6 +896,16 @@ const SUBPANELES_USUARIO_APP = {
     modulos: [
       { clave: 'productos', titulo: 'Productos', descripcion: 'Gestión de catálogo de materiales, insumos, fichas técnicas y precios', icono: 'fa fa-cubes', colorAcento: '#152b54', colorIcono: '#152b54', url: '/cruds/productos', textoEnlace: 'Gestionar Productos', colorEnlace: '#152b54' },
       { clave: 'marketplace', titulo: 'Marketplace', descripcion: 'Administración de vitrina comercial, tiendas, ofertas y publicación', icono: 'fa fa-shopping-bag', colorAcento: '#dc2626', colorIcono: '#dc2626', url: '/cruds/marketplace', textoEnlace: 'Gestionar Marketplace', colorEnlace: '#dc2626' },
+    ],
+  },
+  publicidad: {
+    tituloPanel: 'Campañas Publicitarias Banner — Usuario de la Aplicación',
+    gridClass: 'cg-grid-3',
+    cardInlineHeader: false,
+    modulos: [
+      { clave: 'banner_campanas', titulo: 'Campañas Publicitarias', descripcion: 'Creación, moderación, piezas multimedia y métricas de banners del landing', icono: 'fa fa-bullhorn', colorAcento: '#dc2626', colorIcono: '#dc2626', url: '/cruds/banner-campanas', textoEnlace: 'Gestionar Campañas', colorEnlace: '#dc2626' },
+      { clave: 'banner_programacion', titulo: 'Programación Horaria', descripcion: 'Calendario semanal (lunes a domingo) y franjas horarias de exhibición', icono: 'fa fa-calendar', colorAcento: '#1d4ed8', colorIcono: '#1d4ed8', url: '/cruds/banner-programacion', textoEnlace: 'Gestionar Programación', colorEnlace: '#1d4ed8' },
+      { clave: 'personas_nat_ads', titulo: 'Personas Naturales con ADS', descripcion: 'Moderación de espacios patrocinados de profesionales en directorio', icono: 'fa fa-star', colorAcento: '#152b54', colorIcono: '#152b54', url: '/cruds/personas-naturales-ads', textoEnlace: 'Gestionar ADS Naturales', colorEnlace: '#152b54' },
     ],
   },
   notificaciones: {
@@ -647,6 +969,7 @@ async function renderSubpanelUsuarioApp(req, res) {
 module.exports = {
   renderPanelJuridico,
   renderPanelNatural,
+  renderSubpanelActor,
   renderPanelUsuarioApp,
   renderSubpanelUsuarioApp,
 };

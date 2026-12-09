@@ -1,0 +1,84 @@
+<link rel="stylesheet" href="/css/cruds.css">
+<link rel="stylesheet" href="/css/banner-campanas.css">
+
+<main class="cg-crud-wrapper">
+  <nav class="cg-crud-subnav">
+    {{#each navItems}}
+      <a href="{{href}}" class="cg-subnav-pill {{#if activo}}is-current{{/if}}">{{label}}</a>
+    {{/each}}
+  </nav>
+
+  <div class="cg-crud-container">
+    <div class="cg-crud-topbar">
+      <h1 class="cg-crud-topbar-title">Personas Naturales con ADS • Destacados Patrocinados en Directorio</h1>
+      <div class="cg-crud-topbar-actions">
+        <a href="/directorio/profesionales" class="cg-top-btn cg-btn-green" style="text-decoration:none;">Ver en Directorio ↗</a>
+      </div>
+    </div>
+
+    <div class="cg-crud-body-grid">
+      <section class="cg-crud-form-panel">
+        <h2 class="cg-panel-heading">Configuración de Destacado ADS</h2>
+        <form class="cg-crud-form" onsubmit="event.preventDefault(); alert('Destacado ADS guardado en vista previa Front.');">
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label>Actor Natural</label>
+              <input type="text" class="cg-text-input" value="#108 · Ing. Luis Herrera">
+            </div>
+            <div class="cg-field-group">
+              <label>Plan Asociado</label>
+              <input type="text" class="cg-readonly-input" value="Plan Gold Natural · Vigente" readonly>
+            </div>
+          </div>
+
+          <div class="cg-field-group">
+            <label>Titular Patrocinado en Directorio</label>
+            <input type="text" class="cg-text-input" value="Cálculo Estructural e Inspección de Obras Civiles">
+          </div>
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label>URL Banner / Pieza ADS</label>
+              <input type="text" class="cg-text-input cg-mono" value="/media/ads/natural-108.webp">
+            </div>
+            <div class="cg-field-group">
+              <label>Estatus ADS</label>
+              <select class="cg-select">
+                <option value="ACTIVA">ACTIVA</option>
+                <option value="PAUSADA">PAUSADA</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="cg-btn-save">Guardar Configuración ADS</button>
+        </form>
+      </section>
+
+      <section class="cg-crud-list-panel">
+        <h2 class="cg-panel-heading">Profesionales y Técnicos con ADS</h2>
+        <div class="cg-table-wrap">
+          <table class="cg-crud-table">
+            <thead>
+              <tr>
+                <th>Actor / Documento</th>
+                <th>Profesional / Especialidad</th>
+                <th>Mensaje ADS</th>
+                <th class="th-center">Estatus</th>
+              </tr>
+            </thead>
+            <tbody>
+              {{#each registros}}
+                <tr>
+                  <td class="cg-col-id">#{{id}}<br><small class="cg-muted">{{documento}}</small></td>
+                  <td><strong>{{nombre}}</strong><br><small class="cg-muted">{{especialidad}} • {{estado}}</small></td>
+                  <td>{{titularAds}}<br><small class="cg-muted">{{plan}}</small></td>
+                  <td class="th-center"><span class="bc-badge bc-badge--activa">{{estatus}}</span></td>
+                </tr>
+              {{/each}}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>

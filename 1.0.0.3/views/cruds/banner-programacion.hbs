@@ -1,0 +1,133 @@
+<link rel="stylesheet" href="/css/cruds.css">
+<link rel="stylesheet" href="/css/banner-campanas.css">
+
+<main class="cg-crud-wrapper" data-pub-modulo="banner-programacion">
+  <nav class="cg-crud-subnav">
+    {{#each navItems}}
+      <a href="{{href}}" class="cg-subnav-pill {{#if activo}}is-current{{/if}}">{{label}}</a>
+    {{/each}}
+  </nav>
+
+  <div class="cg-crud-container">
+    <div class="cg-crud-topbar">
+      <h1 class="cg-crud-topbar-title">Programación Horaria de Banner Publicitario • publicidad_banner_programacion</h1>
+      <div class="cg-crud-topbar-actions">
+        <button type="button" class="cg-top-btn cg-btn-green" id="btnPubNew">Nuevo Registro</button>
+        <button type="button" class="cg-top-btn cg-btn-gray" id="btnPubSave">Guardar Cambios</button>
+        <button type="button" class="cg-top-btn cg-btn-slate" id="btnPubDelete">Eliminar</button>
+      </div>
+    </div>
+
+    <div id="pubFeedback" class="cg-crud-feedback" role="alert" hidden></div>
+
+    <div class="cg-crud-body-grid">
+      <section class="cg-crud-form-panel">
+        <h2 class="cg-panel-heading">Registro / Edición de Franja Horaria</h2>
+
+        <form class="cg-crud-form" id="bannerProgForm" novalidate>
+          <input type="hidden" id="bpIdHidden" value="{{franjaInicial.id}}">
+
+          <div class="cg-field-group">
+            <label for="bpIdDisplay">ID Programación (programacion_id)</label>
+            <input type="text" id="bpIdDisplay" class="cg-readonly-input cg-mono" value="#{{franjaInicial.id}}" readonly>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="bpCampana">Campaña Publicitaria (campana_id · FK) <span class="cg-req">*</span></label>
+            <select id="bpCampana" class="cg-select" required>
+              {{#each campanasOpciones}}
+                <option value="{{codigo}}">{{etiqueta}}</option>
+              {{/each}}
+            </select>
+          </div>
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="bpDia">Día de la Semana (ISO-8601) <span class="cg-req">*</span></label>
+              <select id="bpDia" class="cg-select" required>
+                <option value="1">1 - Lunes</option>
+                <option value="2">2 - Martes</option>
+                <option value="3">3 - Miércoles</option>
+                <option value="4">4 - Jueves</option>
+                <option value="5">5 - Viernes</option>
+                <option value="6">6 - Sábado</option>
+                <option value="7">7 - Domingo</option>
+              </select>
+            </div>
+            <div class="cg-field-group">
+              <label for="bpEstatus">Estatus <span class="cg-req">*</span></label>
+              <select id="bpEstatus" class="cg-select">
+                <option value="ACTIVO">ACTIVO</option>
+                <option value="INACTIVO">INACTIVO</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label for="bpHoraInicio">Hora Inicio (TIME) <span class="cg-req">*</span></label>
+              <input type="time" step="1" id="bpHoraInicio" class="cg-text-input" value="{{franjaInicial.horaInicio}}" required>
+            </div>
+            <div class="cg-field-group">
+              <label for="bpHoraFin">Hora Fin (TIME) <span class="cg-req">*</span></label>
+              <input type="time" step="1" id="bpHoraFin" class="cg-text-input" value="{{franjaInicial.horaFin}}" required>
+            </div>
+          </div>
+
+          <div class="cg-field-group">
+            <label for="bpCreado">Creado en (creado_en)</label>
+            <input type="text" id="bpCreado" class="cg-readonly-input" value="{{franjaInicial.creadoEn}}" readonly>
+          </div>
+
+          <p class="bc-rule-box">
+            <i class="fa fa-info-circle"></i>
+            Regla: <code>hora_fin &gt; hora_inicio</code>. Clave única por campaña, día y franja horaria para evitar solapamientos.
+          </p>
+
+          <button type="submit" class="cg-btn-save">Guardar Franja Horaria</button>
+        </form>
+      </section>
+
+      <section class="cg-crud-list-panel">
+        <h2 class="cg-panel-heading">Listado de Franjas Horarias Programadas</h2>
+
+        <div class="cg-filter-bar">
+          <div class="cg-filter-col cg-filter-search">
+            <input type="text" id="pubSearchInput" class="cg-search-input" placeholder="Buscar campaña, día o horario...">
+          </div>
+          <div class="cg-segmented-filter">
+            <button type="button" class="cg-seg-btn is-active" data-pub-filter="ALL">Todos</button>
+            <button type="button" class="cg-seg-btn" data-pub-filter="ACTIVO">ACTIVO</button>
+            <button type="button" class="cg-seg-btn" data-pub-filter="INACTIVO">INACTIVO</button>
+          </div>
+        </div>
+
+        <div class="cg-table-wrap">
+          <table class="cg-crud-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Campaña (ID / Código)</th>
+                <th>Día de la Semana</th>
+                <th>Franja Horaria</th>
+                <th class="th-center">Estatus</th>
+                <th class="th-center">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="pubTableBody"></tbody>
+          </table>
+        </div>
+
+        <footer class="bc-pagination-bar">
+          <span id="pubCountSummary">Mostrando franjas</span>
+          <a href="/cruds/banner-campanas" class="bc-quick-link">
+            <i class="fa fa-bullhorn"></i> Volver a Campañas Publicitarias →
+          </a>
+        </footer>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script>window.__PUB_INITIAL__ = {{{franjasJson}}};</script>
+<script src="/js/cruds/banner-publicidad.js"></script>

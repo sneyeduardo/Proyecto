@@ -1,7 +1,6 @@
 <link rel="stylesheet" href="/css/header-usuario.css">
 
-<header class="cg-header">
-    <div class="cg-header__top">
+<header class="cg-header">    <div class="cg-header__top">
         <div class="cg-container cg-header__top-inner">
 
             <!-- Logo ConstruGuía (PNG) -->
@@ -75,28 +74,47 @@
                             </span>
                         </button>
 
-                        <div class="cg-user-dropdown" id="cgUserDropdown" hidden>
-                            <a href="{{headerUsuario.urlPanel}}" class="cg-user-dd-item">
-                                <i class="fa fa-th-large"></i>
-                                <span>Mi Panel de Control</span>
-                            </a>
-                            {{#if headerUsuario.esAdmin}}
-                                <a href="/cruds" class="cg-user-dd-item">
-                                    <i class="fa fa-database"></i>
-                                    <span>Hub de CRUDs</span>
-                                </a>
-                            {{/if}}
-                            <a href="/cruds/pizarra-solicitudes" class="cg-user-dd-item">
-                                <i class="fa fa-clipboard"></i>
-                                <span>Pizarra Interactiva</span>
-                            </a>
-                            <hr class="cg-user-dd-sep">
-                            <a href="#" id="cg-btn-logout" class="cg-user-dd-item is-danger">
-                                <i class="fa fa-sign-out"></i>
-                                <span>Cerrar sesión</span>
-                            </a>
-                        </div>
-                    </div>
+                        <div class="cg-user-dropdown" id="cgUserDropdown" role="menu" hidden>
+  <div class="cg-dd-head">
+    <div class="cg-dd-head-texts">
+      <strong class="cg-dd-name">{{headerUsuario.nombre}}</strong>
+      <span class="cg-dd-sub">
+        <i class="{{headerUsuario.iconoBadge}}" aria-hidden="true"></i>
+        <span>{{headerUsuario.subtituloTipo}}</span>
+        <span>•</span>
+        <span>{{headerUsuario.subtituloDetalle}}</span>
+      </span>
+    </div>
+    <i class="fa fa-chevron-down cg-dd-head-chev" aria-hidden="true"></i>
+  </div>
+
+  <hr class="cg-user-dd-sep">
+
+  <a href="{{headerUsuario.urlPanel}}" class="cg-user-dd-item" role="menuitem">
+    <span class="cg-dd-left"><i class="fa fa-user-o" aria-hidden="true"></i><span>Mi Perfil</span></span>
+    <i class="fa fa-chevron-right cg-dd-chev" aria-hidden="true"></i>
+  </a>
+
+  <a href="/faq" class="cg-user-dd-item" role="menuitem">
+    <span class="cg-dd-left"><i class="fa fa-question-circle-o" aria-hidden="true"></i><span>Preguntas</span></span>
+    <i class="fa fa-chevron-right cg-dd-chev" aria-hidden="true"></i>
+  </a>
+
+  {{#if headerUsuario.esAdmin}}
+    <a href="/cruds" class="cg-user-dd-item" role="menuitem">
+      <span class="cg-dd-left"><i class="fa fa-database" aria-hidden="true"></i><span>Hub de CRUDs</span></span>
+      <i class="fa fa-chevron-right cg-dd-chev" aria-hidden="true"></i>
+    </a>
+  {{/if}}
+
+  <hr class="cg-user-dd-sep">
+
+  <a href="#" id="cg-btn-logout" class="cg-user-dd-item is-danger" role="menuitem">
+    <span class="cg-dd-left"><i class="fa fa-sign-out" aria-hidden="true"></i><span>Salir</span></span>
+    <i class="fa fa-chevron-right cg-dd-chev" aria-hidden="true"></i>
+  </a>
+</div>
+</div>
                 {{else}}
                     <a href="/login" class="cg-action-auth">
                         <i class="fa fa-user-o"></i>

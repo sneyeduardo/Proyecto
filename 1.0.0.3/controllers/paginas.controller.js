@@ -658,6 +658,92 @@ async function crearSolicitudContacto(req, res) {
   }
 }
 
+const DOCUMENTOS_LEGALES_FALLBACK = {
+  confidencialidad: {
+    codigo: 'ACUERDO_CONFIDENCIALIDAD',
+    titulo: 'Acuerdo de Confidencialidad',
+    version: 'v1.0',
+    fechaVigencia: '2026-01-01',
+    resumen: 'Compromiso de resguardo de información comercial, cotizaciones, datos de obra y documentos técnicos compartidos en ConstruGuía.',
+    secciones: [
+      {
+        titulo: '1. Objeto del Acuerdo',
+        texto: 'ConstruGuía y los actores registrados (Personas Naturales, Personas Jurídicas y Usuarios de Aplicación) se comprometen a mantener estricta reserva sobre los datos técnicos, cotizaciones de la Pizarra Interactiva y documentación de verificación KYB intercambiados en la plataforma.',
+      },
+      {
+        titulo: '2. Información Confidencial',
+        texto: 'Se considera confidencial cualquier presupuesto, listado de precios corporativos, plano, ficha técnica, dato fiscal (RIF/Cédula) y conversación comercial generada dentro de los módulos autenticados.',
+      },
+      {
+        titulo: '3. Obligaciones de Resguardo',
+        texto: 'Queda prohibida la divulgación, venta o cesión no autorizada a terceros de información obtenida a través del directorio, marketplace o sala de solicitudes.',
+      },
+      {
+        titulo: '4. Vigencia y Auditoría',
+        texto: 'Este acuerdo rige desde el registro de la cuenta y permanece vigente durante toda la relación comercial, respaldado por registros de firma digital conforme a los lineamientos de seguridad ISO 27000.',
+      },
+    ],
+  },
+  privacidad: {
+    codigo: 'POLITICA_PRIVACIDAD',
+    titulo: 'Políticas de Privacidad',
+    version: 'v1.0',
+    fechaVigencia: '2026-01-01',
+    resumen: 'Lineamientos sobre recolección, tratamiento, resguardo y derechos de los titulares sobre sus datos personales y corporativos en ConstruGuía.',
+    secciones: [
+      {
+        titulo: '1. Datos que Recopilamos',
+        texto: 'Recopilamos datos de identificación (nombre, razón social, cédula/RIF), datos de contacto (correo electrónico, teléfono, ubicación geográfica) y actividad dentro del portal para habilitar búsquedas, cotizaciones y notificaciones.',
+      },
+      {
+        titulo: '2. Finalidad del Tratamiento',
+        texto: 'La información se utiliza exclusivamente para operar la cuenta, validar la identidad del anunciante o profesional, emparejar solicitudes en la Pizarra Interactiva y enviar alertas del sistema.',
+      },
+      {
+        titulo: '3. Seguridad de la Información',
+        texto: 'Aplicamos cifrado de contraseñas, verificación OTP en dos pasos, control de sesiones revocables y bitácoras de auditoría para proteger el acceso a tu perfil.',
+      },
+      {
+        titulo: '4. Derechos del Usuario',
+        texto: 'Puedes solicitar la actualización, corrección o inactivación de tus datos desde Mi Perfil o mediante un ticket en la sección Contáctanos.',
+      },
+    ],
+  },
+};
+
+async function renderDocumentoLegal(req, res) {
+  const tipo = String(req.params.tipo || '').toLowerCase();
+  const base = DOCUMENTOS_LEGALES_FALLBACK[tipo];
+  if (!base) return res.redirect('/');
+
+  let doc = { ...base, contenidoHtml: '' };
+
+  try {
+    const likeTerm = tipo === 'confidencialidad' ? '%CONFIDENCIALIDAD%' : '%PRIVACIDAD%';
+    const [rows] = await pool.query(
+      `SELECT titulo, version, contenido_html, actualizado_en
+       FROM documentos_legales
+       WHERE vigente = 1 AND (UPPER(tipo_documento) LIKE ? OR UPPER(titulo) LIKE ?)
+       ORDER BY documento_id DESC
+       LIMIT 1`,
+      [likeTerm, likeTerm]
+    );
+    if (rows.length) {
+      doc.titulo = rows[0].titulo || doc.titulo;
+      doc.version = rows[0].version || doc.version;
+      doc.contenidoHtml = rows[0].contenido_html || '';
+    }
+  } catch {
+    // Modo solo Front: usa el contenido estructurado de respaldo
+  }
+
+  return res.render('paginas/documento-legal', {
+    title: `${doc.titulo} | ConstruGuía`,
+    doc,
+    esConfidencialidad: tipo === 'confidencialidad',
+  });
+}
+
 module.exports = {
   renderDirectorioProfesionales,
   renderDirectorioProveedores,
@@ -665,4 +751,5 @@ module.exports = {
   renderFaq,
   renderContactanos,
   crearSolicitudContacto,
+  renderDocumentoLegal,
 };

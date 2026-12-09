@@ -22,9 +22,9 @@
                 <!-- Columna Marca -->
                 <div class="cg-footer__brand">
                     <!-- Logo ConstruGuía Blanco (PNG) -->
-<a href="/" class="cg-logo cg-logo--white" aria-label="ConstruGuía Inicio">
-    <img src="/img/logo-blanco.png" alt="ConstruGuía - La Guía de la Construcción en Venezuela" class="cg-logo__img cg-logo__img--footer">
-</a>
+                    <a href="/" class="cg-logo cg-logo--white" aria-label="ConstruGuía Inicio">
+                        <img src="/img/logo-blanco.png" alt="ConstruGuía - La Guía de la Construcción en Venezuela" class="cg-logo__img cg-logo__img--footer">
+                    </a>
                     <p class="cg-footer__tagline">Conectamos cada obra con los mejores proveedores e ingenieros de Venezuela.</p>
                     <ul class="cg-footer__socials">
                         <li><a href="#" aria-label="Facebook"><i class="fa fa-facebook"></i></a></li>
@@ -41,19 +41,18 @@
                     <p class="cg-footer__label">Llámanos 24/7</p>
                     <p class="cg-footer__phone">+58 212 979 769</p>
                     <p class="cg-footer__address">Caracas, Venezuela<br><a href="mailto:contacto@construguia.com">contacto@construguia.com</a></p>
-                    <a href="/contact-us.html" class="cg-footer__cta">Contáctanos</a>
+                    <a href="/contactanos" class="cg-footer__cta">Contáctanos</a>
                 </div>
 
                 <!-- Columna Enlaces rápidos -->
                 <div class="cg-footer__col">
                     <h4>Enlaces rápidos</h4>
                     <ul class="cg-footer__links">
-                        <li><a href="#">Política</a></li>
-                        <li><a href="#">Acuerdo de Confidencialidad</a></li>
-                        <li><a href="#">Políticas de Privacidad</a></li>
-                        <li><a href="#">Envíos</a></li>
-                        <li><a href="#">Devoluciones</a></li>
-                        <li><a href="/faqs.html">Preguntas frecuentes</a></li>
+                        <li><a href="/legal/confidencialidad">Acuerdo de Confidencialidad</a></li>
+                        <li><a href="/legal/privacidad">Políticas de Privacidad</a></li>
+                        <li><span class="cg-footer__link--disabled" aria-disabled="true">Envíos</span></li>
+                        <li><span class="cg-footer__link--disabled" aria-disabled="true">Devoluciones</span></li>
+                        <li><a href="/faq">Preguntas frecuentes</a></li>
                     </ul>
                 </div>
 
@@ -61,10 +60,10 @@
                 <div class="cg-footer__col">
                     <h4>Empresa</h4>
                     <ul class="cg-footer__links">
-                        <li><a href="/about-us.html">Nosotros</a></li>
-                        <li><a href="#">Afiliados</a></li>
-                        <li><a href="#">Carreras</a></li>
-                        <li><a href="/contact-us.html">Contacto</a></li>
+                        <li><a href="/nosotros">Nosotros</a></li>
+                        <li><span class="cg-footer__link--disabled" aria-disabled="true">Afiliados</span></li>
+                        <li><span class="cg-footer__link--disabled" aria-disabled="true">Carreras</span></li>
+                        <li><a href="/contactanos">Contacto</a></li>
                     </ul>
                 </div>
 
@@ -72,21 +71,27 @@
                 <div class="cg-footer__col">
                     <h4>Negocios</h4>
                     <ul class="cg-footer__links">
-                        <li><a href="#">Prensa</a></li>
-                        <li><a href="/checkout.html">Pago</a></li>
-                        <li><a href="/login">Mi cuenta</a></li>
-                        <li><a href="/shop-default.html">Tienda</a></li>
+                        <li><span class="cg-footer__link--disabled" aria-disabled="true">Prensa</span></li>
+                        <li><span class="cg-footer__link--disabled" aria-disabled="true">Pago</span></li>
+                        <li>
+                            {{#if headerUsuario}}
+                                <a href="{{headerUsuario.urlPanel}}">Mi cuenta</a>
+                            {{else}}
+                                <a href="/login">Mi cuenta</a>
+                            {{/if}}
+                        </li>
+                        <li><a href="/#marketplace">Tienda</a></li>
                     </ul>
                 </div>
 
             </div>
 
-            <!-- Directorio SEO -->
+            <!-- Directorio SEO (4 categorías hacia Marketplace) -->
             <div class="cg-footer__directory">
-                <p><strong>Electricidad y Electrónica:</strong> <a href="#">Aire acondicionado</a> <span>|</span> <a href="#">Audio y video</a> <span>|</span> <a href="#">Electrónica automotriz</a> <span>|</span> <a href="#">Electrónica de oficina</a> <span>|</span> <a href="#">Iluminación industrial</a> <span>|</span> <a href="#">Maquinaria</a></p>
-                <p><strong>Materiales y Herramientas:</strong> <a href="#">Cemento y Agregados</a> <span>|</span> <a href="#">Acero y Cabillas</a> <span>|</span> <a href="#">Bloques y Ladrillos</a> <span>|</span> <a href="#">Pinturas e Impermeabilizantes</a> <span>|</span> <a href="#">Drywall y Techos</a></p>
-                <p><strong>Hogar y Construcción:</strong> <a href="#">Ferretería</a> <span>|</span> <a href="#">Decoración</a> <span>|</span> <a href="#">Mobiliario</a> <span>|</span> <a href="#">Herramientas de jardín</a> <span>|</span> <a href="#">Equipos pesados</a> <span>|</span> <a href="#">Herramientas manuales</a> <span>|</span> <a href="#">Fontanería</a></p>
-                <p><strong>Salud y Seguridad:</strong> <a href="#">Seguridad industrial</a> <span>|</span> <a href="#">Equipos de protección (EPP)</a> <span>|</span> <a href="#">Señalización</a></p>
+                <p><strong>Acero y Estructuras:</strong> <a href="/?categoria=acero-y-estructuras&subcategoria=cabillas-corrugadas">Cabillas Corrugadas</a> <span>|</span> <a href="/?categoria=acero-y-estructuras&subcategoria=vigas-ipe-ipn">Vigas IPE / IPN</a> <span>|</span> <a href="/?categoria=acero-y-estructuras&subcategoria=perfiles-estructurales">Perfiles Estructurales</a> <span>|</span> <a href="/?categoria=acero-y-estructuras&subcategoria=mallas-electrosoldadas">Mallas Electrosoldadas</a> <span>|</span> <a href="/?categoria=acero-y-estructuras&subcategoria=laminas-de-acero">Láminas de Acero</a> <span>|</span> <a href="/?categoria=acero-y-estructuras&subcategoria=platinas-y-angulos">Platinas y Ángulos</a></p>
+                <p><strong>Materiales de Obra Gris:</strong> <a href="/?categoria=materiales-obra-gris&subcategoria=cemento-gris-y-blanco">Cemento Gris y Blanco</a> <span>|</span> <a href="/?categoria=materiales-obra-gris&subcategoria=bloques-concreto-arcilla">Bloques y Ladrillos</a> <span>|</span> <a href="/?categoria=materiales-obra-gris&subcategoria=arena-y-piedra">Arena y Piedra Picada</a> <span>|</span> <a href="/?categoria=materiales-obra-gris&subcategoria=concreto-premezclado">Concreto Premezclado</a> <span>|</span> <a href="/?categoria=materiales-obra-gris&subcategoria=impermeabilizantes">Pinturas e Impermeabilizantes</a> <span>|</span> <a href="/?categoria=materiales-obra-gris&subcategoria=drywall-y-techos">Drywall y Techos</a></p>
+                <p><strong>Electricidad e Iluminación:</strong> <a href="/?categoria=electricidad-iluminacion&subcategoria=cables-y-conductores">Cables y Conductores</a> <span>|</span> <a href="/?categoria=electricidad-iluminacion&subcategoria=breakers-y-tableros">Breakers y Tableros</a> <span>|</span> <a href="/?categoria=electricidad-iluminacion&subcategoria=luminarias-led">Iluminación Industrial</a> <span>|</span> <a href="/?categoria=electricidad-iluminacion&subcategoria=tuberias-emt-pvc">Tuberías EMT y PVC</a> <span>|</span> <a href="/?categoria=electricidad-iluminacion&subcategoria=plantas-electricas">Plantas Eléctricas</a> <span>|</span> <a href="/?categoria=electricidad-iluminacion&subcategoria=puesta-a-tierra">Puesta a Tierra</a></p>
+                <p><strong>Ferretería y Seguridad:</strong> <a href="/?categoria=ferreteria-maquinaria&subcategoria=herramientas-electricas">Herramientas Eléctricas</a> <span>|</span> <a href="/?categoria=ferreteria-maquinaria&subcategoria=andamios-y-encofrados">Andamios y Encofrados</a> <span>|</span> <a href="/?categoria=ferreteria-maquinaria&subcategoria=maquinaria-pesada">Maquinaria Pesada</a> <span>|</span> <a href="/?categoria=ferreteria-maquinaria&subcategoria=seguridad-industrial">Seguridad Industrial</a> <span>|</span> <a href="/?categoria=ferreteria-maquinaria&subcategoria=equipos-seguridad-epp">Equipos de Protección (EPP)</a> <span>|</span> <a href="/?categoria=ferreteria-maquinaria&subcategoria=fontaneria">Fontanería</a></p>
             </div>
 
             <!-- Copyright -->
@@ -101,3 +106,13 @@
 <button type="button" id="cg-back-to-top" class="cg-back-to-top" aria-label="Volver arriba">
     <i class="fa fa-arrow-up"></i>
 </button>
+
+<style>
+  .cg-footer__link--disabled {
+    color: #7c8594;
+    opacity: 0.55;
+    cursor: default;
+    pointer-events: none;
+    user-select: none;
+  }
+</style>

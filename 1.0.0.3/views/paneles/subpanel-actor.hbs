@@ -1,0 +1,83 @@
+<link rel="stylesheet" href="/css/paneles-perfil.css">
+
+<main class="cg-panel-wrapper">
+  <div class="cg-panel-container">
+
+    <header class="cg-panel-header">
+      <div class="cg-panel-identity">
+        <div class="cg-panel-circle-brand">
+          <i class="fa fa-building-o"></i>
+          <span>{{identidad.nombreCorto}}</span>
+        </div>
+
+        <div class="cg-panel-avatar">
+          <span>{{identidad.iniciales}}</span>
+        </div>
+
+        <div class="cg-panel-title-meta">
+          <a href="{{urlVolver}}" class="cg-panel-back-btn">
+            <i class="fa fa-arrow-left"></i>
+            <span>{{textoVolver}}</span>
+          </a>
+          <h1 class="cg-panel-main-title">{{tituloPanel}}</h1>
+          <p class="cg-panel-subtitle">
+            Conectado como: <strong>{{identidad.nombreUsuario}}</strong> • {{identidad.subtitulo}}
+          </p>
+        </div>
+      </div>
+
+      {{#if estadoMaestros.visible}}
+        <div class="cg-panel-status-pill">
+          <i class="fa fa-check-circle"></i>
+          <span>{{estadoMaestros.texto}}</span>
+        </div>
+      {{/if}}
+    </header>
+
+    {{#if bloqueadoSoloJuridica}}
+      <section style="background:#ffffff; border:1px solid #fecaca; border-left:4px solid #dc2626; border-radius:12px; padding:24px; max-width:680px;">
+        <h2 style="margin:0 0 8px; font-size:18px; color:#111827;">Módulo exclusivo de Actor Jurídico</h2>
+        <p style="margin:0 0 16px; font-size:14px; color:#4b5563;">
+          La gestión de catálogo y vitrina de <strong>MarketPlace</strong> está habilitada únicamente para cuentas de <strong>Persona Jurídica</strong>.
+        </p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a href="/panel/natural" class="cg-panel-back-btn" style="margin:0;">← Volver a Panel Persona Natural</a>
+          <a href="/panel/perfil/marketplace?tipo=juridico" class="cg-panel-back-btn" style="margin:0; border-color:#152b54; color:#152b54;">Ver vista previa como Jurídica →</a>
+        </div>
+      </section>
+    {{else}}
+      <section class="cg-panel-modules-grid {{gridClass}}" aria-label="{{tituloPanel}}">
+        {{#each tarjetas}}
+          <article class="cg-panel-card" style="--panel-accent: {{colorAcento}};">
+            <div class="cg-panel-card-top">
+              <div class="cg-panel-card-icon" style="color: {{colorIcono}};">
+                <i class="{{icono}}"></i>
+              </div>
+              <a href="{{url}}" class="cg-panel-card-chevron" aria-label="Abrir {{titulo}}">
+                <i class="fa fa-chevron-right"></i>
+              </a>
+            </div>
+
+            <h2 class="cg-panel-card-title">{{titulo}}</h2>
+            <p class="cg-panel-card-desc">{{descripcion}}</p>
+
+            <div class="cg-panel-card-footer">
+              <a href="{{url}}" class="cg-panel-footer-link" style="color: {{colorEnlace}};">{{textoEnlace}}</a>
+              <span class="cg-panel-footer-arrow" style="color: {{colorEnlace}};">→</span>
+            </div>
+          </article>
+        {{/each}}
+      </section>
+    {{/if}}
+
+    <div class="cg-panel-floating-bar">
+      {{#each accesosFlotantes}}
+        <a href="{{url}}" class="cg-panel-floating-btn" data-action="{{clave}}">
+          <i class="{{icono}}"></i>
+          <span>{{etiqueta}}</span>
+        </a>
+      {{/each}}
+    </div>
+
+  </div>
+</main>

@@ -1,0 +1,227 @@
+<link rel="stylesheet" href="/css/cruds.css">
+<link rel="stylesheet" href="/css/banner-campanas.css">
+
+<main class="cg-crud-wrapper" data-pub-modulo="banner-campanas">
+  <nav class="cg-crud-subnav">
+    {{#each navItems}}
+      <a href="{{href}}" class="cg-subnav-pill {{#if activo}}is-current{{/if}}">{{label}}</a>
+    {{/each}}
+  </nav>
+
+  <div class="cg-crud-container">
+    <div class="cg-crud-topbar">
+      <h1 class="cg-crud-topbar-title">Gestión de Campañas de Banner Publicitario • Publicidad, Banners y Ad-Server de Landing Page</h1>
+      <div class="cg-crud-topbar-actions">
+        <button type="button" class="cg-top-btn cg-btn-green" id="btnPubNew">Nuevo Registro</button>
+        <button type="button" class="cg-top-btn cg-btn-gray" id="btnPubSave">Guardar Cambios</button>
+        <button type="button" class="cg-top-btn cg-btn-slate" id="btnPubDelete">Eliminar</button>
+      </div>
+    </div>
+
+    <div id="pubFeedback" class="cg-crud-feedback" role="alert" hidden></div>
+
+    <div class="cg-crud-body-grid cg-grid-wide-form">
+      <!-- COLUMNA IZQUIERDA: FORMULARIO -->
+      <section class="cg-crud-form-panel">
+        <h2 class="cg-panel-heading">Registro / Edición de Campaña Publicitaria</h2>
+
+        <form class="cg-crud-form" id="bannerCampanaForm" novalidate>
+          <input type="hidden" id="bcIdHidden" value="{{campanaInicial.id}}">
+
+          <div class="cg-row-2">
+            <div class="cg-field-group">
+              <label>ID Campaña (campana_id) · Código</label>
+              <div class="bc-id-pair">
+                <input type="text" id="bcIdDisplay" class="cg-readonly-input cg-mono" value="#{{campanaInicial.id}}" readonly>
+                <input type="text" id="bcCodigo" class="cg-readonly-input cg-mono" value="{{campanaInicial.codigo}}" readonly>
+              </div>
+            </div>
+
+            <div class="cg-field-group">
+              <label for="bcActor">Actor Anunciante (actor_id · FK) <span class="cg-req">*</span></label>
+              <select id="bcActor" class="cg-select">
+                <option value="2089 · Aceros del Sur C.A. (J-30491827-4)">2089 · Aceros del Sur C.A. (J-30491827-4)</option>
+                <option value="2094 · Constructora Orinoco C.A. (J-31002944-1)">2094 · Constructora Orinoco C.A. (J-31002944-1)</option>
+                <option value="2102 · Ferretería Industrial Guayana (J-40198221-0)">2102 · Ferretería Industrial Guayana (J-40198221-0)</option>
+                <option value="2041 · Suministros Oriente (J-29841002-7)">2041 · Suministros Oriente (J-29841002-7)</option>
+                <option value="2118 · Materiales Andinos C.A. (J-40551980-3)">2118 · Materiales Andinos C.A. (J-40551980-3)</option>
+              </select>
+              <small id="bcSuscripcionInfo" class="bc-sub-caption">{{campanaInicial.suscripcionTexto}}</small>
+            </div>
+          </div>
+
+          <div class="bc-block-box">
+            <h3 class="bc-block-title">Identificación Comercial de la Campaña</h3>
+
+            <div class="cg-field-group">
+              <label for="bcNombre">Nombre Comercial de la Campaña <span class="cg-req">*</span></label>
+              <input type="text" id="bcNombre" class="cg-text-input" maxlength="140" value="{{campanaInicial.nombreCampana}}" required>
+            </div>
+
+            <div class="cg-row-2">
+              <div class="cg-field-group">
+                <label for="bcTitular">Titular Overlay UI</label>
+                <input type="text" id="bcTitular" class="cg-text-input" maxlength="120" value="{{campanaInicial.titularOverlay}}">
+              </div>
+              <div class="cg-field-group">
+                <label for="bcSubtitular">Subtitular Overlay UI</label>
+                <input type="text" id="bcSubtitular" class="cg-text-input" maxlength="220" value="{{campanaInicial.subtitularOverlay}}">
+              </div>
+            </div>
+
+            <div class="cg-row-3">
+              <div class="cg-field-group">
+                <label for="bcCta">Texto Botón CTA</label>
+                <input type="text" id="bcCta" class="cg-text-input" maxlength="40" value="{{campanaInicial.textoBotonCta}}">
+              </div>
+              <div class="cg-field-group">
+                <label for="bcUrlDestino">URL Destino Clic <span class="cg-req">*</span></label>
+                <input type="text" id="bcUrlDestino" class="cg-text-input" value="{{campanaInicial.urlDestino}}" required>
+              </div>
+              <div class="cg-field-group">
+                <label>Abrir en Nueva Pestaña</label>
+                <label class="bc-check-inline">
+                  <input type="checkbox" id="bcNuevaPestana">
+                  <span>Sí (target="_blank")</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="bc-block-box">
+            <h3 class="bc-block-title">Archivo Multimedia del Carrusel (Desktop 1920x600px / Mobile) & Tiempos</h3>
+
+            <div class="bc-media-layout">
+              <div class="bc-media-inputs">
+                <div class="cg-row-2">
+                  <div class="cg-field-group">
+                    <label>Tipo Archivo <span class="cg-req">*</span></label>
+                    <div class="bc-toggle-pair" id="bcTipoToggle">
+                      <button type="button" class="bc-toggle-btn is-active" data-media-type="IMAGEN">IMAGEN</button>
+                      <button type="button" class="bc-toggle-btn" data-media-type="VIDEO">VIDEO</button>
+                    </div>
+                  </div>
+                  <div class="cg-field-group">
+                    <label for="bcTiempo">Tiempo Exposición (3-30s) <span class="cg-req">*</span></label>
+                    <input type="number" id="bcTiempo" class="cg-text-input" min="3" max="30" value="{{campanaInicial.tiempoExposicion}}" required>
+                  </div>
+                </div>
+
+                <div class="cg-row-2">
+                  <div class="cg-field-group">
+                    <label for="bcUrlDesktop">URL Archivo Desktop</label>
+                    <input type="text" id="bcUrlDesktop" class="cg-text-input cg-mono" value="{{campanaInicial.urlDesktop}}">
+                  </div>
+                  <div class="cg-field-group">
+                    <label for="bcMime">MIME Type <span class="cg-req">*</span></label>
+                    <input type="text" id="bcMime" class="cg-text-input cg-mono" value="{{campanaInicial.mimeType}}">
+                  </div>
+                </div>
+
+                <div class="cg-row-2">
+                  <div class="cg-field-group">
+                    <label for="bcUrlMovil">URL Archivo Móvil</label>
+                    <input type="text" id="bcUrlMovil" class="cg-text-input cg-mono" value="{{campanaInicial.urlMovil}}">
+                  </div>
+                  <div class="cg-field-group">
+                    <label for="bcPeso">Peso Archivo</label>
+                    <input type="text" id="bcPeso" class="cg-readonly-input" value="{{campanaInicial.pesoArchivo}}" readonly>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bc-preview-card">
+                <div class="bc-preview-badge" id="bcPreviewTipo">IMAGEN · 6s</div>
+                <strong id="bcPreviewTitular">{{campanaInicial.titularOverlay}}</strong>
+                <small id="bcPreviewSub">{{campanaInicial.subtitularOverlay}}</small>
+                <span class="bc-preview-cta" id="bcPreviewCta">{{campanaInicial.textoBotonCta}}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bc-block-box">
+            <h3 class="bc-block-title">Vigencia & Moderación</h3>
+
+            <div class="cg-row-2">
+              <div class="cg-field-group">
+                <label for="bcDesde">Fecha Desde <span class="cg-req">*</span></label>
+                <input type="datetime-local" id="bcDesde" class="cg-text-input" value="{{campanaInicial.fechaDesde}}" required>
+              </div>
+              <div class="cg-field-group">
+                <label for="bcHasta">Fecha Hasta <span class="cg-req">*</span></label>
+                <input type="datetime-local" id="bcHasta" class="cg-text-input" value="{{campanaInicial.fechaHasta}}" required>
+              </div>
+            </div>
+
+            <div class="cg-row-3">
+              <div class="cg-field-group">
+                <label for="bcEstatus">Estatus Campaña <span class="cg-req">*</span></label>
+                <select id="bcEstatus" class="cg-select">
+                  <option value="ACTIVA">ACTIVA</option>
+                  <option value="PROGRAMADA">PROGRAMADA</option>
+                  <option value="PENDIENTE_APROBACION">PENDIENTE_APROBACION</option>
+                  <option value="BORRADOR">BORRADOR</option>
+                  <option value="PAUSADA_ACTOR">PAUSADA_ACTOR</option>
+                  <option value="RECHAZADA">RECHAZADA</option>
+                  <option value="FINALIZADA">FINALIZADA</option>
+                </select>
+              </div>
+              <div class="cg-field-group">
+                <label for="bcModerador">Moderador ID</label>
+                <input type="text" id="bcModerador" class="cg-readonly-input" value="{{campanaInicial.moderadorId}}" readonly>
+              </div>
+              <div class="cg-field-group">
+                <label for="bcFechaMod">Fecha Moderación</label>
+                <input type="text" id="bcFechaMod" class="cg-readonly-input" value="{{campanaInicial.fechaModeracion}}" readonly>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="cg-btn-save">Guardar Campaña Publicitaria</button>
+        </form>
+      </section>
+
+      <!-- COLUMNA DERECHA: LISTADO -->
+      <section class="cg-crud-list-panel">
+        <h2 class="cg-panel-heading">Listado de Campañas Publicitarias</h2>
+
+        <div class="cg-filter-bar">
+          <div class="cg-filter-col cg-filter-search">
+            <input type="text" id="pubSearchInput" class="cg-search-input" placeholder="Buscar Código, Nombre, Anunciante...">
+          </div>
+          <div class="cg-segmented-filter">
+            <button type="button" class="cg-seg-btn is-active" data-pub-filter="ALL">Todos</button>
+            <button type="button" class="cg-seg-btn" data-pub-filter="ACTIVA">Activas</button>
+            <button type="button" class="cg-seg-btn" data-pub-filter="PROGRAMADA">Programadas</button>
+            <button type="button" class="cg-seg-btn" data-pub-filter="PENDIENTE_APROBACION">Pendientes</button>
+            <button type="button" class="cg-seg-btn" data-pub-filter="FINALIZADA">Finalizadas</button>
+          </div>
+        </div>
+
+        <div class="cg-table-wrap">
+          <table class="cg-crud-table">
+            <thead>
+              <tr>
+                <th>ID / Código / Anunciante</th>
+                <th>Campaña / Vigencia</th>
+                <th>Métricas / Estatus</th>
+                <th class="th-center">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="pubTableBody"></tbody>
+          </table>
+        </div>
+
+        <footer class="bc-pagination-bar">
+          <span id="pubCountSummary">Mostrando campañas</span>
+          <a href="/cruds/banner-programacion" class="bc-quick-link">
+            <i class="fa fa-calendar"></i> Configurar días y horarios →
+          </a>
+        </footer>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script>window.__PUB_INITIAL__ = {{{campanasJson}}};</script>
+<script src="/js/cruds/banner-publicidad.js"></script>
