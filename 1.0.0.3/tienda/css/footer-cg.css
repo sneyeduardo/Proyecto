@@ -1,0 +1,169 @@
+/* ==========================================================================
+   PIE DE PÁGINA CONSTRUGUÍA
+   ========================================================================== */
+.cg-footer {
+  background: #ffffff;
+  border-top: 1px solid #e2e8f0;
+  color: #334155;
+  padding: 40px 0 22px;
+  margin-top: 40px;
+}
+
+.cg-footer-top {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1fr 1fr;
+  gap: 28px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.cg-footer-heading {
+  margin: 0 0 14px;
+  font-size: 15px;
+  font-weight: 800;
+  color: #0b1644;
+}
+
+.cg-footer-note {
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: #475569;
+  line-height: 1.5;
+}
+
+.cg-footer-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #dc2626;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 9px 18px;
+  border-radius: 7px;
+  text-decoration: none;
+  margin-bottom: 16px;
+}
+
+.cg-footer-cta-btn:hover {
+  background: #b91c1c;
+  color: #ffffff;
+}
+
+.cg-footer-socials {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cg-social-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #f1f5f9;
+  color: #152b54;
+  border: 1px solid #e2e8f0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.cg-social-btn:hover {
+  background: #152b54;
+  color: #ffffff;
+  border-color: #152b54;
+}
+
+.cg-footer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 13.5px;
+}
+
+.cg-footer-list a {
+  color: #334155;
+  text-decoration: none;
+}
+
+.cg-footer-list a:hover {
+  color: #dc2626;
+  text-decoration: underline;
+}
+
+/* Enlaces inhabilitados en gris (no clickeables) */
+.cg-footer-disabled {
+  color: #9ca3af;
+  cursor: not-allowed;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* 4 filas de categorías hacia Marketplace */
+.cg-footer-categories {
+  padding: 22px 0;
+  border-bottom: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cg-footer-cat-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.cg-footer-cat-row strong {
+  color: #0b1644;
+  font-weight: 800;
+  margin-right: 10px;
+}
+
+.cg-footer-cat-row a {
+  color: #475569;
+  text-decoration: none;
+  padding: 0 9px;
+  border-right: 1px solid #cbd5e1;
+}
+
+.cg-footer-cat-row a:last-child {
+  border-right: none;
+}
+
+.cg-footer-cat-row a:hover {
+  color: #dc2626;
+  text-decoration: underline;
+}
+
+.cg-footer-bottom {
+  padding-top: 16px;
+  text-align: center;
+  font-size: 12.5px;
+  color: #64748b;
+}
+
+.cg-footer-bottom p {
+  margin: 0;
+}
+
+@media (max-width: 960px) {
+  .cg-footer-top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .cg-footer-top {
+    grid-template-columns: 1fr;
+  }
+}

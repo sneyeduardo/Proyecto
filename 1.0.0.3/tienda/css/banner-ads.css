@@ -1,0 +1,87 @@
+.cg-ads-carousel {
+  position: relative;
+  background: linear-gradient(120deg, #0b1644 0%, #152b54 55%, #1d4ed8 100%);
+  border-radius: 12px;
+  padding: 20px 26px;
+  margin: 16px 0 20px;
+  color: #ffffff;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(11, 22, 68, 0.16);
+}
+
+.cg-ads-slide {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.cg-ads-slide[hidden] {
+  display: none;
+}
+
+.cg-ads-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(245, 158, 11, 0.22);
+  border: 1px solid rgba(251, 191, 36, 0.55);
+  color: #fde68a;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.cg-ads-content h2 {
+  margin: 0 0 5px;
+  font-size: 19px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.cg-ads-content p {
+  margin: 0;
+  font-size: 13.5px;
+  color: #dbeafe;
+}
+
+.cg-ads-cta {
+  display: inline-flex;
+  align-items: center;
+  background: #dc2626;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 10px 18px;
+  border-radius: 8px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.cg-ads-cta:hover {
+  background: #b91c1c;
+  color: #ffffff;
+}
+
+.cg-ads-controls {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  display: flex;
+  gap: 5px;
+}
+
+.cg-ads-nav {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(15, 23, 42, 0.45);
+  color: #ffffff;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
