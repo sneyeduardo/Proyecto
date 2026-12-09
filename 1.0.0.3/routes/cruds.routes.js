@@ -21,6 +21,15 @@ const cierreCtrl = require('../controllers/cruds/cierre.controller');
 
 const noticiasCtrl = require('../controllers/cruds/noticias.controller');
 
+const publicidadCtrl = require('../controllers/cruds/publicidad.controller');
+
+router.get('/cruds/personas-naturales-ads', publicidadCtrl.renderPersonasNaturalesAds);
+
+// ==================== BLOQUE I: PUBLICIDAD Y BANNERS (FRONT DEMO) ====================
+router.get('/cruds/banner-campanas', publicidadCtrl.renderBannerCampanas);
+router.get('/cruds/banner-programacion', publicidadCtrl.renderBannerProgramacion);
+router.get('/panel/mis-campanas', publicidadCtrl.renderMisCampanasCliente);
+
 // ==================== BLOQUE H: NOTICIAS, NOVEDADES Y BLOGS ====================
 // Vistas CRUD
 router.get('/cruds/noticias-categorias', noticiasCtrl.renderCategorias);

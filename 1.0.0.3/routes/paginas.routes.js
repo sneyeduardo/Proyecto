@@ -4,6 +4,9 @@ const paginasCtrl = require('../controllers/paginas.controller');
 const panelesCtrl = require('../controllers/paneles.controller');
 const noticiasCtrl = require('../controllers/cruds/noticias.controller');
 
+router.get('/panel/perfil/:seccion', panelesCtrl.renderSubpanelActor);
+router.get('/legal/:tipo', paginasCtrl.renderDocumentoLegal);
+
 // Portal público de Noticias y Blog Técnico
 router.get('/noticias', noticiasCtrl.renderPortalNoticias);
 router.get('/blog', noticiasCtrl.renderPortalNoticias);
