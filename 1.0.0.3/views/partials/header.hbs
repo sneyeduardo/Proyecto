@@ -23,10 +23,10 @@
 
             <!-- Acciones de usuario -->
             <div class="cg-header__actions">
-                <a href="/cruds/notif-panel" class="cg-action-item" title="Notificaciones">
+                <a href="#" class="cg-action-item" id="cgBtnNotificaciones" role="button" aria-expanded="false" aria-controls="cgNotifPopover" title="Notificaciones">
                     <span class="cg-action-icon">
                         <i class="fa fa-bell-o"></i>
-                        <span class="cg-badge-count cg-badge-count--red" id="badgeNotificaciones"></span>
+                        <span class="cg-badge-count cg-badge-count--red" id="badgeNotificaciones">6</span>
                     </span>
                     <span class="cg-action-label">Notificaciones</span>
                 </a>
@@ -37,10 +37,10 @@
                     </span>
                     <span class="cg-action-label">Comparar</span>
                 </a>
-                <a href="/cruds/fav-panel" class="cg-action-item" title="Favoritos">
+                <a href="#" class="cg-action-item" id="cgBtnFavoritos" role="button" aria-expanded="false" aria-controls="cgFavDrawer" title="Favoritos">
                     <span class="cg-action-icon">
                         <i class="fa fa-heart-o"></i>
-                        <span class="cg-badge-count" id="badgeFavoritos"></span>
+                        <span class="cg-badge-count" id="badgeFavoritos">3</span>
                     </span>
                     <span class="cg-action-label">Favoritos</span>
                 </a>
@@ -116,10 +116,17 @@
 </div>
 </div>
                 {{else}}
-                    <a href="/login" class="cg-action-auth">
-                        <i class="fa fa-user-o"></i>
-                        <span>Ingresar /<br>Registrarse</span>
-                    </a>
+                    <div class="cg-auth-links">
+                        <a href="/login" class="cg-action-auth cg-action-auth--login">
+                            <i class="fa fa-sign-in" aria-hidden="true"></i>
+                            <span>Ingresar</span>
+                        </a>
+                        <span class="cg-auth-sep" aria-hidden="true"></span>
+                        <a href="/Registro_Natural" class="cg-action-auth cg-action-auth--register">
+                            <i class="fa fa-user-plus" aria-hidden="true"></i>
+                            <span>Registrarme</span>
+                        </a>
+                    </div>
                 {{/if}}
 
                 <button type="button" class="cg-mobile-toggle" id="cg-mobile-toggle" aria-label="Abrir menú">
@@ -291,3 +298,7 @@
 </header>
 
 <script src="/js/header-usuario.js" defer></script>
+<link rel="stylesheet" href="/css/paneles-header.css">
+{{> panel-favoritos}}
+{{> panel-notificaciones}}
+<script src="/js/paneles-header.js" defer></script>

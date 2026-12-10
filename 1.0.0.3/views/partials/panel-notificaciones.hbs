@@ -1,0 +1,27 @@
+<!-- PANEL VERTICAL DESPLEGABLE: NOTIFICACIONES -->
+<section class="cg-notif-popover" id="cgNotifPopover" role="dialog" aria-label="Notificaciones" hidden>
+  <div class="cg-notif-popover__top">
+    <div class="cg-notif-top-row">
+      <button type="button" class="cg-notif-mark-all" id="cgNotifMarkAll">
+        <i class="fa fa-check" aria-hidden="true"></i>
+        <span>Marcar todas como leídas</span>
+      </button>
+      <span class="cg-notif-count-badge" id="cgNotifUnreadBadge">6</span>
+    </div>
+
+    <a href="/cruds/notif-panel" class="cg-notif-full-inbox">
+      <i class="fa fa-bars" aria-hidden="true"></i>
+      <span>Ver bandeja completa</span>
+    </a>
+
+    <div class="cg-notif-tabs" role="tablist" aria-label="Filtrar notificaciones">
+      <button type="button" class="cg-notif-tab is-active" data-notif-tab="all">Todas</button>
+      <button type="button" class="cg-notif-tab" data-notif-tab="unread">No leídas</button>
+      <button type="button" class="cg-notif-tab" data-notif-tab="sala">Sala / Órdenes</button>
+    </div>
+  </div>
+
+  <div class="cg-notif-popover__body" id="cgNotifItemsList">
+    <!-- Renderizado dinámicamente por paneles-header.js -->
+  </div>
+</section>

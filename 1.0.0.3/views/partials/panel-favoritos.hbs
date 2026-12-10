@@ -1,0 +1,40 @@
+<!-- PANEL LATERAL VERTICAL: MIS FAVORITOS -->
+<div class="cg-panel-backdrop" id="cgFavBackdrop" hidden></div>
+
+<aside class="cg-fav-drawer" id="cgFavDrawer" role="dialog" aria-modal="true" aria-label="Mis Favoritos" hidden>
+  <div class="cg-fav-drawer__header">
+    <h2>Mis Favoritos</h2>
+    <button type="button" class="cg-fav-drawer__close" id="cgFavClose" aria-label="Cerrar Mis Favoritos">
+      <i class="fa fa-times" aria-hidden="true"></i>
+    </button>
+  </div>
+
+  <div class="cg-fav-drawer__controls">
+    <div class="cg-fav-select-wrap">
+      <select id="cgFavListSelect" class="cg-fav-select" aria-label="Seleccionar lista de favoritos">
+        <option value="obra-palos-grandes">Obra Residencial Los Palos Grandes</option>
+        <option value="remodelacion-mercedes">Remodelación Oficina Las Mercedes</option>
+        <option value="galpon-guarenas">Mantenimiento Galpón Guarenas</option>
+      </select>
+    </div>
+
+    <div class="cg-fav-filter-row">
+      <div class="cg-fav-search-box">
+        <i class="fa fa-search" aria-hidden="true"></i>
+        <input type="text" id="cgFavSearchInput" placeholder="Buscar..." aria-label="Buscar en favoritos">
+      </div>
+
+      <div class="cg-fav-pills" role="tablist" aria-label="Filtrar favoritos">
+        <button type="button" class="cg-fav-pill is-active" data-fav-filter="all">Todos</button>
+        <button type="button" class="cg-fav-pill is-savings" data-fav-filter="savings">Con ahorro</button>
+        <button type="button" class="cg-fav-pill" data-fav-filter="available">Disponibles</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="cg-fav-toast" id="cgFavToast" hidden></div>
+
+  <div class="cg-fav-drawer__body" id="cgFavItemsList">
+    <!-- Renderizado dinámicamente por paneles-header.js -->
+  </div>
+</aside>
