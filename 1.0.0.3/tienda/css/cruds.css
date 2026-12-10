@@ -1019,3 +1019,30 @@
 .badge-programado { background-color: #2563eb; }
 .badge-publicado { background-color: #2e8b57; }
 .badge-archivado { background-color: #475569; }
+
+/* === PRUEBA VISUAL: FONDO GRIS TENUE DEBAJO DE LA FRANJA AZUL === */
+.cg-crud-container {
+  background-color: #eef2f6 !important;
+  border: 1px solid #d5dde8 !important;
+}
+
+.cg-crud-body-grid,
+.cg-crud-form-panel,
+.cg-crud-list-panel {
+  background-color: #eef2f6 !important;
+}
+
+/* Mantener inputs, selects y tabla en blanco limpio para máximo contraste */
+.cg-crud-container .cg-text-input,
+.cg-crud-container .cg-select,
+.cg-crud-container .cg-search-input,
+.cg-crud-container textarea,
+.cg-crud-container .cg-table-wrap {
+  background-color: #ffffff;
+  border-color: #cbd5e1;
+}
+
+.cg-crud-container .cg-readonly-input {
+  background-color: #e4e9f0;
+  color: #334155;
+}

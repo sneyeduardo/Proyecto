@@ -238,3 +238,44 @@
   align-items: center;
   gap: 9px;
 }
+
+/* Links separados: Ingresar | Registrarme */
+.cg-auth-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.cg-auth-links .cg-action-auth {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 5px 8px;
+  border-radius: 6px;
+}
+
+.cg-auth-links .cg-action-auth--login {
+  color: #0b1644;
+}
+
+.cg-auth-links .cg-action-auth--login:hover {
+  background: #f1f5f9;
+}
+
+.cg-auth-links .cg-action-auth--register {
+  color: #dc2626;
+}
+
+.cg-auth-links .cg-action-auth--register:hover {
+  background: #fef2f2;
+}
+
+.cg-auth-sep {
+  color: #cbd5e1;
+  font-size: 14px;
+  user-select: none;
+}
