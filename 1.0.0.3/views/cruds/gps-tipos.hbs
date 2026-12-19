@@ -1,0 +1,124 @@
+<link rel="stylesheet" href="/css/geolocalizacion.css">
+
+<main class="cg-gps-wrapper" data-gps-modulo="tipos">
+  <div class="cg-gps-container">
+    <div class="cg-gps-topbar">
+      <h1 class="cg-gps-topbar-title">Geolocalización GPS de Actores • Tipos de Ubicación (cat_tipos_ubicacion_actor)</h1>
+      <div class="cg-gps-top-actions">
+        <button type="button" class="cg-gps-btn-white" id="btnGpsNew">Nuevo Registro</button>
+        <button type="button" class="cg-gps-btn-dark" id="btnGpsEdit">Editar</button>
+        <button type="button" class="cg-gps-btn-red" id="btnGpsSaveTop">Guardar Cambios</button>
+        <button type="button" class="cg-gps-btn-dark" id="btnGpsDeleteTop">Eliminar</button>
+      </div>
+    </div>
+
+    <section class="cg-gps-ad-wrap">
+      <div class="cg-gps-ad-meta"><span>Publicidad / Espacio Publicitario · Anuncio Patrocinado</span></div>
+      <div class="cg-gps-ad-banner">
+        <div>
+          <h2>ACEROS ANDES • SUMINISTRO ESTRUCTURAL Y OBRAS</h2>
+          <p>Calidad en Acero, Perfiles y Maquinaria para tu Obra</p>
+        </div>
+        <a href="/directorio/proveedores" class="cg-gps-ad-cta">Ver Catálogo</a>
+      </div>
+    </section>
+
+    <div id="gpsFeedback" class="cg-gps-feedback" hidden></div>
+
+    <div class="cg-gps-crud-grid">
+      <section class="cg-gps-card">
+        <h2 class="cg-gps-card-title">Registro / Edición de Tipo de Ubicación</h2>
+        <form id="gpsForm" class="cg-gps-form" novalidate>
+          <input type="hidden" id="gIdHidden" value="{{inicial.id}}">
+
+          <div class="cg-gps-row-2">
+            <div class="cg-gps-field">
+              <label>ID Tipo Ubicación (tipo_ubicacion_id)</label>
+              <input type="text" id="gIdDisplay" class="cg-gps-input is-ro" value="#{{inicial.id}}" readonly>
+            </div>
+            <div class="cg-gps-field">
+              <label>Código Tipo (codigo_tipo) <span class="cg-req">*</span></label>
+              <input type="text" id="gCodigo" class="cg-gps-input" value="{{inicial.codigo}}" required>
+            </div>
+          </div>
+
+          <div class="cg-gps-field">
+            <label>Nombre Tipo (nombre_tipo) <span class="cg-req">*</span></label>
+            <input type="text" id="gNombre" class="cg-gps-input" value="{{inicial.nombre}}" required>
+          </div>
+
+          <div class="cg-gps-field">
+            <label>Aplica a Actor (aplica_a_actor) <span class="cg-req">*</span></label>
+            <select id="gAplica" class="cg-gps-select">
+              <option value="TODOS">TODOS</option>
+              <option value="JURIDICO">JURIDICO</option>
+              <option value="NATURAL">NATURAL</option>
+            </select>
+          </div>
+
+          <div class="cg-gps-row-2">
+            <div class="cg-gps-field">
+              <label>Ícono Mapa UI (icono_mapa_ui) <span class="cg-req">*</span></label>
+              <input type="text" id="gIcono" class="cg-gps-input" value="{{inicial.iconoNombre}}" required>
+            </div>
+            <div class="cg-gps-field">
+              <label>Orden Visualización <span class="cg-req">*</span></label>
+              <input type="number" id="gOrden" class="cg-gps-input" min="1" value="{{inicial.orden}}" required>
+            </div>
+          </div>
+
+          <div class="cg-gps-field">
+            <label>Estatus <span class="cg-req">*</span></label>
+            <select id="gEstatus" class="cg-gps-select">
+              <option value="ACTIVO">ACTIVO</option>
+              <option value="INACTIVO">INACTIVO</option>
+            </select>
+          </div>
+
+          <div class="cg-gps-field">
+            <label>Descripción / Nota de Uso</label>
+            <input type="text" id="gDesc" class="cg-gps-input" value="{{inicial.descripcion}}">
+          </div>
+
+          <p class="cg-gps-ts">creado_en: {{inicial.creadoEn}} • actualizado_en: {{inicial.actualizadoEn}}</p>
+          <button type="submit" class="cg-gps-submit-btn">Guardar Tipo de Ubicación</button>
+        </form>
+      </section>
+
+      <section class="cg-gps-card">
+        <h2 class="cg-gps-card-title">Listado de Tipos de Ubicación / Establecimiento</h2>
+        <div class="cg-gps-toolbar">
+          <input type="text" id="gpsSearch" class="cg-gps-input" placeholder="Buscar código, nombre o ícono...">
+          <div class="cg-gps-pills">
+            <button type="button" class="cg-gps-fpill is-active" data-gps-filter="ALL">Todos</button>
+            <button type="button" class="cg-gps-fpill" data-gps-filter="ACTIVO">ACTIVO</button>
+            <button type="button" class="cg-gps-fpill" data-gps-filter="INACTIVO">INACTIVO</button>
+          </div>
+        </div>
+
+        <div class="cg-gps-table-wrap">
+          <table class="cg-gps-table">
+            <thead>
+              <tr>
+                <th>ID / Código</th>
+                <th>Nombre Tipo / Aplica a</th>
+                <th>Ícono / Orden</th>
+                <th>Estatus</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="gpsTableBody"></tbody>
+          </table>
+        </div>
+
+        <footer class="cg-gps-pag">
+          <span id="gpsCountText">Mostrando tipos</span>
+          <a href="/panel/usuario-app/geolocalizacion" class="cg-gps-back-link">← Volver a Subpanel Geolocalización</a>
+        </footer>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script>window.__GPS_INITIAL__ = {{{datosJson}}};</script>
+<script src="/js/cruds/geolocalizacion.js"></script>

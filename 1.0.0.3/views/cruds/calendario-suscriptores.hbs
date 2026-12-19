@@ -1,0 +1,109 @@
+<link rel="stylesheet" href="/css/calendario.css">
+
+<main class="cg-cal-wrapper" data-cal-modulo="suscriptores">
+  <div class="cg-cal-container">
+    <div class="cg-cal-topbar">
+      <h1 class="cg-cal-topbar-title">Calendario de Eventos • Suscriptores e Interés (calendario_eventos_suscriptores_interes)</h1>
+      <div class="cg-cal-top-actions">
+        <button type="button" class="cg-cal-btn-white" id="btnCalNew">Nuevo Registro</button>
+        <button type="button" class="cg-cal-btn-dark" id="btnCalEdit">Editar</button>
+        <button type="button" class="cg-cal-btn-red" id="btnCalSaveTop">Guardar Cambios</button>
+        <button type="button" class="cg-cal-btn-dark" id="btnCalDeleteTop">Eliminar</button>
+      </div>
+    </div>
+
+    <div id="calFeedback" class="cg-cal-feedback" hidden></div>
+
+    <div class="cg-cal-crud-grid">
+      <section class="cg-cal-card">
+        <h2 class="cg-cal-card-title">Registro / Edición de Interés y Asistencia</h2>
+        <form id="calForm" class="cg-cal-form" novalidate>
+          <input type="hidden" id="fKeyHidden" value="{{inicial.idEvento}}|{{inicial.idActor}}">
+
+          <div class="cg-cal-field">
+            <label>Evento Asociado (evento_id · FK) <span class="cg-req">*</span></label>
+            <select id="fEvento" class="cg-cal-select">
+              {{#each eventos}}
+                <option value="{{id}}">#{{id}} - {{codigo}} · {{titulo}}</option>
+              {{/each}}
+            </select>
+          </div>
+
+          <div class="cg-cal-field">
+            <label>Actor Suscriptor (actor_id · FK) <span class="cg-req">*</span></label>
+            <input type="text" id="fActor" class="cg-cal-input" value="{{inicial.actorTexto}}" required>
+          </div>
+
+          <div class="cg-cal-field">
+            <label>Estado de Asistencia <span class="cg-req">*</span></label>
+            <select id="fEstado" class="cg-cal-select">
+              <option value="ASISTENCIA_CONFIRMADA">ASISTENCIA_CONFIRMADA</option>
+              <option value="INTERESADO">INTERESADO</option>
+              <option value="CANCELADO">CANCELADO</option>
+            </select>
+            <small class="cg-cal-help">ASISTENCIA_CONFIRMADA / INTERESADO / CANCELADO</small>
+          </div>
+
+          <div class="cg-cal-field">
+            <label>Recordatorio Enviado <span class="cg-req">*</span></label>
+            <select id="fRecordatorio" class="cg-cal-select">
+              <option value="Sí (Enviado)">Sí (Enviado)</option>
+              <option value="No (Pendiente)">No (Pendiente)</option>
+              <option value="No aplica">No aplica</option>
+            </select>
+          </div>
+
+          <div class="cg-cal-row-2">
+            <div class="cg-cal-field">
+              <label>Fecha de Registro (creado_en)</label>
+              <input type="text" id="fCreado" class="cg-cal-input is-ro" value="{{inicial.fechaRegistro}}" readonly>
+            </div>
+            <div class="cg-cal-field">
+              <label>Última Actualización</label>
+              <input type="text" id="fActualizado" class="cg-cal-input is-ro" value="{{inicial.ultimaActualizacion}}" readonly>
+            </div>
+          </div>
+
+          <p class="cg-cal-rule">PRIMARY KEY (evento_id, actor_id). Integridad referencial estricta con actores_comerciales y calendario_eventos.</p>
+
+          <button type="submit" class="cg-cal-submit-btn">Guardar Suscriptor / Asistencia</button>
+        </form>
+      </section>
+
+      <section class="cg-cal-card">
+        <h2 class="cg-cal-card-title">Listado de Suscriptores Interesados en Eventos</h2>
+        <div class="cg-cal-toolbar">
+          <input type="text" id="calSearch" class="cg-cal-input" placeholder="Buscar evento, actor o estado...">
+          <div class="cg-cal-pills">
+            <button type="button" class="cg-cal-fpill is-active" data-cal-filter="ALL">Todos</button>
+            <button type="button" class="cg-cal-fpill" data-cal-filter="INTERESADO">INTERESADO</button>
+            <button type="button" class="cg-cal-fpill" data-cal-filter="ASISTENCIA_CONFIRMADA">CONFIRMADA</button>
+            <button type="button" class="cg-cal-fpill" data-cal-filter="CANCELADO">CANCELADO</button>
+          </div>
+        </div>
+
+        <div class="cg-cal-table-wrap">
+          <table class="cg-cal-table">
+            <thead>
+              <tr>
+                <th>ID Evento / Actor</th>
+                <th>Evento & Detalle</th>
+                <th>Estado / Recordatorio</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="calTableBody"></tbody>
+          </table>
+        </div>
+
+        <footer class="cg-cal-pag">
+          <span id="calCountText">Mostrando suscriptores</span>
+          <a href="/panel/usuario-app/calendario" class="cg-cal-back-link">← Volver a Subpanel Calendario</a>
+        </footer>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script>window.__CAL_INITIAL__ = {{{datosJson}}};</script>
+<script src="/js/cruds/calendario.js"></script>

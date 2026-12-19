@@ -1,0 +1,141 @@
+<link rel="stylesheet" href="/css/geolocalizacion.css">
+
+<main class="cg-gps-wrapper" data-gps-modulo="horarios">
+  <div class="cg-gps-container">
+    <div class="cg-gps-topbar">
+      <h1 class="cg-gps-topbar-title">Geolocalización GPS de Actores • Horarios por Ubicación (actores_ubicaciones_horarios)</h1>
+      <div class="cg-gps-top-actions">
+        <button type="button" class="cg-gps-btn-white" id="btnGpsNew">Nuevo Registro</button>
+        <button type="button" class="cg-gps-btn-dark" id="btnGpsEdit">Editar</button>
+        <button type="button" class="cg-gps-btn-red" id="btnGpsSaveTop">Guardar Cambios</button>
+        <button type="button" class="cg-gps-btn-dark" id="btnGpsDeleteTop">Eliminar</button>
+      </div>
+    </div>
+
+    <section class="cg-gps-ad-wrap">
+      <div class="cg-gps-ad-meta"><span>Publicidad / Espacio Publicitario · Anuncio Publicitario / Patrocinado</span></div>
+      <div class="cg-gps-ad-banner">
+        <div>
+          <h2>ACEROS ANDES • SUMINISTRO ESTRUCTURAL Y OBRAS</h2>
+          <p>Calidad en Acero, Perfiles y Maquinaria para tu Obra</p>
+        </div>
+        <a href="/directorio/proveedores" class="cg-gps-ad-cta">Ver Catálogo</a>
+      </div>
+    </section>
+
+    <div id="gpsFeedback" class="cg-gps-feedback" hidden></div>
+
+    <div class="cg-gps-crud-grid">
+      <section class="cg-gps-card">
+        <h2 class="cg-gps-card-title">Registro / Edición de Horario por Ubicación</h2>
+        <form id="gpsForm" class="cg-gps-form" novalidate>
+          <input type="hidden" id="gIdHidden" value="{{inicial.id}}">
+
+          <div class="cg-gps-row-2">
+            <div class="cg-gps-field">
+              <label>ID Horario (horario_id)</label>
+              <input type="text" id="gIdDisplay" class="cg-gps-input is-ro" value="#{{inicial.id}}" readonly>
+            </div>
+            <div class="cg-gps-field">
+              <label>Ubicación / Sede (ubicacion_id · FK) <span class="cg-req">*</span></label>
+              <select id="gUbicacion" class="cg-gps-select">
+                {{#each ubicaciones}}
+                  <option value="{{id}}">#{{id}} • {{codigo}} - {{nombreUbicacion}}</option>
+                {{/each}}
+              </select>
+            </div>
+          </div>
+
+          <div class="cg-gps-row-3">
+            <div class="cg-gps-field">
+              <label>Día de la Semana <span class="cg-req">*</span></label>
+              <select id="gDia" class="cg-gps-select">
+                <option value="1">1 - Lunes</option>
+                <option value="2">2 - Martes</option>
+                <option value="3">3 - Miércoles</option>
+                <option value="4">4 - Jueves</option>
+                <option value="5">5 - Viernes</option>
+                <option value="6">6 - Sábado</option>
+                <option value="7">7 - Domingo</option>
+              </select>
+            </div>
+            <div class="cg-gps-field">
+              <label>Es Cerrado</label>
+              <label class="cg-gps-check"><input type="checkbox" id="gCerrado"> <span>Cerrado este día</span></label>
+            </div>
+            <div class="cg-gps-field">
+              <label>Es 24 Horas</label>
+              <label class="cg-gps-check"><input type="checkbox" id="g24h"> <span>Abierto 24 Horas</span></label>
+            </div>
+          </div>
+
+          <div class="cg-gps-row-2">
+            <div class="cg-gps-field">
+              <label>Hora Apertura 1</label>
+              <input type="time" id="gAp1" class="cg-gps-input" value="{{inicial.apertura1}}">
+            </div>
+            <div class="cg-gps-field">
+              <label>Hora Cierre 1</label>
+              <input type="time" id="gCi1" class="cg-gps-input" value="{{inicial.cierre1}}">
+            </div>
+          </div>
+
+          <div class="cg-gps-row-2">
+            <div class="cg-gps-field">
+              <label>Hora Apertura 2</label>
+              <input type="time" id="gAp2" class="cg-gps-input" value="{{inicial.apertura2}}">
+            </div>
+            <div class="cg-gps-field">
+              <label>Hora Cierre 2</label>
+              <input type="time" id="gCi2" class="cg-gps-input" value="{{inicial.cierre2}}">
+            </div>
+          </div>
+
+          <div class="cg-gps-field">
+            <label>Observación de Horario</label>
+            <input type="text" id="gObs" class="cg-gps-input" value="{{inicial.observacion}}">
+          </div>
+
+          <p class="cg-gps-ts">creado_en: 2026-11-15 08:30:00 • actualizado_en: 2026-12-13 14:15:00 • Auditoría ISO 27000</p>
+          <button type="submit" class="cg-gps-submit-btn">Guardar Horario de Ubicación</button>
+        </form>
+      </section>
+
+      <section class="cg-gps-card">
+        <h2 class="cg-gps-card-title">Listado de Horarios Semanales por Ubicación</h2>
+        <div class="cg-gps-toolbar">
+          <input type="text" id="gpsSearch" class="cg-gps-input" placeholder="Buscar sede, día u observación...">
+          <div class="cg-gps-pills">
+            <button type="button" class="cg-gps-fpill is-active" data-gps-filter="ALL">Todos</button>
+            <button type="button" class="cg-gps-fpill" data-gps-filter="PRINCIPAL">Sede Principal</button>
+            <button type="button" class="cg-gps-fpill" data-gps-filter="24H">24 Horas</button>
+            <button type="button" class="cg-gps-fpill" data-gps-filter="CERRADO">Cerrado</button>
+          </div>
+        </div>
+
+        <div class="cg-gps-table-wrap">
+          <table class="cg-gps-table">
+            <thead>
+              <tr>
+                <th>ID / Sede / Código</th>
+                <th>Día / Estado</th>
+                <th>Horarios / Jornada</th>
+                <th>Observación</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="gpsTableBody"></tbody>
+          </table>
+        </div>
+
+        <footer class="cg-gps-pag">
+          <span id="gpsCountText">Mostrando horarios</span>
+          <a href="/panel/usuario-app/geolocalizacion" class="cg-gps-back-link">← Volver a Subpanel Geolocalización</a>
+        </footer>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script>window.__GPS_INITIAL__ = {{{datosJson}}};</script>
+<script src="/js/cruds/geolocalizacion.js"></script>

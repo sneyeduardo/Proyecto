@@ -1,0 +1,125 @@
+<link rel="stylesheet" href="/css/geolocalizacion.css">
+
+<main class="cg-gps-wrapper" data-gps-modulo="mapa">
+  <div class="cg-gps-container">
+    <div class="cg-gps-topbar">
+      <h1 class="cg-gps-topbar-title">Directorio Geoespacial GPS • Mapa de Sedes, Sucursales y Cobertura (vw_actores_mapa_ubicaciones)</h1>
+      <div class="cg-gps-top-actions">
+        <button type="button" class="cg-gps-btn-dark" id="btnGpsCerca"><i class="fa fa-crosshairs"></i> Cerca de Mí (GPS)</button>
+        <div class="cg-gps-view-switch">
+          <button type="button" class="cg-gps-vbtn is-active" data-map-view="split">Split View</button>
+          <button type="button" class="cg-gps-vbtn" data-map-view="mapa">Mapa</button>
+          <button type="button" class="cg-gps-vbtn" data-map-view="lista">Lista</button>
+        </div>
+        <a href="/cruds/gps-ubicaciones" class="cg-gps-btn-red">+ Registrar Ubicación</a>
+      </div>
+    </div>
+
+    <section class="cg-gps-ad-wrap">
+      <div class="cg-gps-ad-meta">
+        <span>Publicidad / Espacio Publicitario · Anuncio Publicitario / Patrocinado</span>
+        <span>Anuncio Patrocinado</span>
+      </div>
+      <div class="cg-gps-ad-banner">
+        <div>
+          <h2>ACEROS ANDES • SUMINISTRO ESTRUCTURAL Y OBRAS</h2>
+          <p>Calidad en Acero, Perfiles y Maquinaria para tu Obra</p>
+        </div>
+        <a href="/directorio/proveedores" class="cg-gps-ad-cta">Ver Catálogo</a>
+      </div>
+    </section>
+
+    <div class="cg-gps-cat-bar">
+      <button type="button" class="cg-gps-cat-pill is-active" data-map-filter="ALL"><span class="cg-gps-dot is-blue"></span> Todos (148)</button>
+      <button type="button" class="cg-gps-cat-pill" data-map-filter="SEDE_PRINCIPAL"><span class="cg-gps-dot is-navy"></span> Sede Principal (64)</button>
+      <button type="button" class="cg-gps-cat-pill" data-map-filter="SUCURSAL_TIENDA"><span class="cg-gps-dot is-teal"></span> Sucursal / Tienda (42)</button>
+      <button type="button" class="cg-gps-cat-pill" data-map-filter="OFICINA_TECNICA"><span class="cg-gps-dot is-blue"></span> Oficina Técnica (24)</button>
+      <button type="button" class="cg-gps-cat-pill" data-map-filter="ALMACEN_DEPOSITO"><span class="cg-gps-dot is-amber"></span> Almacén / Depósito (18)</button>
+      <button type="button" class="cg-gps-cat-pill" data-map-filter="RETIRO"><span class="cg-gps-dot is-green"></span> Retiro en Tienda</button>
+      <button type="button" class="cg-gps-cat-pill" data-map-filter="PESADO"><span class="cg-gps-dot is-red"></span> Transporte Pesado</button>
+    </div>
+
+    <div class="cg-gps-map-grid" id="gpsMapGrid">
+      <!-- Mapa interactivo -->
+      <section class="cg-gps-card" id="gpsMapSection">
+        <h2 class="cg-gps-card-title">Mapa Interactivo de Actores y Cobertura GPS</h2>
+        <div class="cg-gps-map-stage">
+          <div class="cg-gps-map-gridlines"></div>
+
+          <div class="cg-gps-zoom-col">
+            <button type="button" id="btnZoomIn" aria-label="Acercar">+</button>
+            <button type="button" id="btnZoomOut" aria-label="Alejar">−</button>
+          </div>
+
+          <div class="cg-gps-map-tools">
+            <select id="gpsRadioSelect" class="cg-gps-radio-sel" aria-label="Radio de cobertura">
+              <option value="10">Radio: 10 km</option>
+              <option value="15" selected>Radio: 15 km</option>
+              <option value="30">Radio: 30 km</option>
+              <option value="50">Radio: 50 km</option>
+            </select>
+          </div>
+
+          <div class="cg-gps-coverage-ring" id="gpsCoverageRing"></div>
+
+          <!-- Etiquetas de zonas referenciales -->
+          <span class="cg-gps-zone-lbl" style="left:12%;top:22%;">Caracas</span>
+          <span class="cg-gps-zone-lbl" style="left:21%;top:55%;">Altamira</span>
+          <span class="cg-gps-zone-lbl" style="left:41%;top:72%;">Los Ruices</span>
+          <span class="cg-gps-zone-lbl" style="left:58%;top:80%;">Chacao</span>
+          <span class="cg-gps-zone-lbl" style="left:70%;top:64%;">El Marqués</span>
+
+          <div id="gpsMarkersLayer"></div>
+
+          <!-- Popup de sede activa -->
+          <div class="cg-gps-popup" id="gpsPopup">
+            <span class="cg-gps-popup-type" id="popTipo">{{sedeInicial.tipoCodigo}}</span>
+            <p class="cg-gps-popup-title">
+              <strong id="popNombre">{{sedeInicial.nombreUbicacion}}</strong> · <span id="popActor">{{sedeInicial.actorNombre}}</span>
+              <span class="cg-gps-verif">✓ Verificado</span>
+            </p>
+            <p class="cg-gps-popup-meta" id="popCodigo">{{sedeInicial.codigo}} · {{sedeInicial.tipoCodigo}}</p>
+            <p class="cg-gps-popup-meta" id="popDir">{{sedeInicial.direccion}}</p>
+            <p class="cg-gps-popup-meta" id="popCoords">Plus Code: {{sedeInicial.plusCode}} | Lat: {{sedeInicial.latitud}}, Lon: {{sedeInicial.longitud}}</p>
+            <a href="https://maps.google.com/?q={{sedeInicial.latitud}},{{sedeInicial.longitud}}" target="_blank" rel="noopener" class="cg-gps-popup-cta" id="popMapsLink">
+              Cómo Llegar / Google Maps
+            </a>
+          </div>
+
+          <span class="cg-gps-map-caption" id="gpsMapCaption">APROXIMADO_ZONA • Radio 15 km</span>
+        </div>
+      </section>
+
+      <!-- Columna derecha: Detalle + Cercanas -->
+      <aside class="cg-gps-map-side" id="gpsSideSection">
+        <section class="cg-gps-card">
+          <div class="cg-gps-det-head">
+            <div>
+              <h2 class="cg-gps-det-title" id="detNombre">{{sedeInicial.nombreUbicacion}}</h2>
+              <p class="cg-gps-det-actor"><span id="detActor">{{sedeInicial.actorNombre}}</span> • <span class="cg-gps-kyb"><i class="fa fa-check-circle"></i> KYB Verificado</span></p>
+              <p class="cg-gps-det-meta"><strong>Contacto:</strong> <span id="detContacto">{{sedeInicial.contacto}}</span> • <span id="detTel">{{sedeInicial.telefono}}</span></p>
+              <p class="cg-gps-det-meta"><strong>Horario:</strong> <span id="detHorario">{{sedeInicial.horario}}</span></p>
+            </div>
+            <span class="cg-gps-verif-badge" id="detVerif">{{sedeInicial.verificacion}}</span>
+          </div>
+
+          <div class="cg-gps-services" id="detServicios"></div>
+
+          <div class="cg-gps-det-actions">
+            <a href="https://wa.me/584125550192" target="_blank" rel="noopener" class="cg-gps-btn-red" id="detWaLink">Contactar / WhatsApp Sede</a>
+            <a href="/directorio/proveedores" class="cg-gps-btn-outline-dark">Ver Ficha del Actor</a>
+          </div>
+        </section>
+
+        <section class="cg-gps-card">
+          <h2 class="cg-gps-card-title">Ubicaciones y Sucursales Cercanas (Lista)</h2>
+          <input type="text" id="gpsNearbySearch" class="cg-gps-input" placeholder="Buscar por cercanía, sector o tipo..." style="margin-bottom:10px;">
+          <div id="gpsNearbyList" class="cg-gps-nearby-list"></div>
+        </section>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<script>window.__GPS_INITIAL__ = {{{datosJson}}};</script>
+<script src="/js/cruds/geolocalizacion.js"></script>

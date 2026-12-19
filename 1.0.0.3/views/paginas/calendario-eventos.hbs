@@ -1,0 +1,176 @@
+<link rel="stylesheet" href="/css/calendario.css">
+
+<main class="cg-cal-wrapper" data-cal-modulo="vista-publica">
+  <div class="cg-cal-container">
+
+    <div class="cg-cal-topbar">
+      <h1 class="cg-cal-topbar-title">Calendario de Eventos del Sector Construcción • Vista Pública (vw_calendario_eventos_publico)</h1>
+      <div class="cg-cal-top-actions">
+        <a href="/cruds/calendario-eventos" class="cg-cal-btn-outline">+ Proponer Evento</a>
+        <div class="cg-cal-view-switch" role="group">
+          <button type="button" class="cg-cal-vbtn is-active" data-cal-view="mes">Mes</button>
+          <button type="button" class="cg-cal-vbtn" data-cal-view="semana">Semana</button>
+          <button type="button" class="cg-cal-vbtn" data-cal-view="lista">Lista</button>
+        </div>
+        <button type="button" class="cg-cal-btn-red" id="btnCalSoloDestacados">
+          <i class="fa fa-star"></i> Destacados
+        </button>
+      </div>
+    </div>
+
+    <!-- Banner patrocinado superior -->
+    <section class="cg-cal-ad-wrap">
+      <div class="cg-cal-ad-meta">
+        <span>Publicidad / Espacio Publicitario · Anuncio Patrocinado</span>
+        <span>Anuncio Patrocinado</span>
+      </div>
+      <div class="cg-cal-ad-banner">
+        <div>
+          <h2>ACEROS ANDES • SUMINISTRO ESTRUCTURAL Y OBRAS</h2>
+          <p>Calidad en Acero, Perfiles y Maquinaria para tu Obra</p>
+        </div>
+        <a href="/directorio/proveedores" class="cg-cal-ad-cta">Ver Catálogo</a>
+      </div>
+    </section>
+
+    <!-- Filtros por categoría -->
+    <div class="cg-cal-cat-bar" role="tablist">
+      {{#each categoriasFiltro}}
+        <button type="button" class="cg-cal-cat-pill {{#if activo}}is-active{{/if}}" data-cal-cat="{{clave}}">
+          {{#if color}}<span class="cg-cal-dot is-{{color}}"></span>{{/if}}
+          <span>{{etiqueta}} ({{conteo}})</span>
+        </button>
+      {{/each}}
+    </div>
+
+    <!-- Grid principal -->
+    <div class="cg-cal-public-grid">
+      <!-- Izquierda: Calendario mensual -->
+      <section class="cg-cal-card">
+        <header class="cg-cal-month-head">
+          <div class="cg-cal-month-nav">
+            <button type="button" class="cg-cal-step" id="btnCalPrev" aria-label="Mes anterior"><i class="fa fa-chevron-left"></i></button>
+            <button type="button" class="cg-cal-today" id="btnCalToday">Hoy</button>
+            <button type="button" class="cg-cal-step" id="btnCalNext" aria-label="Mes siguiente"><i class="fa fa-chevron-right"></i></button>
+            <h2 class="cg-cal-month-title" id="calMonthLabel">Diciembre 2026</h2>
+          </div>
+
+          <div class="cg-cal-mode-tabs">
+            <button type="button" class="cg-cal-mtab is-active" data-cal-view="mes">Mes</button>
+            <button type="button" class="cg-cal-mtab" data-cal-view="semana">Semana</button>
+            <button type="button" class="cg-cal-mtab" data-cal-view="lista">Lista</button>
+            <button type="button" class="cg-cal-mtab" data-cal-view="agenda">Agenda</button>
+          </div>
+        </header>
+
+        <div id="calGridView">
+          <div class="cg-cal-weekdays">
+            {{#each diasSemana}}
+              <div>{{this}}</div>
+            {{/each}}
+          </div>
+
+          <div class="cg-cal-days">
+            {{#each semanas}}
+              {{#each this}}
+                <div class="cg-cal-day {{#if esHoy}}is-today{{/if}}">
+                  <span class="cg-cal-day-num">{{dia}}</span>
+                  {{#if evento}}
+                    <button
+                      type="button"
+                      class="cg-cal-chip is-{{evento.variante}}"
+                      data-cal-event-id="{{evento.id}}"
+                      data-cal-cat="{{evento.categoria}}"
+                      data-cal-mod="{{evento.modalidad}}"
+                      data-cal-acc="{{evento.acceso}}"
+                    >
+                      <span class="cg-cal-chip-time">
+                        {{#if evento.icono}}<i class="{{evento.icono}}"></i>{{/if}} {{evento.hora}}
+                      </span>
+                      <span class="cg-cal-chip-title">{{evento.titulo}}</span>
+                    </button>
+                  {{/if}}
+                </div>
+              {{/each}}
+            {{/each}}
+          </div>
+        </div>
+
+        <div id="calListView" hidden>
+          <!-- Se llena dinámicamente cuando el usuario selecciona Lista / Agenda -->
+        </div>
+
+        <footer class="cg-cal-foot">
+          <div class="cg-cal-legend">
+            <span>Modalidad:</span>
+            <button type="button" class="cg-cal-lchip" data-cal-mod-filter="Presencial">Presencial</button>
+            <button type="button" class="cg-cal-lchip" data-cal-mod-filter="Virtual">Virtual</button>
+            <button type="button" class="cg-cal-lchip" data-cal-mod-filter="Híbrido">Híbrido</button>
+            <span class="cg-cal-lsep">Acceso:</span>
+            <button type="button" class="cg-cal-lchip" data-cal-acc-filter="Gratuito">Gratuito</button>
+            <button type="button" class="cg-cal-lchip" data-cal-acc-filter="Pago">Pago</button>
+          </div>
+          <div class="cg-cal-stats">
+            42 eventos agendados • 18,450 interesados registrados • 5 eventos esta semana
+          </div>
+        </footer>
+      </section>
+
+      <!-- Derecha: Destacado + Agenda -->
+      <aside class="cg-cal-side">
+        <section class="cg-cal-card">
+          <h2 class="cg-cal-side-title"><i class="fa fa-star cg-star-gold"></i> Evento Destacado del Mes</h2>
+          <div class="cg-cal-feat-wrap">
+            <div class="cg-cal-poster">
+              <span class="cg-cal-poster-tag">CONSTRUGUÍA</span>
+              <strong id="featPosterTitle">{{destacado.titulo}}</strong>
+              <small>Caracas 2026</small>
+            </div>
+            <div class="cg-cal-feat-info">
+              <div class="cg-cal-badges">
+                <span class="cg-cal-badge is-amber">DESTACADO</span>
+                <span class="cg-cal-badge is-teal" id="featBadgeTipo">{{destacado.badgeTipo}}</span>
+                <span class="cg-cal-badge is-gray" id="featBadgeMod">{{destacado.modalidad}}</span>
+              </div>
+              <h3 id="featTitulo">{{destacado.titulo}}</h3>
+              <p class="cg-cal-fmeta" id="featFecha">{{destacado.fechaHora}}</p>
+              <p class="cg-cal-fmeta" id="featRecinto">Recinto: {{destacado.recinto}}</p>
+              <p class="cg-cal-forg">
+                Organizado por: <strong id="featOrg">{{destacado.organizador}}</strong>
+                <span class="cg-cal-verif"><i class="fa fa-check-circle"></i> Verificado</span>
+              </p>
+              <div class="cg-cal-fstats">
+                <span id="featVistas"><i class="fa fa-eye"></i> {{destacado.vistas}}</span>
+                <span id="featInteres"><i class="fa fa-user-o"></i> {{destacado.interesados}}</span>
+              </div>
+              <div class="cg-cal-factions">
+                <button type="button" class="cg-cal-btn-red" id="btnCalRegistrar">Registrarse / Ver Detalles</button>
+                <button type="button" class="cg-cal-btn-light" id="btnCalInteres">Marcar Interés <i class="fa fa-star cg-star-gold"></i></button>
+              </div>
+              <div id="calPublicMsg" class="cg-cal-inline-msg" hidden></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="cg-cal-card">
+          <h2 class="cg-cal-side-title">Próximos Eventos en Agenda (Lista)</h2>
+          <div class="cg-cal-agenda">
+            {{#each agenda}}
+              <article class="cg-cal-agenda-item" data-cal-event-id="{{id}}">
+                <div>
+                  <h3>{{titulo}}</h3>
+                  <p>{{meta}}</p>
+                </div>
+                <span class="cg-cal-org-pill is-{{variante}}">{{organizador}}</span>
+              </article>
+            {{/each}}
+          </div>
+        </section>
+      </aside>
+    </div>
+
+  </div>
+</main>
+
+<script>window.__CAL_PUBLIC_MAP__ = {{{eventosMapaJson}}};</script>
+<script src="/js/cruds/calendario.js"></script>

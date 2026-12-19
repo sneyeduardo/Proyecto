@@ -1,3 +1,5 @@
+<link rel="stylesheet" href="/css/macro-grid-5.css">
+
 <!-- ==================== CONTENIDO PRINCIPAL ==================== -->
 <main class="cg-main cg-main--home">
 
@@ -18,8 +20,8 @@
 
   <div class="cg-container">
 
-    <!-- ==================== BOTONERA MACRO (4 TARJETAS SUPERPUESTAS) ==================== -->
-    <section class="cg-macro-grid" aria-label="Accesos principales de ConstruGuía">
+    <!-- ==================== BOTONERA MACRO (5 TARJETAS EN LÍNEA) ==================== -->
+    <section class="cg-macro-grid cg-macro-grid--5" aria-label="Accesos principales de ConstruGuía">
 
       <!-- 1. MarketPlace -->
       <a href="#productos-tendencia" class="cg-macro-card cg-macro-card--red">
@@ -40,7 +42,7 @@
       </a>
 
       <!-- 2. Pizarra Interactiva -->
-      <a href="/Registro_Natural" class="cg-macro-card cg-macro-card--blue">
+      <a href="/cruds/pizarra-solicitudes" class="cg-macro-card cg-macro-card--blue">
         <div class="cg-macro-card__top">
           <span class="cg-macro-card__icon">
             <svg viewBox="0 0 48 48" width="44" height="44" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -58,7 +60,7 @@
       </a>
 
       <!-- 3. Noticias y Novedades -->
-      <a href="#" class="cg-macro-card cg-macro-card--navy">
+      <a href="/noticias" class="cg-macro-card cg-macro-card--navy">
         <div class="cg-macro-card__top">
           <span class="cg-macro-card__icon">
             <svg viewBox="0 0 48 48" width="44" height="44" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -77,7 +79,7 @@
       </a>
 
       <!-- 4. Blogs -->
-      <a href="/blog-grid.html" class="cg-macro-card cg-macro-card--steel">
+      <a href="/blog" class="cg-macro-card cg-macro-card--steel">
         <div class="cg-macro-card__top">
           <span class="cg-macro-card__icon">
             <svg viewBox="0 0 48 48" width="44" height="44" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -91,6 +93,27 @@
         <h2 class="cg-macro-card__title">Blogs</h2>
         <p class="cg-macro-card__desc">Guías técnicas, ingeniería civil, arquitectura y casos de éxito</p>
         <span class="cg-macro-card__link">Explorar Artículos <span class="cg-arrow">&rarr;</span></span>
+      </a>
+
+      <!-- 5. Calendario de Eventos -->
+      <a href="/calendario" class="cg-macro-card cg-macro-card--teal">
+        <div class="cg-macro-card__top">
+          <span class="cg-macro-card__icon">
+            <svg viewBox="0 0 48 48" width="44" height="44" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="8" y="11" width="32" height="29" rx="3" stroke="#070B57" stroke-width="2.4"/>
+              <path d="M8 19H40" stroke="#070B57" stroke-width="2.4"/>
+              <path d="M16 7V13M32 7V13" stroke="#0F766E" stroke-width="2.6" stroke-linecap="round"/>
+              <rect x="14" y="24" width="6" height="5" rx="1" fill="#0F766E"/>
+              <rect x="23" y="24" width="6" height="5" rx="1" fill="#0F766E" fill-opacity="0.45"/>
+              <rect x="14" y="32" width="6" height="4" rx="1" fill="#070B57" fill-opacity="0.35"/>
+              <rect x="23" y="32" width="11" height="4" rx="1" fill="#E61919" fill-opacity="0.85"/>
+            </svg>
+          </span>
+          <i class="fa fa-angle-right cg-macro-card__chevron"></i>
+        </div>
+        <h2 class="cg-macro-card__title">Calendario de Eventos</h2>
+        <p class="cg-macro-card__desc">Calendario de eventos, exposiciones y mucho más</p>
+        <span class="cg-macro-card__link">Explorar Calendario de Eventos <span class="cg-arrow">&rarr;</span></span>
       </a>
 
     </section>

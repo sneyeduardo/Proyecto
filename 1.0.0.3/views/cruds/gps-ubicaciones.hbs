@@ -1,0 +1,187 @@
+<link rel="stylesheet" href="/css/geolocalizacion.css">
+
+<main class="cg-gps-wrapper" data-gps-modulo="ubicaciones">
+  <div class="cg-gps-container">
+    <div class="cg-gps-topbar">
+      <h1 class="cg-gps-topbar-title">Geolocalización GPS de Actores • Ubicaciones y Sede Principal (actores_ubicaciones_gps)</h1>
+      <div class="cg-gps-top-actions">
+        <button type="button" class="cg-gps-btn-white" id="btnGpsNew">Nuevo Registro</button>
+        <button type="button" class="cg-gps-btn-dark" id="btnGpsEdit">Editar</button>
+        <button type="button" class="cg-gps-btn-red" id="btnGpsSaveTop">Guardar Cambios</button>
+        <button type="button" class="cg-gps-btn-dark" id="btnGpsDeleteTop">Eliminar</button>
+      </div>
+    </div>
+
+    <section class="cg-gps-ad-wrap">
+      <div class="cg-gps-ad-meta"><span>Publicidad / Espacio Publicitario · Anuncio Publicitario / Patrocinado</span></div>
+      <div class="cg-gps-ad-banner">
+        <div>
+          <h2>ACEROS ANDES • SUMINISTRO ESTRUCTURAL Y OBRAS</h2>
+          <p>Calidad en Acero, Perfiles y Maquinaria para tu Obra</p>
+        </div>
+        <a href="/directorio/proveedores" class="cg-gps-ad-cta">Ver Catálogo</a>
+      </div>
+    </section>
+
+    <div id="gpsFeedback" class="cg-gps-feedback" hidden></div>
+
+    <div class="cg-gps-crud-grid">
+      <section class="cg-gps-card">
+        <h2 class="cg-gps-card-title">Registro / Edición de Ubicación GPS y Sede</h2>
+        <form id="gpsForm" class="cg-gps-form" novalidate>
+          <input type="hidden" id="gIdHidden" value="{{inicial.id}}">
+
+          <div class="cg-gps-row-2">
+            <div class="cg-gps-field">
+              <label>ID / Código Ubicación</label>
+              <div class="cg-gps-id-pair">
+                <input type="text" id="gIdDisplay" class="cg-gps-input is-ro" value="#{{inicial.id}}" readonly>
+                <input type="text" id="gCodigo" class="cg-gps-input is-ro" value="{{inicial.codigo}}" readonly>
+              </div>
+            </div>
+            <div class="cg-gps-field">
+              <label>Actor Comercial (actor_id · FK) <span class="cg-req">*</span></label>
+              <input type="text" id="gActor" class="cg-gps-input" value="{{inicial.actorTexto}}" required>
+            </div>
+          </div>
+
+          <div class="cg-gps-row-2">
+            <div class="cg-gps-field">
+              <label>Tipo Ubicación <span class="cg-req">*</span></label>
+              <select id="gTipo" class="cg-gps-select">
+                {{#each tipos}}
+                  <option value="{{codigo}}">{{codigo}} · {{nombre}}</option>
+                {{/each}}
+              </select>
+            </div>
+            <div class="cg-gps-field">
+              <label>Sede Principal <span class="cg-req">*</span></label>
+              <select id="gSedePrincipal" class="cg-gps-select">
+                <option value="1">Sí · Sede Principal</option>
+                <option value="0">No · Sucursal / Adicional</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="cg-gps-row-2">
+            <div class="cg-gps-field">
+              <label>Nombre Ubicación <span class="cg-req">*</span></label>
+              <input type="text" id="gNombre" class="cg-gps-input" value="{{inicial.nombreUbicacion}}" required>
+            </div>
+            <div class="cg-gps-field">
+              <label>Alias Corto</label>
+              <input type="text" id="gAlias" class="cg-gps-input" value="{{inicial.aliasCorto}}">
+            </div>
+          </div>
+
+          <div class="cg-gps-field">
+            <label>País / Estado / Municipio <span class="cg-req">*</span></label>
+            <div class="cg-gps-row-3">
+              <input type="text" id="gPais" class="cg-gps-input" value="{{inicial.pais}}" required>
+              <input type="text" id="gEstado" class="cg-gps-input" value="{{inicial.estado}}" required>
+              <input type="text" id="gMunicipio" class="cg-gps-input" value="{{inicial.municipio}}" required>
+            </div>
+          </div>
+
+          <div class="cg-gps-field">
+            <label>Dirección Línea 1 <span class="cg-req">*</span></label>
+            <input type="text" id="gDireccion" class="cg-gps-input" value="{{inicial.direccion}}" required>
+          </div>
+
+          <div class="cg-gps-field">
+            <label>Punto de Referencia</label>
+            <input type="text" id="gReferencia" class="cg-gps-input" value="{{inicial.referencia}}">
+          </div>
+
+          <div class="cg-gps-row-2">
+            <div class="cg-gps-field">
+              <label>Latitud GPS <span class="cg-req">*</span></label>
+              <input type="text" id="gLat" class="cg-gps-input" value="{{inicial.latitud}}" required>
+            </div>
+            <div class="cg-gps-field">
+              <label>Longitud GPS <span class="cg-req">*</span></label>
+              <div class="cg-gps-lon-pair">
+                <input type="text" id="gLon" class="cg-gps-input" value="{{inicial.longitud}}" required>
+                <span class="cg-gps-srid">POINT SRID 4326</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cg-gps-row-2">
+            <div class="cg-gps-field">
+              <label>Privacidad GPS <span class="cg-req">*</span></label>
+              <select id="gPrivacidad" class="cg-gps-select">
+                <option value="EXACTO_PUBLICO">EXACTO_PUBLICO (Exacto en mapa)</option>
+                <option value="APROXIMADO_ZONA">APROXIMADO_ZONA (Radio de zona)</option>
+                <option value="SOLO_CONTACTO_APROBADO">SOLO_CONTACTO_APROBADO</option>
+              </select>
+            </div>
+            <div class="cg-gps-field">
+              <label>Radio Cobertura (km)</label>
+              <input type="number" id="gRadio" class="cg-gps-input" min="1" max="500" value="{{inicial.radioKm}}">
+            </div>
+          </div>
+
+          <div class="cg-gps-row-2">
+            <div class="cg-gps-field">
+              <label>Verificación GPS <span class="cg-req">*</span></label>
+              <select id="gVerif" class="cg-gps-select">
+                <option value="VERIFICADA_MAPA">VERIFICADA_MAPA</option>
+                <option value="VERIFICADA_CAMPO">VERIFICADA_CAMPO</option>
+                <option value="NO_VERIFICADA">NO_VERIFICADA</option>
+              </select>
+            </div>
+            <div class="cg-gps-field">
+              <label>Estatus <span class="cg-req">*</span></label>
+              <select id="gEstatus" class="cg-gps-select">
+                <option value="ACTIVO">ACTIVO</option>
+                <option value="INACTIVO">INACTIVO</option>
+                <option value="CERRADO_TEMPORAL">CERRADO_TEMPORAL</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="cg-gps-submit-btn">Guardar Ubicación GPS</button>
+          <p class="cg-gps-ts">creado_en: 2026-11-15 08:30:00 • actualizado_en: 2026-12-13 14:15:00 • Auditoría ISO 27000</p>
+        </form>
+      </section>
+
+      <section class="cg-gps-card">
+        <h2 class="cg-gps-card-title">Listado de Ubicaciones GPS y Sedes de Actores</h2>
+        <div class="cg-gps-toolbar">
+          <input type="text" id="gpsSearch" class="cg-gps-input" placeholder="Buscar código, actor, sede o ciudad...">
+          <div class="cg-gps-pills">
+            <button type="button" class="cg-gps-fpill is-active" data-gps-filter="ALL">Todos</button>
+            <button type="button" class="cg-gps-fpill" data-gps-filter="SEDE_PRINCIPAL">SEDE_PRINCIPAL</button>
+            <button type="button" class="cg-gps-fpill" data-gps-filter="ACTIVO">ACTIVO</button>
+            <button type="button" class="cg-gps-fpill" data-gps-filter="VERIFICADA_MAPA">VERIFICADA_MAPA</button>
+          </div>
+        </div>
+
+        <div class="cg-gps-table-wrap">
+          <table class="cg-gps-table">
+            <thead>
+              <tr>
+                <th>ID / Código</th>
+                <th>Ubicación / Actor</th>
+                <th>Geografía / Dirección</th>
+                <th>Coordenadas / Privacidad</th>
+                <th>Tipo / Estatus</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="gpsTableBody"></tbody>
+          </table>
+        </div>
+
+        <footer class="cg-gps-pag">
+          <span id="gpsCountText">Mostrando ubicaciones</span>
+          <a href="/directorio/mapa-gps" class="cg-gps-back-link">Ver en Mapa Geoespacial ↗</a>
+        </footer>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script>window.__GPS_INITIAL__ = {{{datosJson}}};</script>
+<script src="/js/cruds/geolocalizacion.js"></script>

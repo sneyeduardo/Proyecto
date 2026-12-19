@@ -1,0 +1,111 @@
+<link rel="stylesheet" href="/css/calendario.css">
+
+<main class="cg-cal-wrapper" data-cal-modulo="auditoria">
+  <div class="cg-cal-container">
+    <div class="cg-cal-topbar">
+      <h1 class="cg-cal-topbar-title">Calendario de Eventos • Auditoría ISO 27000 (calendario_eventos_auditoria)</h1>
+      <div class="cg-cal-top-actions">
+        <button type="button" class="cg-cal-btn-white" id="btnCalNew">Nuevo Registro</button>
+        <button type="button" class="cg-cal-btn-dark" id="btnCalEdit">Editar</button>
+        <button type="button" class="cg-cal-btn-red" id="btnCalSaveTop">Guardar Cambios</button>
+        <button type="button" class="cg-cal-btn-dark" id="btnCalDeleteTop">Eliminar</button>
+      </div>
+    </div>
+
+    <div id="calFeedback" class="cg-cal-feedback" hidden></div>
+
+    <div class="cg-cal-crud-grid">
+      <section class="cg-cal-card">
+        <h2 class="cg-cal-card-title">Registro / Detalle de Auditoría ISO 27000</h2>
+        <form id="calForm" class="cg-cal-form" novalidate>
+          <input type="hidden" id="fIdHidden" value="{{inicial.idAuditoria}}">
+
+          <div class="cg-cal-field">
+            <label>ID Auditoría (auditoria_id)</label>
+            <input type="text" id="fIdDisplay" class="cg-cal-input is-ro" value="#{{inicial.idAuditoria}}" readonly>
+          </div>
+
+          <div class="cg-cal-field">
+            <label>Evento Asociado (evento_id · FK) <span class="cg-req">*</span></label>
+            <input type="text" id="fEventoTexto" class="cg-cal-input" value="{{inicial.eventoTexto}}" required>
+          </div>
+
+          <div class="cg-cal-field">
+            <label>Usuario de App (usuario_app_id · FK) <span class="cg-req">*</span></label>
+            <input type="text" id="fUsuario" class="cg-cal-input" value="{{inicial.usuarioApp}}" required>
+          </div>
+
+          <div class="cg-cal-field">
+            <label>Acción Ejecutada (accion) <span class="cg-req">*</span></label>
+            <select id="fAccion" class="cg-cal-select">
+              <option value="CAMBIO_ESTATUS">CAMBIO_ESTATUS</option>
+              <option value="CREAR">CREAR</option>
+              <option value="EDITAR">EDITAR</option>
+              <option value="ELIMINAR_LOGICO">ELIMINAR_LOGICO</option>
+            </select>
+            <small class="cg-cal-help">CREAR / EDITAR / CAMBIO_ESTATUS / ELIMINAR_LOGICO</small>
+          </div>
+
+          <div class="cg-cal-row-2">
+            <div class="cg-cal-field">
+              <label>Estatus Anterior</label>
+              <input type="text" id="fEstAnt" class="cg-cal-input is-ro" value="{{inicial.estatusAnterior}}">
+            </div>
+            <div class="cg-cal-field">
+              <label>Estatus Nuevo</label>
+              <input type="text" id="fEstNvo" class="cg-cal-input is-ro" value="{{inicial.estatusNuevo}}">
+            </div>
+          </div>
+
+          <div class="cg-cal-field">
+            <label>Creado en (creado_en)</label>
+            <input type="text" id="fFecha" class="cg-cal-input is-ro" value="{{inicial.fechaHora}}" readonly>
+          </div>
+
+          <div class="cg-cal-field">
+            <label>Detalle de Cambio (VARCHAR(255)) <span class="cg-req">*</span></label>
+            <textarea id="fDetalle" class="cg-cal-textarea" rows="2" maxlength="255">{{inicial.detalle}}</textarea>
+          </div>
+
+          <button type="submit" class="cg-cal-submit-btn">Registrar / Guardar Auditoría</button>
+        </form>
+      </section>
+
+      <section class="cg-cal-card">
+        <h2 class="cg-cal-card-title">Listado de Trazabilidad de Eventos</h2>
+        <div class="cg-cal-toolbar">
+          <input type="text" id="calSearch" class="cg-cal-input" placeholder="Buscar auditoría, evento, usuario o acción...">
+          <div class="cg-cal-pills">
+            <button type="button" class="cg-cal-fpill is-active" data-cal-filter="ALL">Todos</button>
+            <button type="button" class="cg-cal-fpill" data-cal-filter="CREAR">CREAR</button>
+            <button type="button" class="cg-cal-fpill" data-cal-filter="EDITAR">EDITAR</button>
+            <button type="button" class="cg-cal-fpill" data-cal-filter="CAMBIO_ESTATUS">CAMBIO_ESTATUS</button>
+            <button type="button" class="cg-cal-fpill" data-cal-filter="ELIMINAR_LOGICO">ELIMINAR</button>
+          </div>
+        </div>
+
+        <div class="cg-cal-table-wrap">
+          <table class="cg-cal-table">
+            <thead>
+              <tr>
+                <th>ID / Evento</th>
+                <th>Acción / Cambios</th>
+                <th>Usuario / Fecha</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="calTableBody"></tbody>
+          </table>
+        </div>
+
+        <footer class="cg-cal-pag">
+          <span id="calCountText">Mostrando auditorías</span>
+          <a href="/panel/usuario-app/calendario" class="cg-cal-back-link">← Volver a Subpanel Calendario</a>
+        </footer>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script>window.__CAL_INITIAL__ = {{{datosJson}}};</script>
+<script src="/js/cruds/calendario.js"></script>

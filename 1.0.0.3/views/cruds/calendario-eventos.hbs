@@ -1,0 +1,183 @@
+<link rel="stylesheet" href="/css/calendario.css">
+
+<main class="cg-cal-wrapper" data-cal-modulo="eventos">
+  <div class="cg-cal-container">
+    <div class="cg-cal-topbar">
+      <h1 class="cg-cal-topbar-title">Calendario de Eventos • Gestión de Eventos (calendario_eventos)</h1>
+      <div class="cg-cal-top-actions">
+        <button type="button" class="cg-cal-btn-white" id="btnCalNew">Nuevo Registro</button>
+        <button type="button" class="cg-cal-btn-dark" id="btnCalEdit">Editar</button>
+        <button type="button" class="cg-cal-btn-red" id="btnCalSaveTop">Guardar Cambios</button>
+        <button type="button" class="cg-cal-btn-dark" id="btnCalDeleteTop">Eliminar</button>
+      </div>
+    </div>
+
+    <div id="calFeedback" class="cg-cal-feedback" hidden></div>
+
+    <div class="cg-cal-crud-grid">
+      <section class="cg-cal-card">
+        <h2 class="cg-cal-card-title">Registro / Edición de Evento</h2>
+        <form id="calForm" class="cg-cal-form" novalidate>
+          <input type="hidden" id="fIdHidden" value="{{inicial.id}}">
+
+          <div class="cg-cal-row-2">
+            <div class="cg-cal-field">
+              <label>ID / Código Evento</label>
+              <div class="cg-cal-id-pair">
+                <input type="text" id="fIdDisplay" class="cg-cal-input is-ro" value="#{{inicial.id}}" readonly>
+                <input type="text" id="fCodigo" class="cg-cal-input is-ro" value="{{inicial.codigo}}" readonly>
+              </div>
+            </div>
+            <div class="cg-cal-field">
+              <label>Tipo de Evento <span class="cg-req">*</span></label>
+              <select id="fTipo" class="cg-cal-select">
+                {{#each tipos}}
+                  <option value="{{codigo}}">{{codigo}} · {{nombre}}</option>
+                {{/each}}
+              </select>
+            </div>
+          </div>
+
+          <div class="cg-cal-row-2">
+            <div class="cg-cal-field">
+              <label>Origen Publicación <span class="cg-req">*</span></label>
+              <select id="fOrigen" class="cg-cal-select">
+                <option value="PETICION_SUSCRIPTOR">PETICION_SUSCRIPTOR</option>
+                <option value="OFICIAL_PORTAL">OFICIAL_PORTAL</option>
+              </select>
+            </div>
+            <div class="cg-cal-field">
+              <label>Actor Anunciante (FK) <span class="cg-req">*</span></label>
+              <input type="text" id="fActor" class="cg-cal-input" value="{{inicial.actor}}" required>
+            </div>
+          </div>
+
+          <div class="cg-cal-field">
+            <label>Categoría / Subespecialidad <span class="cg-req">*</span></label>
+            <input type="text" id="fCategoria" class="cg-cal-input" value="{{inicial.categoria}}" required>
+          </div>
+
+          <div class="cg-cal-field">
+            <label>Título del Evento <span class="cg-req">*</span></label>
+            <input type="text" id="fTitulo" class="cg-cal-input" maxlength="150" value="{{inicial.titulo}}" required>
+          </div>
+
+          <div class="cg-cal-field">
+            <label>Slug URL (Único) <span class="cg-req">*</span></label>
+            <input type="text" id="fSlug" class="cg-cal-input" value="{{inicial.slug}}" required>
+          </div>
+
+          <div class="cg-cal-row-3">
+            <div class="cg-cal-field">
+              <label>Fecha y Hora Inicio <span class="cg-req">*</span></label>
+              <input type="text" id="fInicio" class="cg-cal-input" value="{{inicial.fechaInicio}}" required>
+            </div>
+            <div class="cg-cal-field">
+              <label>Fecha y Hora Fin <span class="cg-req">*</span></label>
+              <input type="text" id="fFin" class="cg-cal-input" value="{{inicial.fechaFin}}" required>
+            </div>
+            <div class="cg-cal-field">
+              <label>Zona Horaria</label>
+              <input type="text" id="fZona" class="cg-cal-input is-ro" value="{{inicial.zonaHoraria}}" readonly>
+            </div>
+          </div>
+
+          <div class="cg-cal-row-2">
+            <div class="cg-cal-field">
+              <label>Modalidad <span class="cg-req">*</span></label>
+              <select id="fModalidad" class="cg-cal-select">
+                <option value="PRESENCIAL">PRESENCIAL</option>
+                <option value="VIRTUAL">VIRTUAL</option>
+                <option value="HÍBRIDO">HÍBRIDO</option>
+              </select>
+            </div>
+            <div class="cg-cal-field">
+              <label>Recinto / Lugar <span class="cg-req">*</span></label>
+              <input type="text" id="fRecinto" class="cg-cal-input" value="{{inicial.recinto}}" required>
+            </div>
+          </div>
+
+          <div class="cg-cal-row-3">
+            <div class="cg-cal-field">
+              <label>Tipo Acceso <span class="cg-req">*</span></label>
+              <select id="fAcceso" class="cg-cal-select">
+                <option value="PAGO">PAGO</option>
+                <option value="GRATUITO">GRATUITO</option>
+              </select>
+            </div>
+            <div class="cg-cal-field">
+              <label>Costo Ref. USD</label>
+              <input type="text" id="fCosto" class="cg-cal-input" value="{{inicial.costoUsd}}">
+            </div>
+            <div class="cg-cal-field">
+              <label>Cupo Máx.</label>
+              <input type="text" id="fCupo" class="cg-cal-input" value="{{inicial.cupoMax}}">
+            </div>
+          </div>
+
+          <div class="cg-cal-row-2">
+            <div class="cg-cal-field">
+              <label>Estatus Evento <span class="cg-req">*</span></label>
+              <select id="fEstatus" class="cg-cal-select">
+                <option value="PUBLICADO">PUBLICADO</option>
+                <option value="PROGRAMADO">PROGRAMADO</option>
+                <option value="PAUSADO">PAUSADO</option>
+                <option value="FINALIZADO">FINALIZADO</option>
+              </select>
+            </div>
+            <div class="cg-cal-field">
+              <label>Evento Destacado <span class="cg-req">*</span></label>
+              <select id="fDestacado" class="cg-cal-select">
+                <option value="1">SÍ (Destacado)</option>
+                <option value="0">NO</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="cg-cal-field">
+            <label>Descripción del Evento</label>
+            <textarea id="fDescripcion" class="cg-cal-textarea" rows="2">{{inicial.descripcion}}</textarea>
+          </div>
+
+          <button type="submit" class="cg-cal-submit-btn">Guardar Evento</button>
+        </form>
+      </section>
+
+      <section class="cg-cal-card">
+        <h2 class="cg-cal-card-title">Listado de Eventos del Calendario</h2>
+        <div class="cg-cal-toolbar">
+          <input type="text" id="calSearch" class="cg-cal-input" placeholder="Buscar código, título, recinto o categoría...">
+          <div class="cg-cal-pills">
+            <button type="button" class="cg-cal-fpill is-active" data-cal-filter="ALL">Todos</button>
+            <button type="button" class="cg-cal-fpill" data-cal-filter="PUBLICADO">PUBLICADO</button>
+            <button type="button" class="cg-cal-fpill" data-cal-filter="PROGRAMADO">PROGRAMADO</button>
+            <button type="button" class="cg-cal-fpill" data-cal-filter="DESTACADO">DESTACADOS</button>
+          </div>
+        </div>
+
+        <div class="cg-cal-table-wrap">
+          <table class="cg-cal-table">
+            <thead>
+              <tr>
+                <th>ID / Código</th>
+                <th>Evento / Tipo</th>
+                <th>Fecha / Modalidad</th>
+                <th>Estatus</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="calTableBody"></tbody>
+          </table>
+        </div>
+
+        <footer class="cg-cal-pag">
+          <span id="calCountText">Mostrando eventos</span>
+          <a href="/calendario" class="cg-cal-back-link">Ver Calendario Público ↗</a>
+        </footer>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script>window.__CAL_INITIAL__ = {{{datosJson}}};</script>
+<script src="/js/cruds/calendario.js"></script>
