@@ -570,3 +570,9 @@
     width: calc(100vw - 24px);
   }
 }
+
+.cg-action-item.is-disabled {
+  opacity: 0.4;
+  pointer-events: none;
+  cursor: not-allowed;
+}

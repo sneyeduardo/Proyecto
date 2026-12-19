@@ -1046,3 +1046,8 @@
   background-color: #e4e9f0;
   color: #334155;
 }
+
+/* Ocultar barra superior de píldoras en todos los CRUDs */
+.cg-crud-subnav {
+  display: none !important;
+}

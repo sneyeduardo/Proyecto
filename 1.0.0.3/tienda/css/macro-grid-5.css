@@ -1,0 +1,48 @@
+/* Ajuste de la botonera macro del Inicio para 5 tarjetas en una misma línea */
+.cg-macro-grid--5 {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.cg-macro-grid--5 .cg-macro-card {
+  padding: 16px 15px;
+}
+
+.cg-macro-grid--5 .cg-macro-card__icon svg {
+  width: 38px;
+  height: 38px;
+}
+
+.cg-macro-grid--5 .cg-macro-card__title {
+  font-size: 16px;
+}
+
+.cg-macro-grid--5 .cg-macro-card__desc {
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.cg-macro-grid--5 .cg-macro-card__link {
+  font-size: 12.5px;
+}
+
+.cg-macro-card--teal {
+  border-top: 4px solid #0f766e;
+}
+
+.cg-macro-card--teal .cg-macro-card__link {
+  color: #0f766e;
+}
+
+@media (max-width: 1180px) {
+  .cg-macro-grid--5 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .cg-macro-grid--5 {
+    grid-template-columns: 1fr;
+  }
+}

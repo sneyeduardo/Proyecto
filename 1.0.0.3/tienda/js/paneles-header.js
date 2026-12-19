@@ -386,6 +386,17 @@ document.addEventListener('DOMContentLoaded', () => {
     if (favDrawer?.hidden) openFav();
     else closeFav();
   });
+  const esUsuarioApp =
+  btnFav?.dataset.actorTipo === 'USUARIO_APP' ||
+  document.body.textContent.includes('Usuario de Aplicación') ||
+  window.location.pathname.startsWith('/panel/usuario-app');
+
+if (btnFav && esUsuarioApp) {
+  btnFav.classList.add('is-disabled');
+  btnFav.setAttribute('aria-disabled', 'true');
+  btnFav.title = 'Favoritos no disponible para Usuario de Aplicación';
+  if (badgeFav) badgeFav.textContent = '';
+}
 
   btnNotif?.addEventListener('click', (e) => {
     e.preventDefault();
