@@ -845,6 +845,34 @@ async function renderPanelUsuarioApp(req, res) {
         { etiqueta: 'Artículos', url: '/cruds/noticias-articulos', colorTexto: '#2563eb' },
       ],
     },
+    {
+  clave: 'calendario_eventos',
+  titulo: 'Calendario de Eventos',
+  descripcion: 'Tipos de evento, programación de eventos, suscriptores y trazabilidad ISO 27000',
+  icono: 'fa fa-calendar',
+  colorAcento: '#0f766e',
+  colorIcono: '#0f766e',
+  urlPrincipal: '/panel/usuario-app/calendario',
+  colorFlecha: '#0f766e',
+  enlacesInferiores: [
+    { etiqueta: 'Tipo de Eventos', url: '/cruds/calendario-tipos', colorTexto: '#0f766e' },
+    { etiqueta: 'Programación de Eventos', url: '/cruds/calendario-eventos', colorTexto: '#0f766e' },
+  ],
+},
+{
+  clave: 'config_geolocalizacion',
+  titulo: 'Configuración de Geolocalización',
+  descripcion: 'Tipos de ubicación, coordenadas GPS de actores, horarios por sede y mapa geoespacial',
+  icono: 'fa fa-map-marker',
+  colorAcento: '#1d4ed8',
+  colorIcono: '#1d4ed8',
+  urlPrincipal: '/panel/usuario-app/geolocalizacion',
+  colorFlecha: '#1d4ed8',
+  enlacesInferiores: [
+    { etiqueta: 'Tipos Ubicación', url: '/cruds/gps-tipos', colorTexto: '#1d4ed8' },
+    { etiqueta: 'Ubicaciones GPS', url: '/cruds/gps-ubicaciones', colorTexto: '#1d4ed8' },
+  ],
+},
   ];
 
   return res.render('paneles/panel-usuario-app', {
@@ -936,6 +964,28 @@ const SUBPANELES_USUARIO_APP = {
       { clave: 'articulos', titulo: 'Artículos', descripcion: 'Creación, edición y publicación de artículos de blog y guías técnicas', icono: 'fa fa-book', colorAcento: '#1d4ed8', colorIcono: '#1d4ed8', url: '/cruds/noticias-articulos', textoEnlace: 'Gestionar Artículos', colorEnlace: '#1d4ed8' },
     ],
   },
+  calendario: {
+  tituloPanel: 'Calendario de Eventos — Usuario de la Aplicación',
+  gridClass: 'cg-grid-4',
+  cardInlineHeader: true,
+  modulos: [
+    { clave: 'cal_tipos', titulo: 'Tipo de Eventos', descripcion: 'Catálogo de tipos de evento, colores HEX e íconos del calendario', icono: 'fa fa-tags', colorAcento: '#0f766e', colorIcono: '#0f766e', url: '/cruds/calendario-tipos', textoEnlace: 'Gestionar Tipos', colorEnlace: '#0f766e' },
+    { clave: 'cal_eventos', titulo: 'Programación de Eventos', descripcion: 'Registro, fechas, recintos, modalidad y moderación de eventos', icono: 'fa fa-calendar', colorAcento: '#dc2626', colorIcono: '#dc2626', url: '/cruds/calendario-eventos', textoEnlace: 'Gestionar Eventos', colorEnlace: '#dc2626' },
+    { clave: 'cal_suscriptores', titulo: 'Suscriptores e Interés', descripcion: 'Control de interesados, asistencias confirmadas y recordatorios', icono: 'fa fa-users', colorAcento: '#1d4ed8', colorIcono: '#1d4ed8', url: '/cruds/calendario-suscriptores', textoEnlace: 'Gestionar Suscriptores', colorEnlace: '#1d4ed8' },
+    { clave: 'cal_auditoria', titulo: 'Auditoría de Eventos', descripcion: 'Trazabilidad ISO 27000 de creación, edición y cambios de estatus', icono: 'fa fa-shield', colorAcento: '#152b54', colorIcono: '#152b54', url: '/cruds/calendario-auditoria', textoEnlace: 'Ver Auditoría', colorEnlace: '#152b54' },
+  ],
+},
+geolocalizacion: {
+  tituloPanel: 'Configuración de Geolocalización — Usuario de la Aplicación',
+  gridClass: 'cg-grid-4',
+  cardInlineHeader: true,
+  modulos: [
+    { clave: 'gps_tipos', titulo: 'Tipos de Ubicación', descripcion: 'Catálogo de tipos de sede, almacén, showroom y taller operativo', icono: 'fa fa-building-o', colorAcento: '#dc2626', colorIcono: '#dc2626', url: '/cruds/gps-tipos', textoEnlace: 'Gestionar Tipos', colorEnlace: '#dc2626' },
+    { clave: 'gps_ubicaciones', titulo: 'Ubicaciones GPS Actores', descripcion: 'Sedes principales, coordenadas Lat/Lon, privacidad y cobertura', icono: 'fa fa-map-marker', colorAcento: '#1d4ed8', colorIcono: '#1d4ed8', url: '/cruds/gps-ubicaciones', textoEnlace: 'Gestionar Ubicaciones', colorEnlace: '#1d4ed8' },
+    { clave: 'gps_horarios', titulo: 'Horarios por Ubicación', descripcion: 'Jornadas semanales, turnos partidos, 24h y días cerrados', icono: 'fa fa-clock-o', colorAcento: '#0f766e', colorIcono: '#0f766e', url: '/cruds/gps-horarios', textoEnlace: 'Gestionar Horarios', colorEnlace: '#0f766e' },
+    { clave: 'gps_mapa', titulo: 'Directorio Geoespacial', descripcion: 'Mapa interactivo de sedes, cobertura y sucursales cercanas', icono: 'fa fa-globe', colorAcento: '#152b54', colorIcono: '#152b54', url: '/directorio/mapa-gps', textoEnlace: 'Abrir Mapa GPS', colorEnlace: '#152b54' },
+  ],
+},
 };
 
 async function renderSubpanelUsuarioApp(req, res) {

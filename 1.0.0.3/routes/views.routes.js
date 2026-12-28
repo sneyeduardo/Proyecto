@@ -1,5 +1,6 @@
 const express = require('express');
 const router = express.Router();
+const authController = require('../controllers/auth.controller');
 
 router.get('/', (req, res) => {
   res.render('home', {
@@ -24,5 +25,16 @@ router.get('/login', (req, res) => {
     title: 'ConstruGuía - Iniciar Sesión',
   });
 });
+
+router.get('/registro', (req, res) => {
+  res.render('registro', {
+    layout: false,
+    title: 'ConstruGuía - Crear Cuenta',
+  });
+});
+
+router.get('/Registro_Natural', (req, res) => res.redirect('/registro'));
+
+
 
 module.exports = router;

@@ -23,6 +23,21 @@ const noticiasCtrl = require('../controllers/cruds/noticias.controller');
 
 const publicidadCtrl = require('../controllers/cruds/publicidad.controller');
 
+const calendarioCtrl = require('../controllers/cruds/calendario.controller');
+
+const gpsCtrl = require('../controllers/cruds/geolocalizacion.controller');
+
+// ==================== BLOQUE K: GEOLOCALIZACIÓN GPS ====================
+router.get('/cruds/gps-tipos', gpsCtrl.renderTiposUbicacion);
+router.get('/cruds/gps-ubicaciones', gpsCtrl.renderUbicacionesGps);
+router.get('/cruds/gps-horarios', gpsCtrl.renderHorariosUbicacion);
+
+// ==================== BLOQUE J: CALENDARIO DE EVENTOS ====================
+router.get('/cruds/calendario-tipos', calendarioCtrl.renderTiposEvento);
+router.get('/cruds/calendario-eventos', calendarioCtrl.renderMaestroEventos);
+router.get('/cruds/calendario-suscriptores', calendarioCtrl.renderSuscriptores);
+router.get('/cruds/calendario-auditoria', calendarioCtrl.renderAuditoria);
+
 router.get('/cruds/personas-naturales-ads', publicidadCtrl.renderPersonasNaturalesAds);
 
 // ==================== BLOQUE I: PUBLICIDAD Y BANNERS (FRONT DEMO) ====================

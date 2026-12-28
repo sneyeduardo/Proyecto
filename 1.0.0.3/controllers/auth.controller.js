@@ -19,6 +19,81 @@ function mapearTiposUsuario(tipoActor) {
   return [];
 }
 
+function renderRegistro(req, res) {
+  return res.render('registro', {
+    layout: false,
+    title: 'Registrarme | ConstruGuía',
+  });
+}
+
+async function validarRegistro(req, res) {
+  try {
+    const tipoActor = String(req.body.tipo_actor || 'NATURAL').toUpperCase();
+    const tipoDoc = String(req.body.tipo_documento || 'V').toUpperCase();
+    const numLimpio = String(req.body.numero_documento || '').replace(/\D/g, '');
+
+    if (!numLimpio || numLimpio.length < 6) {
+      return res.status(400).json({ ok: false, message: 'Número de documento inválido.' });
+    }
+
+    const prefijosValidos = {
+      NATURAL: ['V', 'E'],
+      JURIDICO: ['J'],
+      USUARIO_APP: ['V', 'E'],
+    };
+
+    if (!prefijosValidos[tipoActor]?.includes(tipoDoc)) {
+      return res.status(400).json({
+        ok: false,
+        message: `El prefijo ${tipoDoc} no corresponde al perfil ${tipoActor}.`,
+      });
+    }
+
+    const actorIdNum = Number(numLimpio);
+
+    // 1. Verificar en actores_comerciales por actor_id (cédula / RIF numérico)
+    const [actores] = await pool.query(
+      'SELECT actor_id, tipo_actor FROM actores_comerciales WHERE actor_id = ? LIMIT 1',
+      [actorIdNum]
+    );
+
+    if (actores.length > 0) {
+      return res.json({
+        ok: true,
+        registrado: true,
+        tipo_actor_existente: actores[0].tipo_actor,
+        message: 'Este documento ya está registrado en ConstruGuía.',
+      });
+    }
+
+    // 2. Verificación adicional en clientes_naturales por numero_documento
+    if (tipoActor === 'NATURAL') {
+      const [naturales] = await pool.query(
+        'SELECT actor_id FROM clientes_naturales WHERE numero_documento = ? LIMIT 1',
+        [numLimpio]
+      );
+      if (naturales.length > 0) {
+        return res.json({
+          ok: true,
+          registrado: true,
+          message: 'Esta cédula ya se encuentra registrada como Persona Natural.',
+        });
+      }
+    }
+
+    return res.json({
+      ok: true,
+      registrado: false,
+      tipo_actor: tipoActor,
+      tipo_documento: tipoDoc,
+      numero_documento: numLimpio,
+    });
+  } catch (error) {
+    console.error('Error en validarRegistro:', error);
+    return res.status(500).json({ ok: false, message: 'Error interno al validar el documento.' });
+  }
+}
+
 /**
  * POST /api/auth/login
  * Paso 1: Valida Cédula/RIF + Contraseña y genera OTP 2FA (si aplica) o abre sesión.
@@ -420,6 +495,8 @@ async function restablecerPassword(req, res) {
 }
 
 module.exports = {
+  renderRegistro,
+  validarRegistro,
   login,
   verificarOtp,
   reenviarOtp,

@@ -3,6 +3,12 @@ const router = express.Router();
 const paginasCtrl = require('../controllers/paginas.controller');
 const panelesCtrl = require('../controllers/paneles.controller');
 const noticiasCtrl = require('../controllers/cruds/noticias.controller');
+const calendarioCtrl = require('../controllers/cruds/calendario.controller');
+const gpsCtrl = require('../controllers/cruds/geolocalizacion.controller');
+
+router.get('/directorio/mapa-gps', gpsCtrl.renderMapaGeoespacial);
+
+router.get('/calendario', calendarioCtrl.renderCalendarioPublico);
 
 router.get('/panel/perfil/:seccion', panelesCtrl.renderSubpanelActor);
 router.get('/legal/:tipo', paginasCtrl.renderDocumentoLegal);
