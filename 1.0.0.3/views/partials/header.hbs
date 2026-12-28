@@ -37,7 +37,7 @@
                     </span>
                     <span class="cg-action-label">Comparar</span>
                 </a>
-                <a href="#" class="cg-action-item" id="cgBtnFavoritos" role="button" aria-expanded="false" aria-controls="cgFavDrawer" title="Favoritos">
+                <a href="#" class="cg-action-item" id="cgBtnFavoritos" data-actor-tipo="{{#if headerUsuario.esAdmin}}USUARIO_APP{{else}}{{usuario.tipo_actor}}{{/if}}" role="button" aria-expanded="false" aria-controls="cgFavDrawer" title="Favoritos">
                     <span class="cg-action-icon">
                         <i class="fa fa-heart-o"></i>
                         <span class="cg-badge-count" id="badgeFavoritos">3</span>
@@ -122,7 +122,7 @@
                             <span>Ingresar</span>
                         </a>
                         <span class="cg-auth-sep" aria-hidden="true"></span>
-                        <a href="/Registro_Natural" class="cg-action-auth cg-action-auth--register">
+                        <a href="/registro" class="cg-action-auth cg-action-auth--register">
                             <i class="fa fa-user-plus" aria-hidden="true"></i>
                             <span>Registrarme</span>
                         </a>
@@ -170,6 +170,7 @@
                         </ul>
                     </li>
                     <li><a href="/noticias">Blog</a></li>
+<li><a href="/calendario" class="{{#if isCalendario}}active{{/if}}">Calendario</a></li>
                 </ul>
             </div>
 

@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{title}}</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/plugins/font-awesome/css/font-awesome.min.css">
+  <link rel="stylesheet" href="/css/login-custom.css">
+
+  <style>
+    /* Extensión limpia de la tarjeta de auth para alojar el registro completo + banner */
+    .cg-auth-page {
+      padding: 28px 16px;
+      align-items: flex-start;
+    }
+    .cg-auth-card--register {
+      max-width: 780px;
+      width: 100%;
+    }
+    .cg-reg-banner-box {
+      margin: 0 0 18px;
+    }
+    .cg-reg-banner-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      color: #64748b;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .cg-reg-banner-actions {
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .cg-banner-upload-lbl {
+      background: #0b1644;
+      color: #ffffff;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .cg-banner-upload-lbl:hover { background: #1c2f7a; }
+    .cg-banner-clear-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cg-reg-banner-preview {
+      border-radius: 9px;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+      background: linear-gradient(100deg, #0b1644 0%, #1d356b 65%, #334155 100%);
+      min-height: 76px;
+    }
+    .cg-reg-banner-img {
+      width: 100%;
+      max-height: 130px;
+      object-fit: cover;
+      display: block;
+    }
+    .cg-reg-banner-default {
+      padding: 13px 18px;
+      color: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .cg-reg-banner-default strong {
+      display: block;
+      font-size: 13.5px;
+      color: #fde68a;
+    }
+    .cg-reg-banner-default span {
+      font-size: 11.5px;
+      color: #e2e8f0;
+    }
+    .cg-reg-banner-tag {
+      background: #ffffff;
+      color: #0b1644;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .cg-reg-sec-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #0b1644;
+      background: #f1f5f9;
+      padding: 6px 10px;
+      border-left: 3px solid #d91c1c;
+      border-radius: 5px;
+      margin: 14px 0 10px;
+    }
+    .cg-reg-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .cg-reg-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .cg-reg-doc-row {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 12px;
+    }
+    .cg-reg-doc-inline {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 6px;
+      align-items: stretch;
+    }
+    .cg-btn-validate-mini {
+      border: 1px solid #0b1644;
+      background: #0b1644;
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 0 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cg-btn-validate-mini:hover { background: #1c2f7a; }
+    .cg-reg-doc-hint {
+      display: block;
+      margin-top: 4px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .cg-reg-doc-hint.is-ok { color: #166534; }
+    .cg-reg-doc-hint.is-err { color: #b91c1c; }
+
+    .cg-reg-textarea {
+      width: 100%;
+      min-height: 68px;
+      resize: vertical;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13.5px;
+    }
+    .cg-reg-select {
+      width: 100%;
+      background: #ffffff;
+    }
+    .cg-reg-terms-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 14px 0 16px;
+      font-size: 12.5px;
+      color: #334155;
+      cursor: pointer;
+    }
+    .cg-reg-soon {
+      text-align: center;
+      padding: 24px 12px;
+      color: #475569;
+      font-size: 13.5px;
+    }
+    .cg-reg-soon h3 {
+      margin: 0 0 6px;
+      color: #0b1644;
+      font-size: 16px;
+    }
+
+    @media (max-width: 680px) {
+      .cg-reg-row-2,
+      .cg-reg-row-3,
+      .cg-reg-doc-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="cg-auth-page">
+    <div class="cg-auth-card cg-auth-card--register">
+
+      <!-- Franja superior corporativa -->
+      <div class="cg-auth-card__bar"></div>
+
+      <!-- Logo oficial -->
+      <div class="cg-auth-logo">
+        <a href="/" aria-label="Volver al inicio de ConstruGuía">
+          <img src="/img/logo-construguia.png" alt="ConstruGuía" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+          <span class="cg-auth-logo__fallback"><strong>constru</strong><em>guía</em></span>
+        </a>
+        <p class="cg-auth-subtitle">Crea tu cuenta en ConstruGuía</p>
+      </div>
+
+      <!-- Selector de los 3 tipos de actor -->
+      <div class="cg-role-tabs" id="cg-reg-role-tabs" role="tablist" aria-label="Tipo de registro">
+        <button type="button" class="cg-role-tab active" data-auth-type="NATURAL" role="tab" aria-selected="true">
+          <i class="fa fa-user"></i>
+          <span>Persona Natural</span>
+        </button>
+        <button type="button" class="cg-role-tab" data-auth-type="JURIDICO" role="tab" aria-selected="false">
+          <i class="fa fa-building"></i>
+          <span>Persona Jurídica</span>
+        </button>
+        <button type="button" class="cg-role-tab" data-auth-type="USUARIO_APP" role="tab" aria-selected="false">
+          <i class="fa fa-shield"></i>
+          <span>Usuario App</span>
+        </button>
+      </div>
+
+      <!-- ==================== REGISTRO PERSONA NATURAL (clientes_naturales) ==================== -->
+      <section id="view-reg-natural" class="cg-auth-view">
+
+        <!-- Espacio de Banner editable del cliente (img_publicidad_crud) -->
+        <div class="cg-reg-banner-box">
+          <div class="cg-reg-banner-meta">
+            <span>Publicidad / Espacio de Banner del Cliente</span>
+            <div class="cg-reg-banner-actions">
+              <label class="cg-banner-upload-lbl" for="reg-banner-crud">
+                <i class="fa fa-picture-o"></i> Colocar mi Banner
+                <input type="file" id="reg-banner-crud" accept="image/png,image/jpeg,image/webp" hidden>
+              </label>
+              <button type="button" class="cg-banner-clear-btn" id="btn-clear-banner" hidden>Quitar</button>
+            </div>
+          </div>
+
+          <div class="cg-reg-banner-preview">
+            <img id="reg-banner-img" class="cg-reg-banner-img" alt="Banner del cliente" hidden>
+            <div class="cg-reg-banner-default" id="reg-banner-default">
+              <div>
+                <strong>ESPACIO PARA TU BANNER PUBLICITARIO</strong>
+                <span>Sube una imagen promocional o se mostrará el anuncio por defecto de ConstruGuía</span>
+              </div>
+              <span class="cg-reg-banner-tag">Anuncio / Banner</span>
+            </div>
+          </div>
+        </div>
+
+        <form id="form-register-natural" novalidate>
+
+          <!-- 1. IDENTIFICACIÓN Y ACCESO -->
+          <div class="cg-reg-sec-title">1. Identificación y Acceso</div>
+
+          <div class="cg-reg-doc-row">
+            <div class="cg-field">
+              <label for="reg-doc-number">Documento de Identidad (Cédula / actor_id) *</label>
+              <div class="cg-reg-doc-inline">
+                <div class="cg-doc-group">
+                  <div class="cg-doc-dropdown" id="cg-reg-doc-dropdown">
+                    <input type="hidden" id="reg-doc-type" name="tipo_documento" value="V">
+                    <button type="button" class="cg-doc-trigger" id="reg-doc-trigger" aria-haspopup="listbox" aria-expanded="false">
+                      <span id="reg-doc-type-label">V</span>
+                      <i class="fa fa-angle-down" aria-hidden="true"></i>
+                    </button>
+                    <ul class="cg-doc-menu" id="reg-doc-menu" role="listbox" hidden>
+                      <li role="option" data-value="V" class="is-selected">V</li>
+                      <li role="option" data-value="E">E</li>
+                    </ul>
+                  </div>
+                  <input type="text" id="reg-doc-number" class="cg-input cg-doc-input" inputmode="numeric" placeholder="Ej. 28456789" required>
+                </div>
+                <button type="button" class="cg-btn-validate-mini" id="btn-check-doc">Validar</button>
+              </div>
+              <small id="reg-doc-status" class="cg-reg-doc-hint"></small>
+            </div>
+
+            <div class="cg-field">
+              <label for="reg-tipo-perfil">Tipo de Perfil *</label>
+              <select id="reg-tipo-perfil" class="cg-input cg-reg-select">
+                <option value="PROFESIONAL">Profesional</option>
+                <option value="TECNICO">Técnico</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="cg-reg-row-2">
+            <div class="cg-field">
+              <label for="reg-nombres">Nombres *</label>
+              <input type="text" id="reg-nombres" class="cg-input" placeholder="Ej. Carlos Alberto" required>
+            </div>
+            <div class="cg-field">
+              <label for="reg-apellidos">Apellidos *</label>
+              <input type="text" id="reg-apellidos" class="cg-input" placeholder="Ej. Mendoza Rivas" required>
+            </div>
+          </div>
+
+          <div class="cg-reg-row-2">
+            <div class="cg-field">
+              <label for="reg-correo">Correo Electrónico *</label>
+              <input type="email" id="reg-correo" class="cg-input" placeholder="correo@ejemplo.com" required>
+            </div>
+            <div class="cg-field">
+              <label for="reg-password">Contraseña (mín. 8 caracteres) *</label>
+              <div class="cg-password-wrap">
+                <input type="password" id="reg-password" class="cg-input" placeholder="Crea tu contraseña" required>
+                <button type="button" class="cg-toggle-password" id="btn-toggle-reg-pass" aria-label="Mostrar u ocultar contraseña">
+                  <i class="fa fa-eye"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="cg-reg-row-3">
+            <div class="cg-field">
+              <label for="reg-fecha-nac">Fecha de Nacimiento</label>
+              <input type="date" id="reg-fecha-nac" class="cg-input">
+            </div>
+            <div class="cg-field">
+              <label for="reg-tel-movil">Teléfono Móvil *</label>
+              <input type="tel" id="reg-tel-movil" class="cg-input" placeholder="+58 412 000 0000" required>
+            </div>
+            <div class="cg-field">
+              <label for="reg-tel-fijo">Teléfono Fijo</label>
+              <input type="tel" id="reg-tel-fijo" class="cg-input" placeholder="+58 212 000 0000">
+            </div>
+          </div>
+
+          <div class="cg-reg-row-2">
+            <div class="cg-field">
+              <label for="reg-foto">Foto de Perfil (Opcional)</label>
+              <input type="file" id="reg-foto" class="cg-input" accept="image/png,image/jpeg,image/webp">
+            </div>
+            <div class="cg-field">
+              <label for="reg-banner-dir">Banner para Directorio (Opcional)</label>
+              <input type="file" id="reg-banner-dir" class="cg-input" accept="image/png,image/jpeg,image/webp">
+            </div>
+          </div>
+
+          <div class="cg-field">
+            <label for="reg-biografia">Biografía / Resumen Profesional (máx. 250) *</label>
+            <textarea id="reg-biografia" class="cg-reg-textarea" maxlength="250" placeholder="Describe tu experiencia en obra, proyectos y servicios..." required></textarea>
+          </div>
+
+          <!-- 2. ESPECIALIDAD Y TRAYECTORIA -->
+          <div class="cg-reg-sec-title">2. Especialidad y Trayectoria</div>
+
+          <div class="cg-reg-row-2">
+            <div class="cg-field">
+              <label for="reg-categoria">Categoría Principal *</label>
+              <select id="reg-categoria" class="cg-input cg-reg-select" required></select>
+            </div>
+            <div class="cg-field">
+              <label for="reg-sub1">Subespecialidad 1 *</label>
+              <select id="reg-sub1" class="cg-input cg-reg-select" required></select>
+            </div>
+          </div>
+
+          <div class="cg-reg-row-2">
+            <div class="cg-field">
+              <label for="reg-sub2">Subespecialidad 2 (Opcional)</label>
+              <select id="reg-sub2" class="cg-input cg-reg-select"></select>
+            </div>
+            <div class="cg-field">
+              <label for="reg-sub3">Subespecialidad 3 (Opcional)</label>
+              <select id="reg-sub3" class="cg-input cg-reg-select"></select>
+            </div>
+          </div>
+
+          <div class="cg-reg-row-3">
+            <div class="cg-field">
+              <label for="reg-profesion">Profesión / Oficio</label>
+              <input type="text" id="reg-profesion" class="cg-input" placeholder="Ej. Ingeniero Civil">
+            </div>
+            <div class="cg-field">
+              <label for="reg-exp">Años de Experiencia *</label>
+              <input type="number" id="reg-exp" class="cg-input" min="0" max="60" value="1" required>
+            </div>
+            <div class="cg-field">
+              <label for="reg-colegio">Colegiatura (CIV / Licencia)</label>
+              <input type="text" id="reg-colegio" class="cg-input" placeholder="Ej. CIV 245.890">
+            </div>
+          </div>
+
+          <div class="cg-reg-row-3">
+            <div class="cg-field">
+              <label for="reg-vinculacion">Vinculación *</label>
+              <select id="reg-vinculacion" class="cg-input cg-reg-select">
+                <option value="INDEPENDIENTE">Independiente</option>
+                <option value="EMPRESA">Vinculado a Empresa</option>
+                <option value="AMBOS">Ambos</option>
+              </select>
+            </div>
+            <div class="cg-field">
+              <label for="reg-modalidad">Modalidad de Servicios *</label>
+              <select id="reg-modalidad" class="cg-input cg-reg-select" required></select>
+            </div>
+            <div class="cg-field">
+              <label for="reg-disponibilidad">Disponibilidad</label>
+              <select id="reg-disponibilidad" class="cg-input cg-reg-select">
+                <option value="1">Disponible ahora</option>
+                <option value="0">Ocupado / Por agenda</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="cg-reg-row-2">
+            <div class="cg-field">
+              <label for="reg-empresa">Empresa donde labora (Opcional)</label>
+              <input type="text" id="reg-empresa" class="cg-input" placeholder="Nombre de empresa">
+            </div>
+            <div class="cg-field">
+              <label for="reg-cargo">Cargo o Rol (Opcional)</label>
+              <input type="text" id="reg-cargo" class="cg-input" placeholder="Ej. Residente de obra">
+            </div>
+          </div>
+
+          <!-- 3. UBICACIÓN, CONTACTO, TAGS Y PORTAFOLIO -->
+          <div class="cg-reg-sec-title">3. Ubicación, Contacto, Tags SEO y Portafolio</div>
+
+          <div class="cg-reg-row-3">
+            <div class="cg-field">
+              <label for="reg-pais">País *</label>
+              <select id="reg-pais" class="cg-input cg-reg-select" required></select>
+            </div>
+            <div class="cg-field">
+              <label for="reg-estado">Estado *</label>
+              <select id="reg-estado" class="cg-input cg-reg-select" required></select>
+            </div>
+            <div class="cg-field">
+              <label for="reg-municipio">Municipio *</label>
+              <select id="reg-municipio" class="cg-input cg-reg-select" required></select>
+            </div>
+          </div>
+
+          <div class="cg-reg-row-2">
+            <div class="cg-field">
+              <label for="reg-zona">Zona de Cobertura</label>
+              <select id="reg-zona" class="cg-input cg-reg-select"></select>
+            </div>
+            <div class="cg-field">
+              <label for="reg-pref-contacto">Preferencia de Contacto *</label>
+              <select id="reg-pref-contacto" class="cg-input cg-reg-select">
+                <option value="WHATSAPP">WhatsApp</option>
+                <option value="LLAMADA">Llamada</option>
+                <option value="CORREO">Correo</option>
+                <option value="FORMULARIO">Formulario</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="cg-field">
+            <label for="reg-direccion">Dirección de Oficina / Comercial</label>
+            <input type="text" id="reg-direccion" class="cg-input" placeholder="Av. Principal, Edificio / Oficina...">
+          </div>
+
+          <div class="cg-reg-row-2">
+            <div class="cg-field">
+              <label for="reg-ig">Instagram</label>
+              <input type="text" id="reg-ig" class="cg-input" placeholder="@usuario">
+            </div>
+            <div class="cg-field">
+              <label for="reg-linkedin">LinkedIn</label>
+              <input type="text" id="reg-linkedin" class="cg-input" placeholder="usuario-linkedin">
+            </div>
+          </div>
+
+          <div class="cg-reg-row-2">
+            <div class="cg-field">
+              <label for="reg-tiktok">TikTok</label>
+              <input type="text" id="reg-tiktok" class="cg-input" placeholder="@usuario">
+            </div>
+            <div class="cg-field">
+              <label for="reg-youtube">YouTube</label>
+              <input type="text" id="reg-youtube" class="cg-input" placeholder="@canal">
+            </div>
+          </div>
+
+          <div class="cg-reg-row-3">
+            <div class="cg-field">
+              <label for="reg-tag1">Tag SEO 1 (#) *</label>
+              <input type="text" id="reg-tag1" class="cg-input" value="#IngenieriaCivil" required>
+            </div>
+            <div class="cg-field">
+              <label for="reg-tag2">Tag SEO 2 (#)</label>
+              <input type="text" id="reg-tag2" class="cg-input" placeholder="#Estructuras">
+            </div>
+            <div class="cg-field">
+              <label for="reg-tag3">Tag SEO 3 (#)</label>
+              <input type="text" id="reg-tag3" class="cg-input" placeholder="#ObraGris">
+            </div>
+          </div>
+
+          <div class="cg-reg-row-3">
+            <div class="cg-field">
+              <label for="reg-pry1">Portafolio Obra 1</label>
+              <input type="text" id="reg-pry1" class="cg-input" placeholder="Título obra 1">
+            </div>
+            <div class="cg-field">
+              <label for="reg-pry2">Portafolio Obra 2</label>
+              <input type="text" id="reg-pry2" class="cg-input" placeholder="Título obra 2">
+            </div>
+            <div class="cg-field">
+              <label for="reg-pry3">Portafolio Obra 3</label>
+              <input type="text" id="reg-pry3" class="cg-input" placeholder="Título obra 3">
+            </div>
+          </div>
+
+          <label class="cg-reg-terms-row" for="reg-terminos">
+            <input type="checkbox" id="reg-terminos" required>
+            <span>Acepto los términos, veracidad de la información y políticas de privacidad <strong>(Obligatorio)</strong></span>
+          </label>
+
+          <button type="submit" class="cg-btn-primary" id="btn-reg-submit">
+            Registrarme como Persona Natural
+          </button>
+        </form>
+      </section>
+
+      <!-- ==================== PLACEHOLDER JURÍDICA / USUARIO APP ==================== -->
+      <section id="view-reg-soon" class="cg-auth-view cg-reg-soon" hidden>
+        <h3 id="reg-soon-title">Registro de Persona Jurídica</h3>
+        <p id="reg-soon-desc">El formulario de empresas (RIF con prefijo J) se habilitará en la siguiente fase.</p>
+      </section>
+
+      <!-- Mensaje de estado -->
+      <div id="cg-reg-feedback" class="cg-auth-feedback" role="alert" aria-live="polite" hidden></div>
+
+      <!-- Volver a la tienda -->
+      <div class="cg-back-home">
+        <a href="/"><i class="fa fa-arrow-left"></i> Volver al portal ConstruGuía</a>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="/js/registro-card.js"></script>
+</body>
+
+</html>
