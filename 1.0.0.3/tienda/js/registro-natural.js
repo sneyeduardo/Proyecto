@@ -98,6 +98,19 @@ document.addEventListener('DOMContentLoaded', () => {
                     .join('');
                 renderEstados(selPais.value);
             }
+            // Precargar documento validado si viene desde /registro
+            const params = new URLSearchParams(window.location.search);
+            const paramTipo = (params.get('tipo_doc') || '').toUpperCase();
+            const paramDoc = (params.get('doc') || '').replace(/\D/g, '');
+
+            if (selTipoDoc && ['V', 'E'].includes(paramTipo)) {
+                selTipoDoc.value = paramTipo;
+            }
+            if (numDocInput && paramDoc) {
+                numDocInput.value = paramDoc;
+                numDocInput.readOnly = true;
+                numDocInput.style.backgroundColor = '#f1f5f9';
+            }
         } catch (err) {
             console.error(err);
             showAlert('No se pudieron cargar los catálogos desde la base de datos.', 'error');

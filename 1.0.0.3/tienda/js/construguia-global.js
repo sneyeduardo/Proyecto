@@ -131,3 +131,38 @@ document.addEventListener('DOMContentLoaded', () => {
         await fetch('/api/auth/logout', { method: 'POST' });
         window.location.href = '/login';
     });
+    // ISO 27000: Deshabilitar todos los botones "Eliminar" en formularios y CRUDs
+document.addEventListener('DOMContentLoaded', () => {
+  const deshabilitarEliminar = (root = document) => {
+    const candidatos = root.querySelectorAll(
+      '#btn-eliminar, #btnCrudDelete, #btnCalDeleteTop, #btnGpsDeleteTop, [data-action="delete"], [data-action="eliminar"], [data-act="del"], button'
+    );
+    candidatos.forEach((btn) => {
+      const txt = (btn.textContent || '').trim().toLowerCase();
+      const esEliminar =
+        btn.id === 'btn-eliminar' ||
+        btn.id === 'btnCrudDelete' ||
+        btn.id === 'btnCalDeleteTop' ||
+        btn.id === 'btnGpsDeleteTop' ||
+        btn.dataset.action === 'delete' ||
+        btn.dataset.action === 'eliminar' ||
+        btn.dataset.act === 'del' ||
+        txt === 'eliminar';
+
+      if (esEliminar) {
+        btn.disabled = true;
+        btn.setAttribute('aria-disabled', 'true');
+        btn.title = 'Eliminación física deshabilitada (Política ISO 27000)';
+        btn.style.opacity = '0.45';
+        btn.style.pointerEvents = 'none';
+        btn.style.cursor = 'not-allowed';
+      }
+    });
+  };
+
+  deshabilitarEliminar();
+
+  // Cubre también botones "Eliminar" renderizados dinámicamente en tablas por JS
+  const observer = new MutationObserver(() => deshabilitarEliminar());
+  observer.observe(document.body, { childList: true, subtree: true });
+});
